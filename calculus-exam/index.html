@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>微积分期中 × CET4 冲刺台</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: { typeset: true }
+    };
+  </script>
+  <script defer src="./assets/tex-svg.js"></script>
+  <script defer src="./assets/lucide.min.js"></script>
+  <style>
+    :root {
+      --ink: #16201b;
+      --ink-soft: #39463f;
+      --paper: #f5f7f4;
+      --white: #ffffff;
+      --line: #d8ded8;
+      --line-strong: #afb9b0;
+      --orange: #f06435;
+      --orange-soft: #fff0e8;
+      --green: #2f6f50;
+      --green-soft: #e8f2ec;
+      --blue: #2f608f;
+      --blue-soft: #e9f0f7;
+      --yellow: #e2b93b;
+      --yellow-soft: #fbf4dc;
+      --red: #b64a37;
+      --red-soft: #f8e9e4;
+      --muted: #6e7b72;
+      --radius: 8px;
+      --shadow: 0 14px 34px rgba(25, 38, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(22, 32, 27, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 32, 27, 0.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 228px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding: 24px 18px 18px;
+      color: #f7f4ec;
+      background: #111916;
+      z-index: 20;
+    }
+
+    .brand {
+      display: grid;
+      gap: 4px;
+      padding: 0 6px;
+    }
+
+    .brand-kicker {
+      color: #91a097;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .brand strong {
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      color: #cbd4ce;
+      font-size: 12px;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 10px 12px;
+      color: #c9d2cc;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+      background: #202c26;
+      border-color: #33433a;
+    }
+
+    .nav-link svg { width: 17px; height: 17px; }
+
+    .side-progress {
+      margin-top: auto;
+      padding: 14px;
+      border: 1px solid #2c3b33;
+      border-radius: var(--radius);
+      background: #17221d;
+    }
+
+    .side-progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #cbd4ce;
+      font-size: 12px;
+    }
+
+    .side-progress-bar {
+      height: 6px;
+      margin-top: 10px;
+      overflow: hidden;
+      background: #2b3a32;
+      border-radius: 999px;
+    }
+
+    .side-progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--orange);
+      transition: width 180ms ease;
+    }
+
+    .side-note {
+      color: #93a39a;
+      font-size: 11px;
+      margin-top: 10px;
+    }
+
+    .main { min-width: 0; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 420px;
+      padding: 38px clamp(24px, 5vw, 72px) 34px;
+      overflow: hidden;
+      color: #f8f5ee;
+      background: #121b17;
+      border-bottom: 8px solid var(--orange);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to right, #000 0%, transparent 86%);
+    }
+
+    .hero::after {
+      content: "∫  f(x) dx";
+      position: absolute;
+      right: 3vw;
+      bottom: -12px;
+      z-index: -1;
+      color: rgba(255, 255, 255, 0.05);
+      font-family: Georgia, serif;
+      font-size: clamp(80px, 13vw, 190px);
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffae89;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      max-width: 840px;
+      margin: 18px 0 12px;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: 1.05;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 0;
+      color: #cbd5cf;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .ghost-button,
+    .filter-button,
+    .mark-button,
+    .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: 150ms ease;
+    }
+
+    .primary-button {
+      color: #1b1d1c;
+      background: var(--orange);
+      border-color: var(--orange);
+      font-weight: 800;
+    }
+
+    .primary-button:hover { background: #ff7c4e; }
+
+    .secondary-button {
+      color: #f8f5ee;
+      background: transparent;
+      border-color: #52635a;
+    }
+
+    .secondary-button:hover { background: #223029; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      max-width: 980px;
+      margin-top: 34px;
+      background: #35433b;
+      border: 1px solid #35433b;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero-stat {
+      min-height: 92px;
+      padding: 15px 16px;
+      background: #18231e;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: #fff;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 25px;
+      line-height: 1.15;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 5px;
+      color: #9eafa5;
+      font-size: 12px;
+    }
+
+    .page-section {
+      padding: 34px clamp(20px, 4vw, 58px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.64);
+    }
+
+    .page-section:nth-of-type(even) { background: rgba(247, 249, 246, 0.86); }
+
+    .content-width {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .date-chip {
+      padding: 8px 11px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .focus-band {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      padding: 22px 0 4px;
+    }
+
+    .today-focus {
+      padding: 20px 22px;
+      border-left: 5px solid var(--orange);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .today-focus .label {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .today-focus h3 {
+      margin: 7px 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .today-focus p { margin: 0; color: var(--ink-soft); }
+
+    .rule-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 8px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .rule-list svg { width: 16px; height: 16px; margin-top: 2px; color: var(--green); }
+
+    .day-panel {
+      margin: 10px 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .day-panel[open] { box-shadow: var(--shadow); }
+
+    .day-panel.today {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 2px rgba(240, 100, 53, 0.14);
+    }
+
+    .day-panel summary {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .day-panel summary::-webkit-details-marker { display: none; }
+
+    .day-date {
+      color: var(--orange);
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+    }
+
+    .day-theme {
+      min-width: 0;
+      font-weight: 800;
+    }
+
+    .day-theme small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .day-summary-tag {
+      padding: 5px 9px;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .day-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 102px minmax(0, 1.1fr) minmax(220px, 1fr);
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px dashed #e3e7e3;
+    }
+
+    .schedule-row:last-child { border-bottom: 0; }
+
+    .schedule-time {
+      color: var(--ink-soft);
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .schedule-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .task-dot {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .schedule-row.math .task-dot { background: var(--orange); }
+    .schedule-row.english .task-dot { background: var(--blue); }
+    .schedule-row.flex .task-dot { background: var(--yellow); }
+    .schedule-row.recovery .task-dot { background: var(--green); }
+    .schedule-row.exam .task-dot { background: var(--red); }
+
+    .schedule-rule {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .schedule-rule p {
+      margin: 0 0 5px;
+    }
+
+    .schedule-rule strong {
+      color: var(--ink-soft);
+      font-weight: 750;
+    }
+
+    .task-steps {
+      display: grid;
+      gap: 5px;
+      margin: 7px 0 0;
+      padding-left: 17px;
+    }
+
+    .task-steps li {
+      padding-left: 2px;
+    }
+
+    .task-steps li::marker {
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .reference-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 4px 0 20px;
+    }
+
+    .reference-chip {
+      padding: 12px 13px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 12px;
+    }
+
+    .reference-chip strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .formula-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 12;
+      display: grid;
+      gap: 12px;
+      margin: 0 -2px 20px;
+      padding: 14px 2px;
+      background: rgba(245, 247, 244, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    .search-row svg { width: 17px; height: 17px; color: var(--muted); }
+
+    .search-row input {
+      width: 100%;
+      padding: 10px 0;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      outline: none;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-button {
+      min-height: 32px;
+      padding: 5px 10px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border-color: var(--line);
+      font-size: 12px;
+    }
+
+    .filter-button.active,
+    .filter-button:hover {
+      color: var(--white);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .mastery-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mastery-strip .bar {
+      flex: 1;
+      height: 7px;
+      overflow: hidden;
+      background: #dfe5df;
+      border-radius: 999px;
+    }
+
+    .mastery-strip .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+
+    .formula-section { margin: 25px 0 34px; }
+
+    .formula-section h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .formula-section h3 span {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: var(--white);
+      background: var(--ink);
+      border-radius: 50%;
+      font-size: 12px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .formula-item {
+      min-width: 0;
+      padding: 15px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius);
+    }
+
+    .formula-item[data-group="limits"] { border-left-color: var(--orange); }
+    .formula-item[data-group="continuity"] { border-left-color: var(--green); }
+    .formula-item[data-group="derivative"] { border-left-color: var(--blue); }
+    .formula-item[data-group="theorem"] { border-left-color: var(--yellow); }
+    .formula-item[data-group="application"] { border-left-color: var(--red); }
+    .formula-item[data-group="integral"] { border-left-color: var(--green); }
+    .formula-item[data-group="definite"] { border-left-color: var(--blue); }
+    .formula-item[data-group="proof"] { border-left-color: var(--ink); }
+
+    .formula-item.mastered {
+      background: #f1f8f3;
+      border-color: #bdd3c4;
+    }
+
+    .formula-item.hidden { display: none; }
+
+    .formula-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .formula-head h4 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .mark-button {
+      flex: 0 0 auto;
+      min-height: 30px;
+      padding: 4px 8px;
+      color: var(--muted);
+      background: var(--paper);
+      border-color: var(--line);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .mark-button svg { width: 14px; height: 14px; }
+
+    .mark-button[aria-pressed="true"] {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .math-block {
+      min-width: 0;
+      overflow-x: auto;
+      padding: 8px 0;
+      color: #142018;
+      font-size: 0.96rem;
+    }
+
+    .formula-hint {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .flashcard-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .flashcard {
+      min-height: 280px;
+      padding: 24px;
+      color: #f7f4ec;
+      background: #122019;
+      border-bottom: 6px solid var(--orange);
+      border-radius: var(--radius);
+    }
+
+    .flashcard-label {
+      color: #ffae89;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .flashcard h3 {
+      margin: 12px 0 18px;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.25;
+    }
+
+    .flash-answer {
+      min-height: 88px;
+      padding: 14px 0;
+      color: #f7f4ec;
+      border-top: 1px solid #35463c;
+    }
+
+    .flash-answer.hidden-answer {
+      display: grid;
+      place-items: center;
+      color: #82958a;
+      font-size: 13px;
+    }
+
+    .flash-answer .math-block { color: #f7f4ec; }
+
+    .flash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .flash-side {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .flash-side h3 { margin: 0; font-size: 18px; }
+    .flash-side p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .review-steps {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .review-steps li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      align-items: start;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .review-steps span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      color: #fff;
+      background: var(--orange);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .paper-item {
+      padding: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .paper-item strong { display: block; margin-bottom: 5px; }
+    .paper-item span { color: var(--muted); font-size: 12px; }
+
+    .boundary-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .boundary-item {
+      padding: 13px 14px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border-left: 3px solid var(--orange);
+      font-size: 13px;
+    }
+
+    .footer {
+      padding: 26px clamp(20px, 4vw, 58px);
+      color: #8fa097;
+      background: #111916;
+      font-size: 12px;
+    }
+
+    .footer .content-width {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 8px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      background: #111916;
+      border-bottom: 1px solid #33433a;
+    }
+
+    .mobile-nav a {
+      display: inline-flex;
+      padding: 7px 10px;
+      color: #c9d2cc;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .mobile-nav a:hover { color: #fff; }
+
+    .empty-state {
+      display: none;
+      padding: 28px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--white);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-state.visible { display: block; }
+
+    @media (max-width: 980px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-nav { display: block; }
+      .hero { min-height: auto; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .focus-band,
+      .flashcard-shell,
+      .paper-grid { grid-template-columns: 1fr; }
+      .formula-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 28px 18px 24px; }
+      .hero h1 { font-size: 38px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .hero-stat { min-height: 82px; }
+      .page-section { padding: 26px 16px; }
+      .section-head { grid-template-columns: 1fr; align-items: start; }
+      .date-chip { justify-self: start; }
+      .day-panel summary {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 10px;
+      }
+      .day-summary-tag { display: none; }
+      .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 11px 0;
+      }
+      .reference-legend { grid-template-columns: 1fr 1fr; }
+      .schedule-time { color: var(--orange); }
+      .boundary-list { grid-template-columns: 1fr; }
+      .flashcard { padding: 20px; }
+      .flash-actions .primary-button,
+      .flash-actions .secondary-button { flex: 1 1 130px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .sidebar, .mobile-nav, .hero-actions, .formula-toolbar, .flash-actions, .mark-button, .footer { display: none !important; }
+      .app-shell { display: block; }
+      .hero { min-height: auto; color: #111; background: #fff; border-bottom: 3px solid #111; }
+      .hero-copy, .hero-stat span { color: #333; }
+      .hero-stat { color: #111; background: #fff; border: 1px solid #ddd; }
+      .hero-stat strong { color: #111; }
+      .page-section { break-inside: avoid; background: #fff !important; padding: 18px 24px; }
+      .day-panel { break-inside: avoid; }
+      .day-panel:not([open]) > .day-body { display: block; }
+      .formula-grid { grid-template-columns: 1fr 1fr; }
+      .formula-item { break-inside: avoid; box-shadow: none; }
+      .flashcard { color: #111; background: #fff; border: 1px solid #111; }
+      .flash-answer, .flash-answer .math-block { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">TJU / 2026 FALL</div>
+        <strong>期中冲刺台</strong>
+        <span>微积分 I × 英语四级</span>
+      </div>
+      <nav class="side-nav" aria-label="页面导航">
+        <a class="nav-link active" href="#overview"><i data-lucide="layout-dashboard"></i>总览</a>
+        <a class="nav-link" href="#schedule"><i data-lucide="calendar-days"></i>七日计划</a>
+        <a class="nav-link" href="#formulas"><i data-lucide="sigma"></i>公式速记</a>
+        <a class="nav-link" href="#flashcards"><i data-lucide="shuffle"></i>5 分钟抽背</a>
+        <a class="nav-link" href="#papers"><i data-lucide="files"></i>真题与边界</a>
+      </nav>
+      <div class="side-progress">
+        <div class="side-progress-label">
+          <span>公式掌握</span>
+          <strong id="side-progress-text">0%</strong>
+        </div>
+        <div class="side-progress-bar"><span id="side-progress-fill"></span></div>
+        <div class="side-note">勾选“已记住”会保存在当前浏览器。</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <nav class="mobile-nav" aria-label="手机导航">
+        <a href="#overview">总览</a>
+        <a href="#schedule">计划</a>
+        <a href="#formulas">公式</a>
+        <a href="#flashcards">抽背</a>
+        <a href="#papers">真题</a>
+      </nav>
+
+      <header class="hero" id="overview">
+        <div class="eyebrow">12.07 - 12.13 / 第 15 周单周</div>
+        <h1>五天守住微积分，最后切换四级</h1>
+        <p class="hero-copy">
+          范围：开学初至 5.3 定积分的计算。题型：判断题、选择题、填空题、计算题、证明题。
+          数学优先，英语保底；两门公共课课堂时间作为可移动学习时段。
+        </p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-scroll="#schedule"><i data-lucide="play"></i>从周一开始</button>
+          <button class="secondary-button" type="button" data-scroll="#formulas"><i data-lucide="library-big"></i>打开公式库</button>
+          <button class="secondary-button" type="button" id="print-button"><i data-lucide="printer"></i>打印整页</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong id="math-countdown">5 天</strong><span>距微积分期中</span></div>
+          <div class="hero-stat"><strong id="cet-countdown">6 天</strong><span>距英语四级</span></div>
+          <div class="hero-stat"><strong>30 分钟</strong><span>每晚不动笔轻复习</span></div>
+          <div class="hero-stat"><strong id="hero-mastery">0 / 0</strong><span>已标记记住的公式</span></div>
+        </div>
+      </header>
+
+      <section class="page-section">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>今天先做什么</h2>
+              <p>按当前日期自动显示。计划核心不是把所有资料看完，而是把会做的题稳定拿分。</p>
+            </div>
+            <div class="date-chip" id="today-date">2026-12-06</div>
+          </div>
+          <div class="focus-band">
+            <div class="today-focus">
+              <div class="label">Current Focus</div>
+              <h3 id="today-focus-title">今晚只做准备，不开新题</h3>
+              <p id="today-focus-copy">整理真题、公式手册和变上限积分题单；抽 3 张公式卡；23:30 前睡觉。</p>
+            </div>
+            <ul class="rule-list">
+              <li><i data-lucide="target"></i><span>数学每天至少 3 小时；周五午后考试前不碰全新难题。</span></li>
+              <li><i data-lucide="clock-3"></i><span>周一两门公共课课堂可做数学客观题和四级听力。</span></li>
+              <li><i data-lucide="repeat-2"></i><span>错题只记三行：错因、正确方法、下次识别信号。</span></li>
+              <li><i data-lucide="moon"></i><span>22:30 后不动笔；睡前只口述公式、定理条件和错题触发点。</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="schedule">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>七日执行表</h2>
+              <p>时间块已经避开第 15 周课程与周三实验。点击日期展开，今天会自动高亮。</p>
+            </div>
+            <div class="date-chip">07:00 起床 / 23:30 上床</div>
+          </div>
+
+          <div class="reference-legend" aria-label="资料编号说明">
+            <div class="reference-chip"><strong>知识点选讲 P3-P13</strong>指老师 86 页 PDF 的页码，不是教材页码。</div>
+            <div class="reference-chip"><strong>2025 Q2</strong>指 2025-2026 期中卷的第 2 题；2023 Q 同理。</div>
+            <div class="reference-chip"><strong>变上限 P1-P12</strong>指《变限定积分相关题目》第 1 至 12 页。</div>
+            <div class="reference-chip"><strong>红黄绿</strong>红：不会或概念错；黄：算错但会；绿：已掌握。</div>
+          </div>
+
+          <details class="day-panel" data-date="2026-12-07" open>
+            <summary>
+              <span class="day-date">12.07 周一</span>
+              <span class="day-theme">极限、连续、数列证明<small>生态健康课内完成数学客观题与四级听力</small></span>
+              <span class="day-summary-tag">数学重</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row"><div class="schedule-time">07:00-07:20</div><div class="schedule-task english"><span class="task-dot"></span>四级高频词</div><div class="schedule-rule">新词 30 个，复习错词。</div></div>
+              <div class="schedule-row"><div class="schedule-time">08:30-10:05</div><div class="schedule-task"><span class="task-dot"></span>微积分课</div><div class="schedule-rule">记最后的范围说明和例题。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">10:25-11:55</div>
+                <div class="schedule-task"><span class="task-dot"></span>极限诊断与数列证明</div>
+                <div class="schedule-rule">
+                  <p><strong>先看：</strong>知识点选讲 P3-P5 的夹逼、单调有界；P8-P9 的柯西准则。</p>
+                  <ol class="task-steps">
+                    <li>2025 Q2：分段函数在 0 处是否连续、可导，二阶导怎么判断。</li>
+                    <li>2025 Q7：用泰勒或等价无穷小确定“同阶无穷小”的阶数 \(n\)。</li>
+                    <li>2023 Q2：逐项判断数列极限是否存在。</li>
+                    <li>最后合上书，写出“单调有界”和“柯西准则”的条件各一遍。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery"><div class="schedule-time">12:00-13:15</div><div class="schedule-task"><span class="task-dot"></span>午饭、午睡</div><div class="schedule-rule">午睡 30 至 40 分钟。</div></div>
+              <div class="schedule-row"><div class="schedule-time">13:30-15:05</div><div class="schedule-task"><span class="task-dot"></span>无机化学课</div><div class="schedule-rule">只记作业，不扩展。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">15:25-16:00</div><div class="schedule-task"><span class="task-dot"></span>快走或拉伸</div><div class="schedule-rule">替代固定健身。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">16:00-17:20</div>
+                <div class="schedule-task"><span class="task-dot"></span>连续、间断、零点定理</div>
+                <div class="schedule-rule">
+                  <p><strong>先看：</strong>P15-P20 的连续定义和间断点四分类；P32-P35 的闭区间连续性质。</p>
+                  <ol class="task-steps">
+                    <li>按“找无定义点 → 算左右极限 → 比较函数值”做 1 道间断点分类题。</li>
+                    <li>零点定理写三步：构造 \(F(x)\)、验证闭区间连续、找到两端异号。</li>
+                    <li>完成后口述：可去、跳跃、无穷、振荡四类怎么区分。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row">
+                <div class="schedule-time">18:30-19:30</div>
+                <div class="schedule-task flex"><span class="task-dot"></span>生态课内做 2025 Q1-Q8</div>
+                <div class="schedule-rule">
+                  <p><strong>限时 50 分钟，只做客观题诊断。</strong>每题最多停 4 分钟；不会就标红，不立即看完整解答。</p>
+                  <ol class="task-steps">
+                    <li>Q1-Q2：等价无穷小、分段函数连续与可导。</li>
+                    <li>Q3-Q5：原函数、二阶导与单调、可积性判断。</li>
+                    <li>Q6-Q8：渐近线、无穷小阶数、变上限积分求导。</li>
+                    <li>批改后只写红黄绿，不展开长篇错题。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row english"><div class="schedule-time">19:30-20:05</div><div class="schedule-task"><span class="task-dot"></span>生态课内做四级听力</div><div class="schedule-rule">一组听力，复述 3 个错句，记 5 个信号词。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">20:20-21:50</div>
+                <div class="schedule-task"><span class="task-dot"></span>数学客观题收尾</div>
+                <div class="schedule-rule">
+                  <p><strong>今天不追求全对，先把错误原因分类。</strong></p>
+                  <ol class="task-steps">
+                    <li>Q9：把 \(2k/(n^2+k^2)\) 的和式改成黎曼和，再化为定积分。</li>
+                    <li>Q10：先拆平方，再用奇偶性去掉奇函数部分。</li>
+                    <li>从红题里选 1 道，完整重写“数列收敛”或“零点定理”步骤。</li>
+                    <li>结尾整理：概念错、计算错、审题错各几条。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row english"><div class="schedule-time">22:00-22:35</div><div class="schedule-task"><span class="task-dot"></span>四级错词与听力整理</div><div class="schedule-rule">只处理今天遇到的 10 个词、3 个错句。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">22:40-23:10</div><div class="schedule-task"><span class="task-dot"></span>睡前轻复习，不动笔</div><div class="schedule-rule">口述迫敛、单调有界、柯西准则、连续与可导、四类间断点。</div></div>
+            </div>
+          </details>
+
+          <details class="day-panel" data-date="2026-12-08">
+            <summary>
+              <span class="day-date">12.08 周二</span>
+              <span class="day-theme">导数计算与第 3 章前半<small>习概课内完成四级阅读翻译与导数公式回忆</small></span>
+              <span class="day-summary-tag">证明入口</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row english"><div class="schedule-time">07:00-07:25</div><div class="schedule-task"><span class="task-dot"></span>四级错词</div><div class="schedule-rule">只复习昨天错词。</div></div>
+              <div class="schedule-row"><div class="schedule-time">08:30-10:05</div><div class="schedule-task"><span class="task-dot"></span>体育课</div><div class="schedule-rule">正常上课。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">10:25-11:55</div>
+                <div class="schedule-task"><span class="task-dot"></span>导数概念与计算</div>
+                <div class="schedule-rule">
+                  <p><strong>先背公式，再做四种固定题型。</strong></p>
+                  <ol class="task-steps">
+                    <li>P38-P40：抄一遍基本导数表，重点看反三角和反双曲。</li>
+                    <li>2.1：做 1 道“分段点连续但不可导”的左右导数题。</li>
+                    <li>2.2：做 1 道复合函数、1 道莱布尼茨高阶导数。</li>
+                    <li>2.3 与 2.4：参数方程二阶导、隐函数、微分各 1 题。</li>
+                    <li>每道题旁边写一句“这题最先看什么”。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery"><div class="schedule-time">12:00-13:15</div><div class="schedule-task"><span class="task-dot"></span>午饭、午睡</div><div class="schedule-rule">午睡不超过 40 分钟。</div></div>
+              <div class="schedule-row"><div class="schedule-time">13:30-15:05</div><div class="schedule-task"><span class="task-dot"></span>英语听说课</div><div class="schedule-rule">记录连读、弱读和听力信号词。</div></div>
+              <div class="schedule-row english">
+                <div class="schedule-time">15:25-16:20</div>
+                <div class="schedule-task flex"><span class="task-dot"></span>习概课内四级阅读与翻译</div>
+                <div class="schedule-rule">
+                  <p><strong>只做一篇阅读和一句翻译，重点是定位过程。</strong></p>
+                  <ol class="task-steps">
+                    <li>阅读先圈题干关键词，再回原文找同义替换。</li>
+                    <li>对答案时标出“定位错、句意错、选项陷阱”三类。</li>
+                    <li>翻译先划主谓宾，再补时态和连接词，最后对答案。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row math">
+                <div class="schedule-time">16:20-17:00</div>
+                <div class="schedule-task flex"><span class="task-dot"></span>习概课内导数公式回忆</div>
+                <div class="schedule-rule">
+                  <p><strong>合上笔记回忆，只写卡住的地方。</strong></p>
+                  <ol class="task-steps">
+                    <li>2023 Q11：参数方程的一阶与二阶导。</li>
+                    <li>2023 Q12：复合函数与 \(x^x\) 的二阶导。</li>
+                    <li>2023 Q15：已知 \(n\) 阶导数，求乘 \(x\) 后的高阶导。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row math">
+                <div class="schedule-time">18:20-20:50</div>
+                <div class="schedule-task"><span class="task-dot"></span>中值定理、洛必达、泰勒</div>
+                <div class="schedule-rule">
+                  <p><strong>先做条件表，再刷题；每个定理必须能说出“前提、结论、用来证明什么”。</strong></p>
+                  <ol class="task-steps">
+                    <li>P41-P47：整理费马、罗尔、拉格朗日、柯西的条件与结论。</li>
+                    <li>2025 Q11：先用通分或泰勒处理极限，不盲目洛必达。</li>
+                    <li>2025 Q17：按 \(e^x\ln(1+x)\) 的乘积展开到 \(x^4\)。</li>
+                    <li>2023 Q13、Q14：分别练泰勒极限和 \(1^\infty\) 型极限。</li>
+                    <li>2023 Q19：先构造辅助函数，再写罗尔步骤。</li>
+                    <li>P61-P74 只挑与当天错题同类的证明看，不整段抄。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row math"><div class="schedule-time">21:00-21:35</div><div class="schedule-task"><span class="task-dot"></span>数学红色错题</div><div class="schedule-rule">重做导数题中的 2 道红题。</div></div>
+              <div class="schedule-row english"><div class="schedule-time">21:40-22:10</div><div class="schedule-task"><span class="task-dot"></span>四级高频词快速复习</div><div class="schedule-rule">只复习今天阅读和听力中遇到的词。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">22:30-23:00</div><div class="schedule-task"><span class="task-dot"></span>睡前轻复习，不动笔</div><div class="schedule-rule">口述费马、罗尔、拉格朗日、柯西条件和洛必达前提。</div></div>
+            </div>
+          </details>
+
+          <details class="day-panel" data-date="2026-12-09">
+            <summary>
+              <span class="day-date">12.09 周三</span>
+              <span class="day-theme">导数应用、积分与变上限<small>实验占 13:30-17:00，晚上集中补积分</small></span>
+              <span class="day-summary-tag">任务最满</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row english"><div class="schedule-time">07:00-07:25</div><div class="schedule-task"><span class="task-dot"></span>四级高频词</div><div class="schedule-rule">新词 30 个，错词优先。</div></div>
+              <div class="schedule-row"><div class="schedule-time">08:30-10:05</div><div class="schedule-task"><span class="task-dot"></span>微积分课</div><div class="schedule-rule">重点记积分与变上限。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">10:25-11:50</div>
+                <div class="schedule-task"><span class="task-dot"></span>导数应用与曲率</div>
+                <div class="schedule-rule">
+                  <p><strong>这一块按“单调 → 极值 → 凹凸 → 渐近线 → 曲率”的顺序做。</strong></p>
+                  <ol class="task-steps">
+                    <li>P48-P60 复习：先求定义域，再求 \(f'\)、\(f''\)，最后画符号表。</li>
+                    <li>2023 Q16：求 \(e^{1/x}+2x\) 的拐点和渐近线，先分别算垂直、斜渐近线。</li>
+                    <li>2023 Q17：把“在 \(\mathbb R\) 上单调增加”转成 \(f'(x)\ge0\) 恒成立。</li>
+                    <li>2023 Q18：用泰勒或等价无穷小确定常数 \(a,n\)。</li>
+                    <li>2025 Q4：只判断二阶导、单调与极值概念的逻辑关系。</li>
+                    <li>2025 Q16：由“1 处有极值 -2”列两个方程，再求其他极值和拐点。</li>
+                    <li>最后背一次 \(K=|y''|/(1+y'^2)^{3/2}\)。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery"><div class="schedule-time">12:00-13:15</div><div class="schedule-task"><span class="task-dot"></span>午饭、午睡</div><div class="schedule-rule">必须午睡。</div></div>
+              <div class="schedule-row"><div class="schedule-time">13:30-17:00</div><div class="schedule-task"><span class="task-dot"></span>无机化学实验</div><div class="schedule-rule">以实际下课时间为准。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">18:20-19:40</div>
+                <div class="schedule-task"><span class="task-dot"></span>不定积分</div>
+                <div class="schedule-rule">
+                  <p><strong>不背完 24 条再做题，按“方法入口”练。</strong></p>
+                  <ol class="task-steps">
+                    <li>4.1：默写基本积分表中最常错的 8 条。</li>
+                    <li>4.2：第一类换元做 2 题，重点是“凑微分”。</li>
+                    <li>4.2：分部积分做 2 题，先判断 \(u\) 用谁。</li>
+                    <li>4.3：有理函数、三角有理式各做 1 题；先看是否需要除法或拆项。</li>
+                    <li>做到每题都先写一句“我为什么选这个方法”。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row math">
+                <div class="schedule-time">19:50-21:30</div>
+                <div class="schedule-task"><span class="task-dot"></span>定积分与变上限</div>
+                <div class="schedule-rule">
+                  <p><strong>先分清“定积分是一个数”，再做变上限。</strong></p>
+                  <ol class="task-steps">
+                    <li>5.1：复习定义、性质、估值与积分中值定理；把和式极限转定积分再练 1 题。</li>
+                    <li>2025 Q8：上下限都是函数，先写 \(f(\psi)\psi'-f(\varphi)\varphi'\)。</li>
+                    <li>2025 Q10：先展开，再用偶函数、奇函数分别处理。</li>
+                    <li>2025 Q13：分段函数积分要在分段点拆开。</li>
+                    <li>变上限 P1-P6：只练基本求导与链式法则。</li>
+                    <li>变上限 P7-P12：练极限、连续、可导综合题。</li>
+                    <li>有余力再看 Q12 有理函数、Q14 分部积分、Q18 递推。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row english"><div class="schedule-time">21:40-22:20</div><div class="schedule-task"><span class="task-dot"></span>四级写作与翻译</div><div class="schedule-rule">写作骨架 1 篇，翻译 1 句。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">22:30-23:00</div><div class="schedule-task"><span class="task-dot"></span>睡前轻复习，不动笔</div><div class="schedule-rule">口述积分选择树、奇偶性、周期性、变上限求导。</div></div>
+            </div>
+          </details>
+
+          <details class="day-panel" data-date="2026-12-10">
+            <summary>
+              <span class="day-date">12.10 周四</span>
+              <span class="day-theme">完整真题与错题回炉<small>习概课内完成四类证明模板</small></span>
+              <span class="day-summary-tag">整套模拟</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row english"><div class="schedule-time">07:00-07:25</div><div class="schedule-task"><span class="task-dot"></span>四级错词</div><div class="schedule-rule">只过错词。</div></div>
+              <div class="schedule-row"><div class="schedule-time">08:30-10:05</div><div class="schedule-task"><span class="task-dot"></span>无机化学课</div><div class="schedule-rule">课内完成。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">10:25-11:25</div>
+                <div class="schedule-task flex"><span class="task-dot"></span>习概课内数学证明回炉</div>
+                <div class="schedule-rule">
+                  <p><strong>每类模板只写 5 行：条件、构造、定理、结论、易错点。</strong></p>
+                  <ol class="task-steps">
+                    <li>零点定理：构造 \(F(x)\)，验证连续，找两端异号，下结论。</li>
+                    <li>罗尔定理：验证闭区间连续、开区间可导、两端函数值相等。</li>
+                    <li>拉格朗日：把差式写成 \(f(b)-f(a)\)，再用 \(f'(\xi)(b-a)\)。</li>
+                    <li>柯西：先确认 \(g'\ne0\)，再写两个差式之比。</li>
+                    <li>从 2025 Q19、Q20 或 2023 Q19 选一道，写出完整证明。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery">
+                <div class="schedule-time">11:25-12:00</div>
+                <div class="schedule-task"><span class="task-dot"></span>同一课堂检查模拟准备</div>
+                <div class="schedule-rule">
+                  <p><strong>只准备下午模拟，不开新知识。</strong></p>
+                  <ol class="task-steps">
+                    <li>打印或打开一套真题，翻到答题页。</li>
+                    <li>准备红笔、黑笔、演算纸、计时器。</li>
+                    <li>把公式手册折到今天允许查看的那一页，模拟时合上。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery"><div class="schedule-time">12:00-13:15</div><div class="schedule-task"><span class="task-dot"></span>午饭、午睡</div><div class="schedule-rule">为模拟保留精力。</div></div>
+              <div class="schedule-row"><div class="schedule-time">13:30-15:05</div><div class="schedule-task"><span class="task-dot"></span>英语读写译课</div><div class="schedule-rule">课内完成。</div></div>
+              <div class="schedule-row exam">
+                <div class="schedule-time">16:00-18:00</div>
+                <div class="schedule-task"><span class="task-dot"></span>微积分完整限时模拟</div>
+                <div class="schedule-rule">
+                  <p><strong>120 分钟闭卷，严格按考试顺序。</strong></p>
+                  <ol class="task-steps">
+                    <li>先做判断、选择、填空，约 40 分钟；不会的标记后跳过。</li>
+                    <li>再做计算题，约 45 分钟；每题先写方法和条件。</li>
+                    <li>最后做解答与证明，约 30 分钟；证明题即使不会也要写定理条件。</li>
+                    <li>留 5 分钟检查符号、上下限、是否漏写 \(+C\)。</li>
+                    <li>优先做群文件 2026 卷；没有就做 2025-2026 期中卷。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row math">
+                <div class="schedule-time">18:50-20:20</div>
+                <div class="schedule-task"><span class="task-dot"></span>批改整卷</div>
+                <div class="schedule-rule">
+                  <p><strong>先分类，不急着把每道题都重做。</strong></p>
+                  <ol class="task-steps">
+                    <li>红：完全不会或定理条件错；黄：方法会但算错；绿：已掌握。</li>
+                    <li>统计概念错、计算错、审题错各多少题。</li>
+                    <li>红题每题只写“错因、正确方法、下次识别信号”三行。</li>
+                    <li>选最值得抢分的 3 道红题进入下一时段。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row english"><div class="schedule-time">20:30-21:10</div><div class="schedule-task"><span class="task-dot"></span>四级听力与阅读</div><div class="schedule-rule">听力一组、阅读一篇，只复盘错因。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">21:15-22:00</div>
+                <div class="schedule-task"><span class="task-dot"></span>红色错题第一次重做</div>
+                <div class="schedule-rule">
+                  <p><strong>不看答案，重做刚才挑出的 3 道红题。</strong></p>
+                  <ol class="task-steps">
+                    <li>第一步只写题型和方法，不急着算。</li>
+                    <li>第二步完整计算；卡住时标记“卡在哪一步”。</li>
+                    <li>第三步与答案对比，补上遗漏的定理条件或符号。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery"><div class="schedule-time">22:30-23:00</div><div class="schedule-task"><span class="task-dot"></span>睡前轻复习，不动笔</div><div class="schedule-rule">读红色错题页，口述每题“下次先看什么”。</div></div>
+            </div>
+          </details>
+
+          <details class="day-panel" data-date="2026-12-11">
+            <summary>
+              <span class="day-date">12.11 周五</span>
+              <span class="day-theme">微积分期中考试<small>上午只做客观题和最终公式页，下午考试</small></span>
+              <span class="day-summary-tag">第一场考试</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row english"><div class="schedule-time">07:00-07:25</div><div class="schedule-task"><span class="task-dot"></span>四级错词</div><div class="schedule-rule">不背新词。</div></div>
+              <div class="schedule-row"><div class="schedule-time">08:30-10:05</div><div class="schedule-task"><span class="task-dot"></span>微积分课</div><div class="schedule-rule">听最终范围与时间说明。</div></div>
+              <div class="schedule-row math">
+                <div class="schedule-time">10:25-11:05</div>
+                <div class="schedule-task"><span class="task-dot"></span>判断、选择、填空模拟</div>
+                <div class="schedule-rule">
+                  <p><strong>只做客观题，限时 40 分钟，不开大题。</strong></p>
+                  <ol class="task-steps">
+                    <li>判断题遇到“连续、可导、极值、拐点”先找条件是否充分。</li>
+                    <li>选择题超过 3 分钟没入口就标记跳过。</li>
+                    <li>填空题先写公式骨架，再代数；最后检查上下限、绝对值、符号。</li>
+                    <li>用群文件 2026 或 2024 卷；没有就做 2025 卷 Q1-Q10。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row math">
+                <div class="schedule-time">11:05-11:35</div>
+                <div class="schedule-task"><span class="task-dot"></span>最终公式页</div>
+                <div class="schedule-rule">
+                  <p><strong>只看一页，按固定顺序扫过，不学新题。</strong></p>
+                  <ol class="task-steps">
+                    <li>先看 8 个等价无穷小、\(1^\infty\)、导数表。</li>
+                    <li>再看罗尔、拉格朗日、柯西、泰勒的条件。</li>
+                    <li>最后看积分表、变上限求导、奇偶性、Wallis、曲率。</li>
+                    <li>把红色错题的“下次识别信号”再读一遍。</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="schedule-row recovery"><div class="schedule-time">12:35-13:10</div><div class="schedule-task"><span class="task-dot"></span>午饭、午睡</div><div class="schedule-rule">清淡、不过饱；午睡 30 分钟。</div></div>
+              <div class="schedule-row exam"><div class="schedule-time">下午</div><div class="schedule-task"><span class="task-dot"></span>微积分期中考试</div><div class="schedule-rule">先拿判断、选择、填空和会做的计算题。</div></div>
+              <div class="schedule-row english"><div class="schedule-time">18:00-18:50</div><div class="schedule-task"><span class="task-dot"></span>四级听力整套</div><div class="schedule-rule">按考试流程完成。</div></div>
+              <div class="schedule-row english"><div class="schedule-time">18:50-19:40</div><div class="schedule-task"><span class="task-dot"></span>写作与翻译</div><div class="schedule-rule">写作 30 分钟、翻译 20 分钟连做。</div></div>
+              <div class="schedule-row english"><div class="schedule-time">19:50-20:50</div><div class="schedule-task"><span class="task-dot"></span>阅读整套</div><div class="schedule-rule">限时完成。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">21:00-21:30</div><div class="schedule-task"><span class="task-dot"></span>四级错误复盘</div><div class="schedule-rule">留下明早能用的 10 个词、3 个句式。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">21:30-22:40</div><div class="schedule-task"><span class="task-dot"></span>准备考试材料与轻听</div><div class="schedule-rule">证件、笔、耳机、电池；只听熟悉材料。</div></div>
+            </div>
+          </details>
+
+          <details class="day-panel" data-date="2026-12-12">
+            <summary>
+              <span class="day-date">12.12 周六</span>
+              <span class="day-theme">英语四级考试<small>只热身，不学新材料</small></span>
+              <span class="day-summary-tag">第二场考试</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row"><div class="schedule-time">07:00-07:35</div><div class="schedule-task"><span class="task-dot"></span>起床、早餐</div><div class="schedule-rule">不空腹，不喝过量咖啡。</div></div>
+              <div class="schedule-row english"><div class="schedule-time">07:35-08:05</div><div class="schedule-task"><span class="task-dot"></span>听力热身与作文模板</div><div class="schedule-rule">只读熟悉内容。</div></div>
+              <div class="schedule-row"><div class="schedule-time">08:05-08:20</div><div class="schedule-task"><span class="task-dot"></span>检查证件与耳机</div><div class="schedule-rule">以准考证要求为准。</div></div>
+              <div class="schedule-row exam"><div class="schedule-time">09:00-11:20</div><div class="schedule-task"><span class="task-dot"></span>英语四级考试</div><div class="schedule-rule">单题卡住不超过计划时间。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">11:30-15:00</div><div class="schedule-task"><span class="task-dot"></span>午饭、休息、午睡</div><div class="schedule-rule">不对答案，不学习。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">15:25-17:00</div><div class="schedule-task"><span class="task-dot"></span>轻松运动</div><div class="schedule-rule">恢复活动，不追求训练量。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">19:00-19:40</div><div class="schedule-task"><span class="task-dot"></span>一页复盘</div><div class="schedule-rule">只写时间分配、最大失误、下次改法。</div></div>
+            </div>
+          </details>
+
+          <details class="day-panel" data-date="2026-12-13">
+            <summary>
+              <span class="day-date">12.13 周日</span>
+              <span class="day-theme">归档与恢复<small>整理错题，恢复健身，不继续突击</small></span>
+              <span class="day-summary-tag">收尾</span>
+            </summary>
+            <div class="day-body">
+              <div class="schedule-row math"><div class="schedule-time">09:00-10:00</div><div class="schedule-task"><span class="task-dot"></span>数学错题归档</div><div class="schedule-rule">按极限、导数、积分、证明四类整理。</div></div>
+              <div class="schedule-row english"><div class="schedule-time">10:00-11:00</div><div class="schedule-task"><span class="task-dot"></span>英语错词与模板归档</div><div class="schedule-rule">只保留最有用的两页。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">12:00-13:15</div><div class="schedule-task"><span class="task-dot"></span>午饭、午睡</div><div class="schedule-rule">正常恢复。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">15:25-17:00</div><div class="schedule-task"><span class="task-dot"></span>健身</div><div class="schedule-rule">恢复常规训练。</div></div>
+              <div class="schedule-row"><div class="schedule-time">18:30-19:30</div><div class="schedule-task"><span class="task-dot"></span>无机化学补账</div><div class="schedule-rule">处理本周落下的作业和笔记。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">20:30-21:00</div><div class="schedule-task"><span class="task-dot"></span>制定下周计划</div><div class="schedule-rule">数学转期末长期复习。</div></div>
+              <div class="schedule-row recovery"><div class="schedule-time">22:30-22:50</div><div class="schedule-task"><span class="task-dot"></span>睡前轻复习，不动笔</div><div class="schedule-rule">口述本周最熟的 5 个公式。</div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="page-section" id="formulas">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>必须记住的数学公式</h2>
+              <p>先掌握标有“必背”的内容。用搜索、分类和“已记住”按钮管理复习进度；勾选状态保存在当前浏览器。</p>
+            </div>
+            <div class="date-chip">建议每天 5 分钟 + 睡前 10 分钟</div>
+          </div>
+
+          <div class="formula-toolbar">
+            <label class="search-row">
+              <i data-lucide="search"></i>
+              <input id="formula-search" type="search" placeholder="搜索：等价无穷小、罗尔、变上限、Wallis、曲率……">
+            </label>
+            <div class="filter-row" id="formula-filters">
+              <button class="filter-button active" type="button" data-filter="all">全部</button>
+              <button class="filter-button" type="button" data-filter="limits">极限</button>
+              <button class="filter-button" type="button" data-filter="continuity">连续</button>
+              <button class="filter-button" type="button" data-filter="derivative">导数</button>
+              <button class="filter-button" type="button" data-filter="theorem">中值泰勒</button>
+              <button class="filter-button" type="button" data-filter="application">应用曲率</button>
+              <button class="filter-button" type="button" data-filter="integral">不定积分</button>
+              <button class="filter-button" type="button" data-filter="definite">定积分</button>
+              <button class="filter-button" type="button" data-filter="proof">证明</button>
+            </div>
+            <div class="mastery-strip">
+              <span id="mastery-text">已记住 0 / 0</span>
+              <div class="bar"><span id="mastery-fill"></span></div>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="limits">
+            <h3><span>01</span>极限与无穷小</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-equivalence" data-group="limits" data-search="等价无穷小 sin tan arcsin arctan ln e x cos">
+                <div class="formula-head"><h4>八个等价无穷小 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-equivalence" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                \sin x&\sim x, & \tan x&\sim x,\\
+                \arcsin x&\sim x, & \arctan x&\sim x,\\
+                1-\cos x&\sim \frac{x^2}{2}, & e^x-1&\sim x,\\
+                \ln(1+x)&\sim x, & (1+x)^\alpha-1&\sim \alpha x.
+                \end{aligned}
+                \]</div>
+                <p class="formula-hint">只能在乘除因子中优先替换，加减中要谨慎。</p>
+              </article>
+
+              <article class="formula-item" id="f-important-limits" data-group="limits" data-search="两个重要极限 sinx/x e 1+1/x">
+                <div class="formula-head"><h4>两个重要极限 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-important-limits" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \lim_{x\to0}\frac{\sin x}{x}=1,\qquad
+                \lim_{x\to\infty}\left(1+\frac1x\right)^x=e,
+                \]\[
+                \lim_{x\to0}(1+x)^{1/x}=e.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-1inf" data-group="limits" data-search="1的无穷次方 1inf u v 极限">
+                <div class="formula-head"><h4>\(1^\infty\) 型速算 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-1inf" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                u\to1,\ v\to\infty\quad\Longrightarrow\quad
+                u^v\to \exp\!\left[\lim v(u-1)\right].
+                \]</div>
+                <p class="formula-hint">先算指数里的极限，再取 \(e\)。</p>
+              </article>
+
+              <article class="formula-item" id="f-higher-order" data-group="limits" data-search="高阶无穷小 x-sin tan-x arctan">
+                <div class="formula-head"><h4>常用于抵消的高阶无穷小</h4><button class="mark-button" type="button" data-formula-id="f-higher-order" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                x-\sin x\sim\frac{x^3}{6},\quad
+                \tan x-x\sim\frac{x^3}{3},
+                \]\[
+                x-\arctan x\sim\frac{x^3}{3},\quad
+                \tan x-\sin x\sim\frac{x^3}{2}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-squeeze" data-group="limits" data-search="夹逼 迫敛 单调有界 柯西 海涅 Stolz">
+                <div class="formula-head"><h4>数列与极限存在工具</h4><button class="mark-button" type="button" data-formula-id="f-squeeze" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                g_n\le a_n\le h_n,\ \lim g_n=\lim h_n=A
+                \Rightarrow \lim a_n=A.
+                \]\[
+                \{a_n\}\text{ 单调有界}\Rightarrow\{a_n\}\text{ 收敛}.
+                \]\[
+                \{a_n\}\text{ 收敛}\iff\{a_n\}\text{ 为柯西数列}.
+                \]</div>
+                <p class="formula-hint">柯西形式：任给 \(\varepsilon&gt;0\)，存在 \(N\)，当 \(m,n&gt;N\) 时 \(|a_m-a_n|&lt;\varepsilon\)。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="continuity">
+            <h3><span>02</span>连续、间断与闭区间</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-continuity" data-group="continuity" data-search="连续 可导 连续与可导关系">
+                <div class="formula-head"><h4>连续与可导 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-continuity" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f\text{ 在 }x_0\text{ 连续}
+                \iff \lim_{x\to x_0}f(x)=f(x_0).
+                \]\[
+                f\text{ 在 }x_0\text{ 可导}\Rightarrow f\text{ 在 }x_0\text{ 连续},
+                \]\[
+                f\text{ 连续}\nRightarrow f\text{ 可导}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-discontinuity" data-group="continuity" data-search="间断点 可去 跳跃 无穷 振荡 第一类 第二类">
+                <div class="formula-head"><h4>间断点分类 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-discontinuity" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                &\text{第一类：左右极限都存在};\\
+                &\quad f(x_0^-)=f(x_0^+)\ne f(x_0)\Rightarrow\text{可去};\\
+                &\quad f(x_0^-)\ne f(x_0^+)\Rightarrow\text{跳跃};\\
+                &\text{第二类：至少一个单侧极限不存在}.
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-closed-interval" data-group="continuity" data-search="闭区间 连续 有界 最值 介值 零点 一致连续">
+                <div class="formula-head"><h4>闭区间连续函数性质 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-closed-interval" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f\in C[a,b]\Rightarrow
+                \begin{cases}
+                \text{有界;}\\
+                \text{取得最大值与最小值;}\\
+                \text{满足介值定理与零点定理;}\\
+                \text{在 }[a,b]\text{ 上一致连续.}
+                \end{cases}
+                \]</div>
+                <p class="formula-hint">开区间连续不一定一致连续，例如 \(1/x\) 在 \((0,1)\)。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="derivative">
+            <h3><span>03</span>导数与微分</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-derivative-def" data-group="derivative" data-search="导数定义 左右导数">
+                <div class="formula-head"><h4>导数定义 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-derivative-def" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}
+                =\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}.
+                \]\[
+                f'(x_0)\text{ 存在}\iff f'_-(x_0)=f'_+(x_0).
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-basic-derivatives-1" data-group="derivative" data-search="基本导数表 幂 指数 对数 三角">
+                <div class="formula-head"><h4>基本导数表（一） <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-basic-derivatives-1" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                (x^\alpha)'&=\alpha x^{\alpha-1}, &
+                (a^x)'&=a^x\ln a,\\
+                (e^x)'&=e^x, &
+                (\log_a x)'&=\frac1{x\ln a},\\
+                (\ln x)'&=\frac1x, &
+                (\sin x)'&=\cos x,\\
+                (\cos x)'&=-\sin x, &
+                (\tan x)'&=\sec^2x,\\
+                (\cot x)'&=-\csc^2x. &&
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-basic-derivatives-2" data-group="derivative" data-search="反三角 sec csc 导数">
+                <div class="formula-head"><h4>基本导数表（二） <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-basic-derivatives-2" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                (\sec x)'&=\sec x\tan x,&
+                (\csc x)'&=-\csc x\cot x,\\
+                (\arcsin x)'&=\frac1{\sqrt{1-x^2}},&
+                (\arccos x)'&=-\frac1{\sqrt{1-x^2}},\\
+                (\arctan x)'&=\frac1{1+x^2},&
+                (\operatorname{arccot}x)'&=-\frac1{1+x^2}.
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-hyperbolic" data-group="derivative" data-search="双曲 反正弦 反双曲 arsinh arcosh artanh">
+                <div class="formula-head"><h4>老师强调的反双曲函数</h4><button class="mark-button" type="button" data-formula-id="f-hyperbolic" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \operatorname{arsinh}x=\ln(x+\sqrt{x^2+1}),
+                \]\[
+                \operatorname{arcosh}x=\ln(x+\sqrt{x^2-1}),
+                \]\[
+                \operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x}.
+                \]\[
+                (\operatorname{arsinh}x)'=\frac1{\sqrt{x^2+1}},\quad
+                (\operatorname{arcosh}x)'=\frac1{\sqrt{x^2-1}}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-derivative-rules" data-group="derivative" data-search="乘积 商 复合 链式法则 反函数">
+                <div class="formula-head"><h4>求导法则 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-derivative-rules" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                (uv)'=u'v+uv',\quad
+                \left(\frac uv\right)'=\frac{u'v-uv'}{v^2},
+                \]\[
+                \{f[g(x)]\}'=f'[g(x)]g'(x),
+                \]\[
+                [f^{-1}(y)]'=\frac1{f'(x)}\quad(y=f(x)).
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-parametric" data-group="derivative" data-search="参数方程 一阶 二阶导数">
+                <div class="formula-head"><h4>参数方程求导 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-parametric" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                x=x(t),\ y=y(t),
+                \]\[
+                \frac{dy}{dx}=\frac{y'_t}{x'_t},
+                \]\[
+                \frac{d^2y}{dx^2}
+                =\frac{x'_t y''_t-y'_t x''_t}{(x'_t)^3}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-differential" data-group="derivative" data-search="微分 dy f'x dx 可微可导">
+                <div class="formula-head"><h4>微分 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-differential" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                dy=f'(x)\,dx,
+                \]\[
+                f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x,
+                \]\[
+                \text{一元函数：可微}\iff\text{可导}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-leibniz" data-group="derivative" data-search="莱布尼茨 n阶导数">
+                <div class="formula-head"><h4>莱布尼茨公式 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-leibniz" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                (uv)^{(n)}
+                =\sum_{k=0}^{n}\binom nk u^{(n-k)}v^{(k)}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-common-nth" data-group="derivative" data-search="n阶导数 sin cos ln e ax">
+                <div class="formula-head"><h4>常见 \(n\) 阶导数</h4><button class="mark-button" type="button" data-formula-id="f-common-nth" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                (\sin x)^{(n)}=\sin\left(x+\frac{n\pi}{2}\right),
+                \]\[
+                (\cos x)^{(n)}=\cos\left(x+\frac{n\pi}{2}\right),
+                \]\[
+                (e^{ax})^{(n)}=a^n e^{ax},
+                \]\[
+                [\ln(1+x)]^{(n)}
+                =\frac{(-1)^{n-1}(n-1)!}{(1+x)^n}.
+                \]</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="theorem">
+            <h3><span>04</span>中值定理、泰勒与洛必达</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-fermat" data-group="theorem" data-search="费马定理 Fermat 极值">
+                <div class="formula-head"><h4>费马定理</h4><button class="mark-button" type="button" data-formula-id="f-fermat" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                x_0\text{ 为内点极值点且 }f'(x_0)\text{ 存在}
+                \Rightarrow f'(x_0)=0.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-rolle" data-group="theorem" data-search="罗尔定理 Rolle 条件">
+                <div class="formula-head"><h4>罗尔定理 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-rolle" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f\in C[a,b],\ f\text{ 在 }(a,b)\text{ 可导},\ f(a)=f(b),
+                \]\[
+                \Rightarrow \exists\xi\in(a,b),\ f'(\xi)=0.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-lagrange" data-group="theorem" data-search="拉格朗日 Lagrange 中值定理">
+                <div class="formula-head"><h4>拉格朗日中值定理 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-lagrange" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f\in C[a,b],\ f\text{ 在 }(a,b)\text{ 可导}
+                \]\[
+                \Rightarrow \exists\xi\in(a,b),\
+                f(b)-f(a)=f'(\xi)(b-a).
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-cauchy" data-group="theorem" data-search="柯西中值定理 Cauchy">
+                <div class="formula-head"><h4>柯西中值定理 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-cauchy" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \frac{f(b)-f(a)}{g(b)-g(a)}
+                =\frac{f'(\xi)}{g'(\xi)},\quad \xi\in(a,b),
+                \]</div>
+                <p class="formula-hint">前提：\(f,g\) 连续、可导，且 \(g'(x)\ne0\)。</p>
+              </article>
+
+              <article class="formula-item" id="f-lhopital" data-group="theorem" data-search="洛必达 0/0 无穷/无穷">
+                <div class="formula-head"><h4>洛必达法则 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-lhopital" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \frac00\ \text{或}\ \frac{\infty}{\infty}:\quad
+                \lim\frac{f(x)}{g(x)}
+                =\lim\frac{f'(x)}{g'(x)}
+                \]</div>
+                <p class="formula-hint">先确认未定式；能等价替换或约分时先化简。</p>
+              </article>
+
+              <article class="formula-item" id="f-taylor" data-group="theorem" data-search="泰勒公式 皮亚诺 拉格朗日余项">
+                <div class="formula-head"><h4>泰勒公式 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-taylor" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+                +o((x-x_0)^n),
+                \]\[
+                R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}
+                (x-x_0)^{n+1}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-maclaurin-1" data-group="theorem" data-search="麦克劳林 e sin cos ln">
+                <div class="formula-head"><h4>常用麦克劳林展开（一） <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-maclaurin-1" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                e^x&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+o(x^3),\\
+                \sin x&=x-\frac{x^3}{3!}+\frac{x^5}{5!}+o(x^5),\\
+                \cos x&=1-\frac{x^2}{2!}+\frac{x^4}{4!}+o(x^4),\\
+                \ln(1+x)&=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3).
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-maclaurin-2" data-group="theorem" data-search="麦克劳林 二项式 几何 arctan tan arcsin">
+                <div class="formula-head"><h4>常用麦克劳林展开（二） <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-maclaurin-2" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                \frac1{1-x}&=1+x+x^2+\cdots+x^n+o(x^n),\\
+                \frac1{1+x}&=1-x+x^2-\cdots+(-1)^nx^n+o(x^n),\\
+                (1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2),\\
+                \arctan x&=x-\frac{x^3}{3}+\frac{x^5}{5}+o(x^5).
+                \end{aligned}
+                \]</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="application">
+            <h3><span>05</span>导数应用、渐近线与曲率</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-monotonic-extrema" data-group="application" data-search="单调 极值 驻点 不可导点 最值">
+                <div class="formula-head"><h4>单调与极值 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-monotonic-extrema" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f'(x)>0\Rightarrow f\text{ 增},\qquad
+                f'(x)<0\Rightarrow f\text{ 减}.
+                \]\[
+                f'(x_0)=0,\ f''(x_0)>0\Rightarrow\text{极小};
+                \]\[
+                f'(x_0)=0,\ f''(x_0)<0\Rightarrow\text{极大}.
+                \]</div>
+                <p class="formula-hint">极值嫌疑点：\(f'=0\) 与 \(f'\) 不存在的点；闭区间最值还要比较端点。</p>
+              </article>
+
+              <article class="formula-item" id="f-concavity" data-group="application" data-search="凹凸 拐点 二阶导">
+                <div class="formula-head"><h4>凹凸与拐点 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-concavity" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f''(x)>0\Rightarrow\text{凹（开口向上）},
+                \]\[
+                f''(x)<0\Rightarrow\text{凸（开口向下）}.
+                \]\[
+                f''(x_0)=0\text{ 或不存在，且两侧变号}\Rightarrow\text{拐点}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-asymptotes" data-group="application" data-search="渐近线 水平 垂直 斜">
+                <div class="formula-head"><h4>三类渐近线 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-asymptotes" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                x=x_0:\quad \lim_{x\to x_0^\pm}f(x)=\infty,
+                \]\[
+                y=b:\quad \lim_{x\to\pm\infty}f(x)=b,
+                \]\[
+                y=kx+b:\quad
+                k=\lim_{x\to\pm\infty}\frac{f(x)}x,\quad
+                b=\lim_{x\to\pm\infty}[f(x)-kx].
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-curvature" data-group="application" data-search="曲率 曲率半径 参数方程">
+                <div class="formula-head"><h4>曲率与曲率半径 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-curvature" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                K=\frac{|y''|}{(1+y'^2)^{3/2}},\qquad
+                \rho=\frac1K.
+                \]\[
+                K_{\text{参数}}=
+                \frac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-tangent-normal" data-group="application" data-search="切线 法线 方程">
+                <div class="formula-head"><h4>切线与法线 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-tangent-normal" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \text{切线： }y-f(x_0)=f'(x_0)(x-x_0),
+                \]\[
+                \text{法线： }y-f(x_0)=-\frac1{f'(x_0)}(x-x_0).
+                \]</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="integral">
+            <h3><span>06</span>不定积分</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-basic-integrals-1" data-group="integral" data-search="基本积分表 幂 指数 三角">
+                <div class="formula-head"><h4>基本积分表（一） <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-basic-integrals-1" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                \int x^\alpha dx&=\frac{x^{\alpha+1}}{\alpha+1}+C,\\
+                \int\frac{dx}{x}&=\ln|x|+C,\\
+                \int a^x dx&=\frac{a^x}{\ln a}+C,\quad
+                \int e^x dx=e^x+C,\\
+                \int\sin x\,dx&=-\cos x+C,\quad
+                \int\cos x\,dx=\sin x+C,\\
+                \int\sec^2x\,dx&=\tan x+C,\quad
+                \int\csc^2x\,dx=-\cot x+C.
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-basic-integrals-2" data-group="integral" data-search="积分表 sec csc tan cot arctan arcsin 分式">
+                <div class="formula-head"><h4>基本积分表（二） <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-basic-integrals-2" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                \int\tan x\,dx&=-\ln|\cos x|+C,\\
+                \int\cot x\,dx&=\ln|\sin x|+C,\\
+                \int\sec x\,dx&=\ln|\sec x+\tan x|+C,\\
+                \int\csc x\,dx&=\ln|\csc x-\cot x|+C,\\
+                \int\frac{dx}{1+x^2}&=\arctan x+C,\\
+                \int\frac{dx}{\sqrt{1-x^2}}&=\arcsin x+C.
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-integral-forms" data-group="integral" data-search="a2+x2 sqrt x2±a2 积分公式">
+                <div class="formula-head"><h4>常见分式与根式</h4><button class="mark-button" type="button" data-formula-id="f-integral-forms" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa+C,
+                \]\[
+                \int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C,
+                \]\[
+                \int\frac{dx}{x^2-a^2}
+                =\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-parts" data-group="integral" data-search="分部积分 反对幂指三 u dv">
+                <div class="formula-head"><h4>分部积分 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-parts" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \int u\,dv=uv-\int v\,du.
+                \]</div>
+                <p class="formula-hint">选 \(u\) 的口诀：反对幂指三。</p>
+              </article>
+
+              <article class="formula-item" id="f-expsin" data-group="integral" data-search="e ax sin bx cos bx 积分">
+                <div class="formula-head"><h4>指数乘三角</h4><button class="mark-button" type="button" data-formula-id="f-expsin" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \int e^{ax}\sin bx\,dx
+                =\frac{e^{ax}}{a^2+b^2}(a\sin bx-b\cos bx)+C,
+                \]\[
+                \int e^{ax}\cos bx\,dx
+                =\frac{e^{ax}}{a^2+b^2}(a\cos bx+b\sin bx)+C.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-rational-methods" data-group="integral" data-search="有理函数 三角有理式 万能代换 根式">
+                <div class="formula-head"><h4>积分方法选择</h4><button class="mark-button" type="button" data-formula-id="f-rational-methods" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                &\text{有理函数：先除，再部分分式;}\\
+                &\text{三角有理式：先看奇偶，再考虑万能代换;}\\
+                &t=\tan\frac x2:\quad
+                \sin x=\frac{2t}{1+t^2},\ 
+                \cos x=\frac{1-t^2}{1+t^2},\\
+                &\phantom{t=\tan\frac x2:}\quad dx=\frac{2dt}{1+t^2};\\
+                &\text{根式：优先整体代换去掉根号.}
+                \end{aligned}
+                \]</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="definite">
+            <h3><span>07</span>定积分与变上限积分</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-newton" data-group="definite" data-search="牛顿 莱布尼茨 定积分">
+                <div class="formula-head"><h4>牛顿-莱布尼茨公式 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-newton" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \int_a^b f(x)\,dx=F(b)-F(a),\quad F'=f.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-upper-limit" data-group="definite" data-search="变上限积分 积分上限函数 求导">
+                <div class="formula-head"><h4>变上限积分求导 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-upper-limit" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \frac{d}{dx}\int_a^x f(t)\,dt=f(x).
+                \]\[
+                \frac{d}{dx}\int_{\varphi(x)}^{\psi(x)}f(t)\,dt
+                =f(\psi(x))\psi'(x)-f(\varphi(x))\varphi'(x).
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-upper-general" data-group="definite" data-search="被积函数含x 莱布尼茨积分求导">
+                <div class="formula-head"><h4>被积函数含 \(x\)</h4><button class="mark-button" type="button" data-formula-id="f-upper-general" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \frac{d}{dx}\int_{a(x)}^{b(x)}f(x,t)\,dt
+                =f(x,b(x))b'(x)-f(x,a(x))a'(x)
+                \]\[
+                +\int_{a(x)}^{b(x)}\frac{\partial f}{\partial x}(x,t)\,dt.
+                \]</div>
+                <p class="formula-hint">第 5 章若只给基础变上限公式，至少要先处理被积函数中的 \(x\)。</p>
+              </article>
+
+              <article class="formula-item" id="f-symmetry" data-group="definite" data-search="定积分 奇偶 对称 区间">
+                <div class="formula-head"><h4>对称区间奇偶性 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-symmetry" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \int_{-a}^{a}f(x)\,dx=
+                \begin{cases}
+                0,&f\text{ 为奇函数},\\[2mm]
+                2\int_0^af(x)\,dx,&f\text{ 为偶函数}.
+                \end{cases}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-periodic" data-group="definite" data-search="定积分 周期函数 平移">
+                <div class="formula-head"><h4>周期性</h4><button class="mark-button" type="button" data-formula-id="f-periodic" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f(x+T)=f(x)\Rightarrow
+                \int_a^{a+T}f(x)\,dx=\int_0^Tf(x)\,dx.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-special-symmetry" data-group="definite" data-search="区间再现 π-x sin 对称">
+                <div class="formula-head"><h4>常用对称等式 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-special-symmetry" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \int_0^af(x)\,dx=\int_0^af(a-x)\,dx,
+                \]\[
+                \int_0^\pi xf(\sin x)\,dx
+                =\frac{\pi}{2}\int_0^\pi f(\sin x)\,dx,
+                \]\[
+                \int_0^{\pi/2}f(\sin x)\,dx
+                =\int_0^{\pi/2}f(\cos x)\,dx.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-wallis" data-group="definite" data-search="Wallis sin n cos n">
+                <div class="formula-head"><h4>Wallis 公式 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-wallis" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                I_n=\int_0^{\pi/2}\sin^n x\,dx
+                =\int_0^{\pi/2}\cos^n x\,dx,
+                \]\[
+                I_{2m}=\frac{(2m-1)!!}{(2m)!!}\frac{\pi}{2},\qquad
+                I_{2m+1}=\frac{(2m)!!}{(2m+1)!!}.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-riemann" data-group="definite" data-search="黎曼和 定积分定义 数列极限">
+                <div class="formula-head"><h4>和式极限转定积分</h4><button class="mark-button" type="button" data-formula-id="f-riemann" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \lim_{n\to\infty}\frac1n
+                \sum_{k=1}^{n}f\left(\frac kn\right)
+                =\int_0^1f(x)\,dx.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-integral-mvt" data-group="definite" data-search="积分中值定理 估值">
+                <div class="formula-head"><h4>积分中值定理与估值 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-integral-mvt" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f\in C[a,b]\Rightarrow
+                \int_a^bf(x)\,dx=f(\xi)(b-a),
+                \]\[
+                m\le f(x)\le M\Rightarrow
+                m(b-a)\le\int_a^bf(x)\,dx\le M(b-a).
+                \]</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="proof">
+            <h3><span>08</span>证明题必会入口</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="f-zero-theorem" data-group="proof" data-search="零点定理 根 存在 唯一 单调">
+                <div class="formula-head"><h4>方程有根与唯一根 <strong>必背</strong></h4><button class="mark-button" type="button" data-formula-id="f-zero-theorem" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                f\in C[a,b],\quad f(a)f(b)<0
+                \Rightarrow\exists\xi\in(a,b),\ f(\xi)=0.
+                \]</div>
+                <p class="formula-hint">唯一性：再证 \(f\) 严格单调，或 \(f'\ne0\)。</p>
+              </article>
+
+              <article class="formula-item" id="f-proof-inequality" data-group="proof" data-search="不等式 证明 单调 最值 拉格朗日 泰勒">
+                <div class="formula-head"><h4>证明不等式四选一</h4><button class="mark-button" type="button" data-formula-id="f-proof-inequality" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                &\text{移项构造 }F(x)=\text{左}-\text{右};\\
+                &\text{先用 }F'\text{ 判断单调，再看端点};\\
+                &\text{差式像 }f(b)-f(a)\text{ 时用拉格朗日};\\
+                &\text{含二阶信息时用泰勒展开估计余项}.
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-sequence-proof" data-group="proof" data-search="数列 证明 收敛 单调有界 柯西 夹逼">
+                <div class="formula-head"><h4>数列证明三步定位</h4><button class="mark-button" type="button" data-formula-id="f-sequence-proof" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \begin{aligned}
+                &\text{递推式：先猜界，再证单调有界};\\
+                &\text{误差 }{<}r^n\text{：用柯西准则或压缩};\\
+                &\text{被夹在已知极限之间：用迫敛准则}.
+                \end{aligned}
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="f-integral-proof" data-group="proof" data-search="积分等式 变上限 构造">
+                <div class="formula-head"><h4>含积分等式的证明</h4><button class="mark-button" type="button" data-formula-id="f-integral-proof" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button></div>
+                <div class="math-block">\[
+                \text{令 }F(x)=\int_a^x f(t)\,dt
+                \]</div>
+                <p class="formula-hint">再对 \(F\) 用零点、罗尔或单调性；分部积分常把 \(f'\) 与 \(f\) 联系起来。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="empty-state" id="formula-empty">没有匹配的公式，换个关键词或切回“全部”。</div>
+        </div>
+      </section>
+
+      <section class="page-section" id="flashcards">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>5 分钟随机抽背</h2>
+              <p>适合课间和排队。先口述，再显示答案；连续抽到不熟的题时，回公式库标记为未掌握。</p>
+            </div>
+            <div class="date-chip">不动笔 / 每天 3 至 5 张</div>
+          </div>
+          <div class="flashcard-shell">
+            <div class="flashcard">
+              <div class="flashcard-label" id="flash-card-category">Limits</div>
+              <h3 id="flash-question">点击“抽一张”开始。</h3>
+              <div class="flash-answer hidden-answer" id="flash-answer">答案先遮住，口述完再看。</div>
+              <div class="flash-actions">
+                <button class="primary-button" type="button" id="flash-draw"><i data-lucide="shuffle"></i>抽一张</button>
+                <button class="secondary-button" type="button" id="flash-reveal"><i data-lucide="eye"></i>显示答案</button>
+                <button class="secondary-button" type="button" id="flash-known"><i data-lucide="badge-check"></i>这张记住了</button>
+              </div>
+            </div>
+            <aside class="flash-side">
+              <h3>轻复习怎么用</h3>
+              <p>每晚 22:30 后不写新步骤，只做口述和识别。</p>
+              <ol class="review-steps">
+                <li><span>1</span><div>先看题目，说出方法入口，不急着背整段文字。</div></li>
+                <li><span>2</span><div>显示答案后，用自己的话说出条件和容易错的地方。</div></li>
+                <li><span>3</span><div>不熟就点“这张记住了”之前先再抽一次，避免假掌握。</div></li>
+                <li><span>4</span><div>每天只抽 3 至 5 张，连续几天复习同一组。</div></li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="papers">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>真题、材料与范围边界</h2>
+              <p>先做最近三年，再回到汇编。老师最新范围高于公式手册前言中的通用范围说明。</p>
+            </div>
+            <div class="date-chip">最新三年优先</div>
+          </div>
+          <div class="paper-grid">
+            <div class="paper-item"><strong>群文件最近三年期中卷</strong><span>第一优先；目前未在电脑中找到，先下载 2026、2025、2024。</span></div>
+            <div class="paper-item"><strong>2025-2026 期中</strong><span>真题汇编 PDF 324-329 页；可作周四完整模拟。</span></div>
+            <div class="paper-item"><strong>2023-2024 期中</strong><span>真题汇编 PDF 292-297 页；用于客观题和证明题回炉。</span></div>
+            <div class="paper-item"><strong>老师 86 页知识点选讲</strong><span>P3-35 极限连续；P37-60 导数；P61-74 证明；P75-86 2025 真题。</span></div>
+            <div class="paper-item"><strong>变上限积分 30 页题单</strong><span>P1-P20 为核心；P21-P30 仅在正确率过 70% 后继续。</span></div>
+            <div class="paper-item"><strong>公式定理手册</strong><span>极限 5-8 页；导数 8-14 页；积分 14-20 页；速查 39 页；证明 41-42 页。</span></div>
+          </div>
+          <div class="boundary-list">
+            <div class="boundary-item"><strong>计入考试：</strong>第 1 章至第 5 章 5.3，包含第 3 章曲线曲率与定积分计算。</div>
+            <div class="boundary-item"><strong>不作为主线：</strong>第 5 章 5.4 弧长与曲率。你已经学过，但本周只保留第 3 章曲率公式。</div>
+            <div class="boundary-item"><strong>新增题型：</strong>判断题重点查定理条件、反例、连续与可导、极值与拐点、变上限求导。</div>
+            <div class="boundary-item"><strong>不做：</strong>从头重刷整套视频、继续抄公式、在周四以后开新难题。</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="content-width">
+          <span>微积分期中 × CET4 冲刺台 / 2026-12-07 至 12-13</span>
+          <span>公式勾选状态只保存在当前浏览器</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tju-calculus-mastery-v1';
+    const dayFocus = {
+      7: ['极限、连续、数列证明', '先用知识点选讲 P3-P20 诊断，再做 2025 客观题；生态课内完成数学和四级听力。'],
+      8: ['导数计算与第 3 章前半', '习概课内完成四级阅读翻译和导数公式回忆；晚间集中中值定理、洛必达和泰勒。'],
+      9: ['导数应用、积分与变上限', '实验结束后集中补积分；晚上做变上限 P1-P12，不把积分拖到周五。'],
+      10: ['完整真题与错题回炉', '16:00-18:00 闭卷模拟；晚上按红黄绿重做，不重看整套课程。'],
+      11: ['微积分期中考试', '上午只做客观题和最终公式页；下午考试，晚上切换四级。'],
+      12: ['英语四级考试', '只热身，不学新材料。考后不对答案。'],
+      13: ['归档与恢复', '整理错题、恢复健身、处理化学欠账，结束突击。']
+    };
+
+    const flashcards = [
+      {category: 'Limits', q: '写出 8 个常用等价无穷小。', a: String.raw`\[
+        \sin x,\tan x,\arcsin x,\arctan x\sim x,\quad
+        1-\cos x\sim\frac{x^2}{2},
+        \]\[
+        e^x-1\sim x,\quad \ln(1+x)\sim x,\quad
+        (1+x)^\alpha-1\sim\alpha x.
+        \]`},
+      {category: 'Limits', q: '写出 1 的无穷次型速算公式。', a: String.raw`\[
+        u\to1,\ v\to\infty\Rightarrow
+        u^v\to\exp[\lim v(u-1)].
+        \]`},
+      {category: 'Continuity', q: '连续、可导、可微之间是什么关系？', a: String.raw`\[
+        \text{可微}\iff\text{可导}\Rightarrow\text{连续},\quad
+        \text{连续}\nRightarrow\text{可导}.
+        \]`},
+      {category: 'Continuity', q: '闭区间连续函数有哪些核心性质？', a: String.raw`\[
+        \text{有界、最值、介值、零点，并且一致连续。}
+        \]`},
+      {category: 'Derivative', q: '写出参数方程一阶和二阶导数。', a: String.raw`\[
+        \frac{dy}{dx}=\frac{y'_t}{x'_t},\qquad
+        \frac{d^2y}{dx^2}
+        =\frac{x'_t y''_t-y'_t x''_t}{(x'_t)^3}.
+        \]`},
+      {category: 'Derivative', q: '写出乘积的 n 阶导数公式。', a: String.raw`\[
+        (uv)^{(n)}=\sum_{k=0}^{n}\binom nk
+        u^{(n-k)}v^{(k)}.
+        \]`},
+      {category: 'Theorems', q: '罗尔定理的条件和结论是什么？', a: String.raw`\[
+        f\in C[a,b],\ f\text{ 在 }(a,b)\text{ 可导},\ f(a)=f(b)
+        \Rightarrow\exists\xi\in(a,b),f'(\xi)=0.
+        \]`},
+      {category: 'Theorems', q: '拉格朗日中值定理给出什么等式？', a: String.raw`\[
+        f(b)-f(a)=f'(\xi)(b-a).
+        \]`},
+      {category: 'Theorems', q: '写出带拉格朗日余项的泰勒公式。', a: String.raw`\[
+        f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+        +\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
+        \]`},
+      {category: 'Applications', q: '斜渐近线怎么求？', a: String.raw`\[
+        k=\lim_{x\to\pm\infty}\frac{f(x)}x,\quad
+        b=\lim_{x\to\infty}[f(x)-kx].
+        \]`},
+      {category: 'Applications', q: '写出曲率和曲率半径。', a: String.raw`\[
+        K=\frac{|y''|}{(1+y'^2)^{3/2}},\qquad \rho=\frac1K.
+        \]`},
+      {category: 'Integrals', q: '写出分部积分公式和选 u 的口诀。', a: String.raw`\[
+        \int u\,dv=uv-\int v\,du;\qquad \text{反对幂指三。}
+        \]`},
+      {category: 'Integrals', q: '写出变上限积分求导公式。', a: String.raw`\[
+        \frac{d}{dx}\int_{\varphi(x)}^{\psi(x)}f(t)\,dt
+        =f(\psi(x))\psi'(x)-f(\varphi(x))\varphi'(x).
+        \]`},
+      {category: 'Definite', q: '奇偶函数在对称区间上的积分是什么？', a: String.raw`\[
+        \int_{-a}^a f(x)dx=
+        \begin{cases}
+        0,&f\text{ 奇},\\
+        2\int_0^a f(x)dx,&f\text{ 偶}.
+        \end{cases}
+        \]`},
+      {category: 'Definite', q: '写出 Wallis 公式。', a: String.raw`\[
+        I_{2m}=\frac{(2m-1)!!}{(2m)!!}\frac\pi2,\qquad
+        I_{2m+1}=\frac{(2m)!!}{(2m+1)!!}.
+        \]`},
+      {category: 'Definite', q: '怎样把和式极限转成定积分？', a: String.raw`\[
+        \lim_{n\to\infty}\frac1n\sum_{k=1}^{n}
+        f\left(\frac kn\right)=\int_0^1f(x)dx.
+        \]`},
+      {category: 'Proof', q: '证明方程有根、唯一根分别先用什么？', a: String.raw`\[
+        \text{存在：零点定理；唯一：再证严格单调。}
+        \]`},
+      {category: 'Proof', q: '数列用递推式给出时，常见证明路线是什么？', a: String.raw`\[
+        \text{先猜界，再证单调有界；必要时用柯西准则。}
+        \]`}
+    ];
+
+    function safeParse(json, fallback) {
+      try { return JSON.parse(json) || fallback; } catch { return fallback; }
+    }
+
+    function initIcons() {
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setupCountdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const mathExam = new Date(2026, 11, 11);
+      const cet = new Date(2026, 11, 12);
+      const days = (target) => Math.max(0, Math.ceil((target - today) / 86400000));
+      const mathEl = document.getElementById('math-countdown');
+      const cetEl = document.getElementById('cet-countdown');
+      if (mathEl) mathEl.textContent = days(mathExam) + ' 天';
+      if (cetEl) cetEl.textContent = days(cet) + ' 天';
+    }
+
+    function setupToday() {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      document.getElementById('today-date').textContent = iso;
+      let title = '今晚只做准备，不开新题';
+      let copy = '整理真题、公式手册和变上限积分题单；抽 3 张公式卡；23:30 前睡觉。';
+      if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+        const focus = dayFocus[now.getDate()];
+        if (focus) [title, copy] = focus;
+      }
+      document.getElementById('today-focus-title').textContent = title;
+      document.getElementById('today-focus-copy').textContent = copy;
+      document.querySelectorAll('.day-panel').forEach(panel => {
+        if (panel.dataset.date === iso) {
+          panel.classList.add('today');
+          panel.open = true;
+        }
+      });
+    }
+
+    function setupNav() {
+      const links = [...document.querySelectorAll('.nav-link')];
+      const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        });
+      }, {rootMargin: '-20% 0px -65% 0px'});
+      sections.forEach(section => observer.observe(section));
+      document.querySelectorAll('[data-scroll]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelector(button.dataset.scroll)?.scrollIntoView({behavior: 'smooth'});
+        });
+      });
+    }
+
+    function setupFormulaMastery() {
+      const items = [...document.querySelectorAll('.formula-item')]
+        .filter(item => item.querySelector('.mark-button[data-formula-id]'));
+      const state = safeParse(localStorage.getItem(STORAGE_KEY), {});
+
+      function updateProgress() {
+        const mastered = Object.values(state).filter(Boolean).length;
+        const total = items.length;
+        const pct = total ? Math.round(mastered / total * 100) : 0;
+        document.getElementById('mastery-text').textContent = `已记住 ${mastered} / ${total}`;
+        document.getElementById('hero-mastery').textContent = `${mastered} / ${total}`;
+        document.getElementById('mastery-fill').style.width = pct + '%';
+        document.getElementById('side-progress-fill').style.width = pct + '%';
+        document.getElementById('side-progress-text').textContent = pct + '%';
+      }
+
+      items.forEach(item => {
+        const button = item.querySelector('.mark-button');
+        const id = button.dataset.formulaId;
+        const sync = () => {
+          button.setAttribute('aria-pressed', String(Boolean(state[id])));
+          item.classList.toggle('mastered', Boolean(state[id]));
+        };
+        sync();
+        button.addEventListener('click', () => {
+          state[id] = !state[id];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          sync();
+          updateProgress();
+        });
+      });
+      updateProgress();
+    }
+
+    function setupFormulaFilters() {
+      const items = [...document.querySelectorAll('.formula-item')];
+      const sections = [...document.querySelectorAll('.formula-section')];
+      const input = document.getElementById('formula-search');
+      const buttons = [...document.querySelectorAll('#formula-filters .filter-button')];
+      const empty = document.getElementById('formula-empty');
+      let active = 'all';
+
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        items.forEach(item => {
+          const groupMatch = active === 'all' || item.dataset.group === active;
+          const textMatch = !query || (item.dataset.search + ' ' + item.textContent).toLowerCase().includes(query);
+          const show = groupMatch && textMatch;
+          item.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        sections.forEach(section => {
+          section.style.display = [...section.querySelectorAll('.formula-item')].some(item => !item.classList.contains('hidden')) ? '' : 'none';
+        });
+        empty.classList.toggle('visible', visible === 0);
+      }
+
+      input.addEventListener('input', apply);
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          active = button.dataset.filter;
+          buttons.forEach(b => b.classList.toggle('active', b === button));
+          apply();
+        });
+      });
+    }
+
+    function setupFlashcards() {
+      let current = null;
+      let currentIndex = -1;
+      const categoryEl = document.getElementById('flash-card-category');
+      const questionEl = document.getElementById('flash-question');
+      const answerEl = document.getElementById('flash-answer');
+
+      function draw() {
+        if (flashcards.length < 2) return;
+        let next = currentIndex;
+        while (next === currentIndex) next = Math.floor(Math.random() * flashcards.length);
+        currentIndex = next;
+        current = flashcards[next];
+        categoryEl.textContent = current.category;
+        questionEl.textContent = current.q;
+        answerEl.classList.add('hidden-answer');
+        answerEl.innerHTML = '答案先遮住，口述完再看。';
+      }
+
+      async function reveal() {
+        if (!current) draw();
+        answerEl.classList.remove('hidden-answer');
+        answerEl.innerHTML = current.a;
+        if (window.MathJax?.typesetPromise) await MathJax.typesetPromise([answerEl]);
+      }
+
+      document.getElementById('flash-draw').addEventListener('click', draw);
+      document.getElementById('flash-reveal').addEventListener('click', reveal);
+      document.getElementById('flash-known').addEventListener('click', () => {
+        if (!current) return;
+        answerEl.classList.remove('hidden-answer');
+        answerEl.innerHTML = '<div class="math-block" style="color:#ffb38f">已记录为看过。继续抽下一张，过一天再复测。</div>';
+      });
+      draw();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initIcons();
+      setupCountdown();
+      setupToday();
+      setupNav();
+      setupFormulaMastery();
+      setupFormulaFilters();
+      setupFlashcards();
+      document.getElementById('print-button').addEventListener('click', () => window.print());
+      window.addEventListener('load', initIcons);
+    });
+  </script>
+</body>
+</html>
