@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>英语四级考前作战页</title>
+  <script defer src="./assets/lucide.min.js"></script>
+  <style>
+    :root {
+      --ink: #17211b;
+      --ink-soft: #3d4942;
+      --paper: #f4f6f3;
+      --white: #ffffff;
+      --line: #d7ded8;
+      --orange: #ef6436;
+      --orange-soft: #fff0e9;
+      --green: #2d6c4d;
+      --green-soft: #e8f2ec;
+      --blue: #2d5f8c;
+      --blue-soft: #e9f0f7;
+      --yellow: #d9ad35;
+      --yellow-soft: #fbf3d8;
+      --red: #b64a37;
+      --muted: #6c786f;
+      --radius: 8px;
+      --shadow: 0 14px 34px rgba(25, 38, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 10px clamp(18px, 4vw, 52px);
+      color: #f6f3eb;
+      background: #111916;
+      border-bottom: 1px solid #304039;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand strong {
+      display: block;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+    }
+
+    .brand span { display: block; color: #9fb0a6; font-size: 11px; }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .top-nav a {
+      padding: 7px 10px;
+      color: #cbd5cf;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .top-nav a:hover { color: #fff; background: #202c26; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      padding: 42px clamp(20px, 5vw, 72px) 36px;
+      overflow: hidden;
+      color: #f8f5ee;
+      background: #122019;
+      border-bottom: 8px solid var(--orange);
+    }
+
+    .hero::before {
+      content: "CET4 / 710";
+      position: absolute;
+      right: -10px;
+      bottom: -25px;
+      z-index: -1;
+      color: rgba(255, 255, 255, 0.045);
+      font-family: "Arial Black", sans-serif;
+      font-size: clamp(80px, 13vw, 190px);
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      color: #ffb18e;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 12px 0 12px;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: 1.04;
+    }
+
+    .hero p {
+      max-width: 820px;
+      margin: 0;
+      color: #cbd5cf;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 22px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .tab-button,
+    .word-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+    }
+
+    .primary-button {
+      color: #171b18;
+      background: var(--orange);
+      font-weight: 800;
+    }
+
+    .secondary-button {
+      color: #f7f4ec;
+      background: transparent;
+      border-color: #596a61;
+    }
+
+    .secondary-button:hover { background: #223029; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      max-width: 1000px;
+      margin-top: 30px;
+      overflow: hidden;
+      background: #35453c;
+      border: 1px solid #35453c;
+      border-radius: var(--radius);
+    }
+
+    .stat {
+      min-height: 84px;
+      padding: 14px 15px;
+      background: #18231e;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 24px;
+    }
+
+    .stat span { color: #9eb0a5; font-size: 11px; }
+
+    main { width: min(1180px, 100%); margin: 0 auto; }
+
+    .section {
+      padding: 34px clamp(18px, 4vw, 46px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:nth-of-type(even) { background: rgba(255, 255, 255, 0.62); }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .flow-step {
+      min-height: 120px;
+      padding: 13px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius);
+    }
+
+    .flow-step strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .flow-step span { color: var(--muted); font-size: 12px; }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .strategy-item {
+      padding: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--orange);
+      border-radius: var(--radius);
+    }
+
+    .strategy-item:nth-child(2) { border-left-color: var(--blue); }
+    .strategy-item:nth-child(3) { border-left-color: var(--green); }
+    .strategy-item:nth-child(4) { border-left-color: var(--yellow); }
+
+    .strategy-item h3 { margin: 0 0 8px; font-size: 17px; }
+    .strategy-item p { margin: 0; color: var(--ink-soft); font-size: 12px; }
+
+    .rule-list {
+      display: grid;
+      gap: 7px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-list li {
+      position: relative;
+      padding-left: 13px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .rule-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: #fff;
+      background: #234f76;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) { background: #f2f7fa; }
+
+    .predict-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .predict-item {
+      padding: 15px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .predict-item strong { display: block; font-size: 15px; }
+    .predict-item span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+
+    .word-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-button {
+      min-height: 34px;
+      padding: 6px 10px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border-color: var(--line);
+      font-size: 12px;
+    }
+
+    .tab-button.active {
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .word-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      min-width: 230px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 7px;
+      overflow: hidden;
+      background: #dfe5df;
+      border-radius: 999px;
+    }
+
+    .progress-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--green);
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .word-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 9px;
+      align-items: start;
+      min-height: 72px;
+      padding: 11px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .word-item.mastered { background: #eff7f1; border-color: #bad2c1; }
+
+    .word-check {
+      width: 31px;
+      min-height: 31px;
+      padding: 0;
+      color: var(--muted);
+      background: var(--paper);
+      border-color: var(--line);
+    }
+
+    .word-check[aria-pressed="true"] {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .word-en { font-weight: 800; font-size: 13px; }
+    .word-zh { margin-top: 2px; color: var(--ink-soft); font-size: 12px; }
+    .word-tip { margin-top: 3px; color: var(--muted); font-size: 11px; }
+
+    .drill {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 0.45fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .drill-card {
+      min-height: 190px;
+      padding: 20px;
+      color: #f7f4ec;
+      background: #122019;
+      border-bottom: 5px solid var(--orange);
+      border-radius: var(--radius);
+    }
+
+    .drill-label { color: #ffb18e; font-size: 10px; font-weight: 800; }
+    .drill-question { margin: 14px 0; font-size: 28px; font-weight: 800; }
+    .drill-answer { min-height: 36px; color: #cbd5cf; }
+    .drill-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      padding: 11px 13px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 12px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .download-item {
+      padding: 15px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .download-item a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer {
+      padding: 24px clamp(18px, 4vw, 46px);
+      color: #91a198;
+      background: #111916;
+      font-size: 11px;
+    }
+
+    @media (max-width: 980px) {
+      .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strategy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .predict-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 8px 12px;
+      }
+      .brand strong { font-size: 14px; white-space: nowrap; }
+      .top-nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .hero { padding: 30px 18px 26px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .section { padding: 28px 16px; }
+      .section-head { grid-template-columns: 1fr; }
+      .flow-grid,
+      .strategy-grid,
+      .predict-grid,
+      .word-grid,
+      .drill,
+      .checklist,
+      .download-grid { grid-template-columns: 1fr; }
+      .word-progress { margin-left: 0; width: 100%; }
+      .top-nav a { padding: 5px 7px; }
+    }
+
+    @media print {
+      .topbar, .hero-actions, .word-toolbar, .drill-actions { display: none; }
+      body { background: #fff; }
+      .section { break-inside: avoid; background: #fff !important; }
+      .word-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span><strong>四级考前作战页</strong><span>2026年12月 · CET4</span></span>
+    </a>
+    <nav class="top-nav">
+      <a href="./index.html">数学冲刺台</a>
+      <a href="#flow">流程</a>
+      <a href="#strategy">策略</a>
+      <a href="#words">每日词汇</a>
+      <a href="#download">下载</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Lecture-Based Final Review / 2026.12</div>
+    <h1>先保格式和流程，再用预测补高频</h1>
+    <p>写作先审题，听力边听边涂，阅读先做 B/C，翻译先找主干。下面内容来自四级模考讲座、写作与翻译预测、保命词和真题词组资料。</p>
+    <div class="hero-actions">
+      <a class="primary-button" href="#words"><i data-lucide="book-open-check"></i>开始每日词汇</a>
+      <a class="secondary-button" href="#strategy"><i data-lucide="list-checks"></i>看四大策略</a>
+      <a class="secondary-button" href="./cet4-guide.pdf" target="_blank"><i data-lucide="file-text"></i>打开考前手册</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>150-180</strong><span>写作建议词数</span></div>
+      <div class="stat"><strong>9 + 6</strong><span>听力保底正确题数</span></div>
+      <div class="stat"><strong>7 + 7</strong><span>阅读 B/C 保底正确题数</span></div>
+      <div class="stat"><strong>70 分钟</strong><span>阅读与翻译二卷</span></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="flow">
+      <div class="section-head">
+        <div><h2>考试流程</h2><p>不要在未获指令时提前翻看后续试题；听力没有额外填涂时间。</p></div>
+        <div class="chip">按考场广播执行</div>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step"><strong>8:45</strong><span>入场、证件、调频试音。耳机放旁边。</span></div>
+        <div class="flow-step"><strong>9:00</strong><span>发卷、条形码、个人信息。</span></div>
+        <div class="flow-step"><strong>9:10-9:40</strong><span>写作。1分钟审题，150-180词。</span></div>
+        <div class="flow-step"><strong>9:40-10:05</strong><span>听力。边听、边选、边涂，结束后收答题卡1。</span></div>
+        <div class="flow-step"><strong>10:10-11:20</strong><span>阅读与翻译。先浏览翻译，再做B/C、翻译、A。</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="strategy">
+      <div class="section-head">
+        <div><h2>四大板块核心动作</h2><p>先做能稳定拿分的事。模板、技巧和预测都必须服从题干。</p></div>
+        <div class="chip">先动作，后预测</div>
+      </div>
+      <div class="strategy-grid">
+        <article class="strategy-item">
+          <h3>写作</h3>
+          <p>审文体、对象、任务和话题；应用文保格式，议论文保两段理由。</p>
+          <ul class="rule-list">
+            <li>应用文：书信、新闻、通知、广告。</li>
+            <li>150-180词，不为了长度写不会的句子。</li>
+            <li>跑题比模板明显更危险。</li>
+          </ul>
+        </article>
+        <article class="strategy-item">
+          <h3>听力</h3>
+          <p>听前画1-3个关键词，听时顺序推进，听见优先于理解。</p>
+          <ul class="rule-list">
+            <li>名词优先，否定词必画。</li>
+            <li>转折、原因、观点词后集中。</li>
+            <li>不听问题，不停留在上一题。</li>
+          </ul>
+        </article>
+        <article class="strategy-item">
+          <h3>阅读</h3>
+          <p>二卷顺序：浏览翻译 → C → B → 涂卡 → 翻译 → A。</p>
+          <ul class="rule-list">
+            <li>C两篇约28分钟，目标7题。</li>
+            <li>B约18分钟，按文章顺序匹配。</li>
+            <li>A最后做，先按词性分类选项。</li>
+          </ul>
+        </article>
+        <article class="strategy-item">
+          <h3>翻译</h3>
+          <p>先找主谓宾，再做难词降级和长句拆分，最后加简单逻辑。</p>
+          <ul class="rule-list">
+            <li>不会的词换成简单解释。</li>
+            <li>一句太长就拆成两句。</li>
+            <li>检查主谓、单复数、时态和拼写。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>阅读与翻译时间表</h2><p>这套顺序用于保护更容易得分的仔细阅读和长篇阅读。</p></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>顺序</th><th>时间</th><th>动作</th></tr></thead>
+          <tbody>
+            <tr><td>先看翻译</td><td>0.5-1分钟</td><td>只看中文，圈出暂时不会写的词。</td></tr>
+            <tr><td>仔细阅读 C</td><td>28分钟</td><td>先答问题本身，抓结构、逻辑和同义替换。</td></tr>
+            <tr><td>长篇阅读 B</td><td>18分钟</td><td>题干画关键词，按文章顺序匹配，选过段落划掉。</td></tr>
+            <tr><td>填涂 B/C</td><td>1-2分钟</td><td>先涂卡，稳定心态。</td></tr>
+            <tr><td>翻译</td><td>15-20分钟</td><td>主干、降级、简化、逻辑、检查。</td></tr>
+            <tr><td>选词填空 A</td><td>6-8分钟</td><td>最后做，先给选项标词性。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>写作与翻译预测速查</h2><p>预测用于准备高频话题，不是保证题。正式考试先审题。</p></div>
+        <div class="chip">6个写作 + 3个翻译</div>
+      </div>
+      <div class="predict-grid">
+        <div class="predict-item"><strong>写作：人工智能</strong><span>效率、便利、责任使用、独立思考、依赖风险。</span></div>
+        <div class="predict-item"><strong>写作：英语学习</strong><span>全球沟通、学术阅读、职业机会、必修课价值。</span></div>
+        <div class="predict-item"><strong>写作：传统文化</strong><span>课程、讲座、社团、图书馆资源、文化认同。</span></div>
+        <div class="predict-item"><strong>写作：社交技能</strong><span>人际关系、沟通、解决冲突、团队合作、职业发展。</span></div>
+        <div class="predict-item"><strong>写作：健康生活</strong><span>均衡饮食、规律运动、睡眠、压力管理、学习效率。</span></div>
+        <div class="predict-item"><strong>写作：短视频</strong><span>娱乐与学习机会、沉迷、虚假信息、注意力缩短。</span></div>
+        <div class="predict-item"><strong>翻译：银发经济</strong><span>人口结构、老年消费、健康服务、旅游、兴趣课程、就业。</span></div>
+        <div class="predict-item"><strong>翻译：中国书法</strong><span>汉字艺术、文人智慧、修心、改革开放、电子设备普及。</span></div>
+        <div class="predict-item"><strong>翻译：文化出海</strong><span>国风动画、游戏、手工艺、网络平台、神话服饰、文化出口。</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="words">
+      <div class="section-head">
+        <div><h2>每日词汇复习</h2><p>先遮住中文回忆，再拼写，最后放进搭配。勾选状态保存在当前浏览器。</p></div>
+        <div class="chip">每天20分钟</div>
+      </div>
+      <div class="word-toolbar">
+        <div class="word-toolbar" id="word-tabs"></div>
+        <div class="word-progress"><span id="word-progress-text">0 / 0</span><div class="progress-bar"><span id="word-progress-fill"></span></div></div>
+      </div>
+      <div class="word-grid" id="word-grid"></div>
+      <div class="drill">
+        <div class="drill-card">
+          <div class="drill-label">5-MINUTE DRILL</div>
+          <div class="drill-question" id="drill-question">点击“随机抽词”开始。</div>
+          <div class="drill-answer" id="drill-answer">先自己说中文，再显示答案。</div>
+          <div class="drill-actions">
+            <button class="primary-button" type="button" id="drill-draw"><i data-lucide="shuffle"></i>随机抽词</button>
+            <button class="secondary-button" type="button" id="drill-reveal"><i data-lucide="eye"></i>显示中文</button>
+            <button class="secondary-button" type="button" id="drill-known"><i data-lucide="badge-check"></i>记住了</button>
+          </div>
+        </div>
+        <div class="strategy-item">
+          <h3>20分钟怎么分</h3>
+          <ul class="rule-list">
+            <li>5分钟：看英文说中文。</li>
+            <li>5分钟：看中文拼关键词。</li>
+            <li>5分钟：读一个搭配或短句。</li>
+            <li>5分钟：复习前一天错词。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>最后24小时清单</h2><p>考前一天只做轻复习，保证睡眠和考试材料。</p></div>
+      </div>
+      <ul class="checklist">
+        <li>完成一项当天短板训练，不再换新资料。</li>
+        <li>只复习错词和最后15个表达。</li>
+        <li>准备准考证、证件、笔、铅笔、橡皮、耳机和电池。</li>
+        <li>确认考场、入场时间、调频方式和耳机状态。</li>
+        <li>23:00前上床，不用熬夜换低质量记忆。</li>
+        <li>考试早晨只做听力热身、格式和词汇回忆。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="download">
+      <div class="section-head">
+        <div><h2>下载与打印</h2><p>PDF适合手机和打印，DOCX可以自行修改。</p></div>
+      </div>
+      <div class="download-grid">
+        <div class="download-item"><strong>考前必读 PDF</strong><span>13页，完整策略、预测和每日词汇。</span><br><a href="./cet4-guide.pdf" target="_blank"><i data-lucide="file-text"></i>打开PDF</a></div>
+        <div class="download-item"><strong>可编辑 DOCX</strong><span>可在 Word 中继续修改或打印。</span><br><a href="./cet4-guide.docx"><i data-lucide="file-pen-line"></i>下载DOCX</a></div>
+        <div class="download-item"><strong>数学冲刺台</strong><span>返回七日执行表和微积分公式库。</span><br><a href="./index.html"><i data-lucide="sigma"></i>返回数学站</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    依据四级模考讲座、2026年12月写作与翻译预测、四级保命词、翻译高频句式和真题词组整理。预测不代表正式试题。
+  </footer>
+
+  <script>
+    const dayNames = {
+      dec8: '12.08 写作校园',
+      dec9: '12.09 文化社交',
+      dec10: '12.10 听力信号',
+      dec11: '12.11 阅读趋势',
+      dec12: '12.12 考前15项'
+    };
+
+    const wordSets = {
+      dec8: [
+        ['artificial intelligence','人工智能','AI话题'],
+        ['appropriate','合适的','注意拼写'],
+        ['potential','潜在的','potential problems'],
+        ['efficiency','效率','improve efficiency'],
+        ['responsible','负责任的','responsible use'],
+        ['independent','独立的','independent thinking'],
+        ['assignment','作业；任务','complete assignments'],
+        ['rely on','依赖','rely too much on'],
+        ['guidance','指导','with proper guidance'],
+        ['compulsory','必修的','compulsory course'],
+        ['beneficial','有益的','be beneficial to'],
+        ['proficiency','熟练','English proficiency'],
+        ['academic','学术的','academic papers'],
+        ['communicate','交流','communicate with'],
+        ['globalized','全球化的','globalized world'],
+        ['career prospect','职业前景','improve career prospects'],
+        ['cope with','应对','cope with pressure'],
+        ['take measures','采取措施','take effective measures'],
+        ['play a vital role','发挥关键作用','play a vital role in'],
+        ['make full use of','充分利用','make full use of resources']
+      ],
+      dec9: [
+        ['traditional culture','传统文化','写作+翻译'],
+        ['calligraphy','书法','注意拼写'],
+        ['classical poetry','古典诗词','文化课程'],
+        ['Confucianism','儒学','文化讲座'],
+        ['architecture','建筑','ancient architecture'],
+        ['social skills','社交技能','写作话题'],
+        ['meaningful relationship','有意义的人际关系','社交价值'],
+        ['resolve conflicts','解决冲突','职业能力'],
+        ['participate in','参加','participate in activities'],
+        ['healthy lifestyle','健康生活方式','健康话题'],
+        ['balanced meal','均衡饮食','健康习惯'],
+        ['regular exercise','规律锻炼','contribute to health'],
+        ['stress','压力','reduce stress'],
+        ['concentration','注意力','improve concentration'],
+        ['short video','短视频','预测话题'],
+        ['explosive growth','爆炸式增长','industry growth'],
+        ['double-edged sword','双刃剑','利弊作文'],
+        ['misinformation','虚假信息','negative side'],
+        ['attention span','注意力持续时间','short video impact'],
+        ['content creator','内容创作者','job opportunity']
+      ],
+      dec10: [
+        ['however','然而','转折后常出答案'],
+        ['actually','实际上','事实纠正'],
+        ['in fact','事实上','强调真实信息'],
+        ['nevertheless','尽管如此','转折'],
+        ['despite','尽管','后接名词'],
+        ['although','虽然','让步'],
+        ['on the other hand','另一方面','并列对比'],
+        ['because','因为','原因'],
+        ['therefore','因此','结果'],
+        ['result in','导致','原因→结果'],
+        ['lead to','导致','结果表达'],
+        ['indicate','表明','观点动词'],
+        ['suggest','表明；建议','看语境'],
+        ['conclude','得出结论','观点动词'],
+        ['claim','声称','观点动词'],
+        ['warn','警告','新闻高频'],
+        ['point out','指出','观点动词'],
+        ['specialist','专家','第三方引用'],
+        ['researcher','研究者','第三方引用'],
+        ['majority','多数','数量和观点']
+      ],
+      dec11: [
+        ['significant','显著的','趋势'],
+        ['considerable','相当大的','程度'],
+        ['substantial','大量的；实质的','趋势'],
+        ['increase','增加','上升箭头'],
+        ['decrease','减少','下降箭头'],
+        ['decline','下降；衰退','趋势'],
+        ['surge','激增','强上升'],
+        ['remain stable','保持稳定','趋势'],
+        ['little','很少','否定倾向'],
+        ['few','很少','可数名词'],
+        ['hardly','几乎不','否定'],
+        ['rarely','很少','否定'],
+        ['unlike','与……不同','比较'],
+        ['in contrast','相比之下','对比'],
+        ['compared with','与……相比','比较'],
+        ['account for','占；解释','数字和原因'],
+        ['be subject to','受……影响','阅读高频'],
+        ['attribute to','归因于','原因'],
+        ['contribute to','有助于；导致','看语境'],
+        ['distinguish','区分','同义替换']
+      ],
+      dec12: [
+        ['In my opinion, ...','在我看来','作文开头'],
+        ['It is necessary to ...','有必要……','建议'],
+        ['There is no doubt that ...','毫无疑问……','强调'],
+        ['On the one hand, ... On the other hand, ...','一方面……另一方面……','主体段'],
+        ['As a result, ...','因此……','结果'],
+        ['In conclusion, ...','总之……','结尾'],
+        ['play an important role in ...','在……中发挥重要作用','写作+翻译'],
+        ['contribute to ...','有助于……','写作+翻译'],
+        ['take effective measures','采取有效措施','建议'],
+        ['raise awareness','提高意识','建议'],
+        ['have access to ...','能够获得……','阅读+写作'],
+        ['be beneficial to ...','对……有益','替换be good for'],
+        ['with the development of ...','随着……的发展','翻译'],
+        ['one of the most ...','最……之一','翻译'],
+        ['have a history of ... years','有……年历史','翻译']
+      ]
+    };
+
+    const STORAGE = 'cet4-word-mastery-v1';
+    let activeDay = 'dec8';
+    let mastery = {};
+    let drillWord = null;
+
+    try { mastery = JSON.parse(localStorage.getItem(STORAGE)) || {}; } catch { mastery = {}; }
+
+    function saveMastery() {
+      localStorage.setItem(STORAGE, JSON.stringify(mastery));
+    }
+
+    function currentWords() {
+      return wordSets[activeDay].map((data, index) => ({
+        key: `${activeDay}-${index}`,
+        en: data[0],
+        zh: data[1],
+        tip: data[2]
+      }));
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('word-tabs');
+      tabs.innerHTML = '';
+      Object.entries(dayNames).forEach(([key, label]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tab-button' + (key === activeDay ? ' active' : '');
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          activeDay = key;
+          renderTabs();
+          renderWords();
+        });
+        tabs.appendChild(button);
+      });
+    }
+
+    function updateProgress(words) {
+      const done = words.filter(word => mastery[word.key]).length;
+      document.getElementById('word-progress-text').textContent = `${done} / ${words.length}`;
+      document.getElementById('word-progress-fill').style.width = `${Math.round(done / words.length * 100)}%`;
+    }
+
+    function renderWords() {
+      const grid = document.getElementById('word-grid');
+      const words = currentWords();
+      grid.innerHTML = '';
+      words.forEach(word => {
+        const item = document.createElement('article');
+        item.className = 'word-item' + (mastery[word.key] ? ' mastered' : '');
+        item.innerHTML = `
+          <button class="word-check" type="button" aria-pressed="${Boolean(mastery[word.key])}" aria-label="标记${word.en}">
+            <i data-lucide="check"></i>
+          </button>
+          <div><div class="word-en">${word.en}</div><div class="word-zh">${word.zh}</div><div class="word-tip">${word.tip}</div></div>
+        `;
+        item.querySelector('button').addEventListener('click', () => {
+          mastery[word.key] = !mastery[word.key];
+          saveMastery();
+          renderWords();
+        });
+        grid.appendChild(item);
+      });
+      updateProgress(words);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function drawWord() {
+      const words = currentWords();
+      const available = words.filter(word => !mastery[word.key]);
+      const pool = available.length ? available : words;
+      drillWord = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('drill-question').textContent = drillWord.en;
+      document.getElementById('drill-answer').textContent = '先自己说中文，再显示答案。';
+    }
+
+    document.getElementById('drill-draw').addEventListener('click', drawWord);
+    document.getElementById('drill-reveal').addEventListener('click', () => {
+      if (!drillWord) drawWord();
+      document.getElementById('drill-answer').textContent = `${drillWord.zh} · ${drillWord.tip}`;
+    });
+    document.getElementById('drill-known').addEventListener('click', () => {
+      if (!drillWord) return;
+      mastery[drillWord.key] = true;
+      saveMastery();
+      renderWords();
+      document.getElementById('drill-answer').textContent = '已标记，继续抽下一个。';
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderWords();
+      drawWord();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
