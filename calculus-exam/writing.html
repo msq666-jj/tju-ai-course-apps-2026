@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>英语四级写作专题</title>
+<script defer src="./assets/lucide.min.js"></script>
+<style>
+:root{--ink:#17211b;--soft:#3d4942;--paper:#f4f6f3;--white:#fff;--line:#d7ded8;--orange:#ef6436;--green:#2d6c4d;--blue:#295d8a;--yellow:#d5aa34;--muted:#6c786f;--r:8px;--shadow:0 14px 34px rgba(30,44,35,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.55}a{color:inherit}button{font:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:9px clamp(16px,4vw,48px);color:#f7f4ec;background:#111916;border-bottom:1px solid #314139}
+.brand{display:flex;flex-direction:column;text-decoration:none}.brand strong{font-family:"Arial Black","Microsoft YaHei",sans-serif;font-size:16px}.brand span{color:#9fb0a6;font-size:11px}
+.top-nav{display:flex;flex-wrap:wrap;gap:6px}.top-nav a{padding:6px 9px;color:#cbd5cf;border-radius:var(--r);text-decoration:none;font-size:12px}.top-nav a:hover{color:#fff;background:#202c26}
+.hero{position:relative;overflow:hidden;padding:40px clamp(20px,5vw,70px) 34px;color:#f8f5ee;background:#122019;border-bottom:8px solid var(--orange)}
+.eyebrow{color:#ffb18e;font-size:11px;font-weight:800;text-transform:uppercase}.hero h1{max-width:880px;margin:10px 0 12px;font-family:"Arial Black","Microsoft YaHei",sans-serif;font-size:clamp(36px,5vw,68px);line-height:1.04}.hero p{max-width:820px;margin:0;color:#cbd5cf;font-size:15px}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.primary-link,.secondary-link{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid transparent;border-radius:var(--r);text-decoration:none;font-size:13px}.primary-link{color:#171a18;background:var(--orange);font-weight:800}.secondary-link{color:#f7f4ec;border-color:#5a6b61}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;max-width:980px;margin-top:28px;overflow:hidden;background:#35453c;border:1px solid #35453c;border-radius:var(--r)}.hero-stat{min-height:80px;padding:13px 14px;background:#18231e}.hero-stat strong{display:block;font-family:"Arial Black","Microsoft YaHei",sans-serif;font-size:23px}.hero-stat span{color:#9fb0a6;font-size:11px}
+main{width:min(1180px,100%);margin:0 auto}.section{padding:34px clamp(18px,4vw,44px);border-bottom:1px solid var(--line)}.section:nth-of-type(even){background:rgba(255,255,255,.64)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:20px}.section-head h2{margin:0;font-family:"Arial Black","Microsoft YaHei",sans-serif;font-size:clamp(25px,3vw,38px);line-height:1.15}.section-head p{max-width:820px;margin:6px 0 0;color:var(--muted);font-size:13px}.chip{padding:7px 10px;color:var(--soft);background:var(--white);border:1px solid var(--line);border-radius:var(--r);font-size:11px;white-space:nowrap}
+.warn{padding:13px 15px;color:var(--soft);background:#fbf3d8;border-left:4px solid var(--yellow);font-size:12px}
+.format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.format-card{min-width:0;padding:16px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--r)}.format-card:nth-child(2){border-top-color:var(--green)}.format-card:nth-child(3){border-top-color:var(--yellow)}.format-card:nth-child(4){border-top-color:var(--orange)}.format-card h3{margin:0 0 9px;font-size:18px}
+.skeleton{margin:10px 0 0;padding:12px;overflow-x:auto;color:var(--soft);background:#f7f9f6;border:1px solid #e2e8e2;border-radius:6px;font-family:Consolas,"SFMono-Regular",monospace;font-size:11px;line-height:1.65;white-space:pre-wrap}.format-note{margin:10px 0 0;color:var(--muted);font-size:11px}
+.template-switch{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.switch-button{padding:7px 10px;color:var(--soft);background:var(--white);border:1px solid var(--line);border-radius:var(--r);font-size:12px}.switch-button.active{color:#fff;background:var(--ink);border-color:var(--ink)}
+.template-box{padding:18px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:var(--r);box-shadow:var(--shadow)}.template-box h3{margin:0 0 8px;font-size:19px}.template-box p{margin:0 0 9px;color:var(--muted);font-size:12px}.template-text{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;white-space:pre-wrap}.replace-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.replace-list span{padding:5px 8px;color:var(--soft);background:#fff0e9;border-radius:999px;font-size:11px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.topic-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.topic-card summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:15px;cursor:pointer;list-style:none}.topic-card summary::-webkit-details-marker{display:none}.topic-card summary strong{display:block;font-size:16px}.topic-card summary small{display:block;margin-top:3px;color:var(--muted)}.topic-tag{color:var(--orange);font-size:10px;font-weight:800}.topic-body{padding:0 15px 15px;border-top:1px solid var(--line);color:var(--soft);font-size:12px}
+.outline{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}.outline li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px dashed #e3e8e3}.outline li:last-child{border-bottom:0}.outline b{color:var(--ink)}
+.phrase-table{overflow-x:auto;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}table{width:100%;min-width:620px;border-collapse:collapse;font-size:12px}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{color:#fff;background:#234f76}tbody tr:nth-child(even){background:#f1f7fa}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}.checklist li{padding:11px 13px;color:var(--soft);background:var(--white);border:1px solid var(--line);border-radius:var(--r);font-size:12px}.sources{display:grid;gap:8px;color:var(--soft);font-size:12px}.sources a{color:var(--blue);text-decoration:none;font-weight:700}
+footer{padding:22px clamp(18px,4vw,44px);color:#92a198;background:#111916;font-size:11px}
+@media(max-width:840px){.hero-stats{grid-template-columns:1fr 1fr}.format-grid,.topic-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.topbar{flex-direction:column;align-items:stretch;gap:5px;padding:8px 12px}.brand strong{font-size:14px;white-space:nowrap}.top-nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.hero{padding:28px 18px 25px}.section{padding:27px 16px}.section-head{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.template-text{font-size:14px}.outline li{grid-template-columns:46px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="./english.html"><strong>四级写作专题</strong><span>2026年12月 · 格式、模板与预测提纲</span></a>
+<nav class="top-nav"><a href="./english.html">四级主页</a><a href="./index.html">数学冲刺台</a><a href="#formats">四类格式</a><a href="#template">个人模板</a><a href="#topics">预测提纲</a><a href="#checklist">检查表</a></nav>
+</header>
+<section class="hero">
+<div class="eyebrow">CET4 Writing / Format First</div>
+<h1>先保格式和任务，再用模板稳分</h1>
+<p>集中的是四类应用文结构、适合你的低风险模板、6道预测写作题提纲和交卷检查表。模板只用于组织语言，正式考试必须先按题目替换所有任务点。</p>
+<div class="hero-links"><a class="primary-link" href="#template"><i data-lucide="file-text"></i>直接看模板</a><a class="secondary-link" href="#topics"><i data-lucide="list-tree"></i>看6题提纲</a><a class="secondary-link" href="./cet4-guide.pdf" target="_blank"><i data-lucide="download"></i>下载考前手册</a></div>
+<div class="hero-stats"><div class="hero-stat"><strong>30分钟</strong><span>1分钟审题 + 24分钟写 + 5分钟检查</span></div><div class="hero-stat"><strong>3段</strong><span>观点作文首选结构</span></div><div class="hero-stat"><strong>150-180</strong><span>推荐词数</span></div><div class="hero-stat"><strong>4类</strong><span>应用文格式必须准备</span></div></div>
+</section>
+<main>
+<section class="section"><div class="warn"><strong>写作原则：</strong>先回答题干要求的每个动作，再考虑高级表达。文体错、对象错、任务漏答或跑题，损失大于使用一个简单模板。</div></section>
+<section class="section" id="formats">
+<div class="section-head"><div><h2>四类应用文结构</h2><p>四级应用文不要求复杂地址和排版，重点是称呼、目的、事实、行动信息和结束语。</p></div><div class="chip">精简考试版</div></div>
+<div class="format-grid">
+<article class="format-card"><h3>书信 / 建议信</h3><div class="skeleton">Dear [Recipient],
+I am writing to [suggest/apply/invite/recommend/complain about] ...
+The current situation is ...
+First, ...
+Second, ...
+I suggest that ...
+Thank you for your time.
+Yours sincerely,
+Li Ming</div><p class="format-note">适用：申请、建议、邀请、感谢、投诉。题干给谁就写谁，不要固定写 Dear Sir or Madam。</p></article>
+<article class="format-card"><h3>新闻报道</h3><div class="skeleton">[Headline]
+On [date], [event] was held at [place].
+[Who] participated in the activity.
+The event included ...
+According to [person], ...
+The activity helped students ...</div><p class="format-note">先写发生了什么，再补充细节和第三方观点。标题简洁，不要写成议论文。</p></article>
+<article class="format-card"><h3>通知</h3><div class="skeleton">NOTICE
+[Purpose of the notice]
+Time: ...
+Place: ...
+Participants: ...
+Activities: ...
+Requirements: ...
+[Issuer]
+[Date]</div><p class="format-note">通知要让读者知道“什么事、何时、何地、谁参加、需要做什么”。缺少发布方或日期会显得格式不完整。</p></article>
+<article class="format-card"><h3>广告</h3><div class="skeleton">[Product / Service Name]
+Are you looking for ...?
+[Product] is a good choice because ...
+Features: ...
+Price / Condition: ...
+Contact: ...
+Come and try it now!</div><p class="format-note">广告重点是卖点、条件和联系方式。可以写短句和问句，但不要只给观点。</p></article>
+</div>
+</section>
+<section class="section" id="template">
+<div class="section-head"><div><h2>适合你的个人模板</h2><p>短句、两段理由、固定连接词，降低语法错误与跑题风险。</p></div><div class="chip">低风险稳分版</div></div>
+<div class="template-switch"><button class="switch-button active" type="button" data-template="argument">议论文模板</button><button class="switch-button" type="button" data-template="letter">建议信模板</button><button class="switch-button" type="button" data-template="proposal">提议信模板</button></div>
+<div class="template-box"><h3 id="template-title">议论文低风险模板</h3><p id="template-note">不要整段照背。方括号中的内容必须根据题干替换。</p><p class="template-text" id="template-text">As [topic] is becoming increasingly common among college students, people hold different views. In my opinion, [your position].
+First, [reason 1]. For example, [one short campus example]. This can help students [specific benefit].
+Second, [reason 2]. However, we should also [limitation or action]. Therefore, [specific suggestion].
+In conclusion, [restate your position]. Only by [action] can we [expected result].</p><div class="replace-list" id="replace-list"><span>[topic] 话题</span><span>[position] 立场</span><span>[reason] 两个理由</span><span>[example] 校园例子</span><span>[action] 建议</span></div></div>
+</section>
+<section class="section" id="topics">
+<div class="section-head"><div><h2>2026年12月预测写作题提纲</h2><p>基于《2026年12月四级写作话题预测.pdf》6道题。每题掌握立场、两段理由和关键词。</p></div><div class="chip">先提纲后成文</div></div>
+<div class="topic-grid">
+<details class="topic-card" open><summary><span><strong>1. 人工智能</strong><small>AI technology in university life</small></span><span class="topic-tag">平衡观点</span></summary><div class="topic-body"><ul class="outline"><li><b>开头</b><span>欢迎AI带来的效率，同时提醒潜在问题。</span></li><li><b>理由1</b><span>帮助查资料、翻译材料、生成学习思路，提高学习效率。</span></li><li><b>理由2</b><span>可能代写作业、减少独立思考，因此需要负责任使用和指导。</span></li><li><b>结尾</b><span>大学应教学生正确使用AI，让它成为工具而不是替代思考。</span></li></ul></div></details>
+<details class="topic-card"><summary><span><strong>2. 英语学习</strong><small>Should English remain compulsory?</small></span><span class="topic-tag">支持必修</span></summary><div class="topic-body"><ul class="outline"><li><b>开头</b><span>英语仍应作为大学生的必修课。</span></li><li><b>理由1</b><span>全球沟通：阅读论文、与不同国家的人交流、获取在线信息。</span></li><li><b>理由2</b><span>职业发展与灵活思维：深造、跨国公司、比较不同表达方式。</span></li><li><b>结尾</b><span>英语为学术和职业成功提供基础工具。</span></li></ul></div></details>
+<details class="topic-card"><summary><span><strong>3. 传统文化</strong><small>Enriching knowledge of traditional culture</small></span><span class="topic-tag">建议措施</span></summary><div class="topic-body"><ul class="outline"><li><b>开头</b><span>理解传统文化既是责任也是乐趣，大学可以采取多种措施。</span></li><li><b>措施1</b><span>开设书法、京剧、古典诗词和传统节日选修课。</span></li><li><b>措施2</b><span>邀请专家讲座，成立传统艺术社团，扩充图书馆资源。</span></li><li><b>结尾</b><span>课堂学习与实践活动结合，帮助学生欣赏传统文化。</span></li></ul></div></details>
+<details class="topic-card"><summary><span><strong>4. 社交技能</strong><small>Developing social skills</small></span><span class="topic-tag">重要性</span></summary><div class="topic-body"><ul class="outline"><li><b>开头</b><span>大学不仅学习知识，也是个人发展的关键时期。</span></li><li><b>理由1</b><span>社交技能帮助建立有意义的关系，表达和倾听带来支持网络。</span></li><li><b>理由2</b><span>未来职业需要沟通、解决冲突和团队合作。</span></li><li><b>结尾</b><span>积极参与社团和小组活动，主动提升社交能力。</span></li></ul></div></details>
+<details class="topic-card"><summary><span><strong>5. 健康生活</strong><small>Healthy lifestyle among college students</small></span><span class="topic-tag">重要性+行动</span></summary><div class="topic-body"><ul class="outline"><li><b>开头</b><span>大学生活有挑战，健康生活方式对每个学生都重要。</span></li><li><b>理由1</b><span>健康是学习基础：均衡饮食、规律运动、充足睡眠提高注意力。</span></li><li><b>理由2</b><span>长期习惯预防疾病，并帮助减轻压力。</span></li><li><b>结尾</b><span>建立强健身体和心态，充分利用大学时光。</span></li></ul></div></details>
+<details class="topic-card"><summary><span><strong>6. 短视频</strong><small>The short video industry in China</small></span><span class="topic-tag">双刃剑</span></summary><div class="topic-body"><ul class="outline"><li><b>开头</b><span>短视频行业快速增长，带来娱乐、信息和学习机会。</span></li><li><b>好处</b><span>内容多样，创造创作者和主播的就业机会。</span></li><li><b>风险</b><span>过度使用影响学习，部分内容缺乏深度或传播虚假信息。</span></li><li><b>结尾</b><span>短视频是双刃剑，应明智使用。</span></li></ul></div></details>
+</div>
+</section>
+<section class="section">
+<div class="section-head"><div><h2>低风险句库</h2><p>这些句子比复杂长句更稳，考试时可以组合和替换。</p></div></div>
+<div class="phrase-table"><table><thead><tr><th>功能</th><th>推荐句</th><th>使用位置</th></tr></thead><tbody>
+<tr><td>开头</td><td>As ... is becoming increasingly common among college students, ...</td><td>议论文首段</td></tr>
+<tr><td>表态</td><td>From my perspective, it is necessary and beneficial to ...</td><td>首段结尾</td></tr>
+<tr><td>理由1</td><td>First, ... can help students improve their efficiency.</td><td>主体一</td></tr>
+<tr><td>举例</td><td>For example, students can ... in their daily study.</td><td>主体一</td></tr>
+<tr><td>理由2</td><td>Second, ... plays an important role in personal development.</td><td>主体二</td></tr>
+<tr><td>让步</td><td>However, we should also pay attention to ...</td><td>主体二</td></tr>
+<tr><td>建议</td><td>Therefore, universities should take effective measures to ...</td><td>结尾</td></tr>
+<tr><td>目的</td><td>I am writing to apply for / recommend / suggest / invite ...</td><td>应用文首句</td></tr>
+<tr><td>请求</td><td>I would appreciate it if you could ...</td><td>书信结尾</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="checklist">
+<div class="section-head"><div><h2>交卷前检查</h2><p>按顺序检查，不重新写整篇。</p></div></div>
+<ul class="checklist"><li>文体是否正确，应用文是否有称呼和署名。</li><li>题干的每个动词是否都在正文中得到回应。</li><li>第二段是否有两个明确角度，而不是重复同一句话。</li><li>主谓一致、时态、单复数和拼写是否检查。</li><li>是否把主题缩小到题干没有限定的范围。</li><li>字数是否约150至180词，长句是否过多。</li></ul>
+</section>
+<section class="section">
+<div class="section-head"><div><h2>参考依据</h2><p>格式采用常见写作规范和四级考试场景的精简版本。</p></div></div>
+<div class="sources"><a href="https://cet.neea.edu.cn/html1/folder/16113/1588-1.htm" target="_blank" rel="noreferrer">中国教育考试网：全国大学英语四、六级考试大纲</a><a href="https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/basic_business_letters/index.html" target="_blank" rel="noreferrer">Purdue OWL：Basic Business Letter</a><span>新东方《2026年12月四级写作话题预测》6道题。</span><span>用户提供的四级模考讲座笔记：审题、格式、字数、评分和跑题风险。</span></div>
+</section>
+</main>
+<footer>预测不等于正式试题。写作先完成任务，再使用模板和高级表达。</footer>
+<script>
+const templates={
+argument:{title:"议论文低风险模板",note:"适用于观点选择、重要性、利弊分析、是否应该类题目。方括号内容必须替换。",text:"As [topic] is becoming increasingly common among college students, people hold different views. In my opinion, [your position].\n\nFirst, [reason 1]. For example, [one short campus example]. This can help students [specific benefit].\n\nSecond, [reason 2]. However, we should also [limitation or action]. Therefore, [specific suggestion].\n\nIn conclusion, [restate your position]. Only by [action] can we [expected result].",replace:["[topic] 话题","[position] 立场","[reason] 两个理由","[example] 校园例子","[action] 建议"]},
+letter:{title:"建议信 / 书信模板",note:"适用于建议信、申请信、邀请信、感谢信和投诉信。题干没有要求地址时，不需要增加复杂地址。",text:"Dear [Recipient],\n\nI am writing to [suggest / apply for / invite you to / recommend] [purpose].\n\nAt present, [current situation]. First, [reason or problem 1]. Second, [reason or problem 2].\n\nI suggest that [specific action]. I believe this will [expected benefit].\n\nThank you for your time.\n\nYours sincerely,\nLi Ming",replace:["[Recipient] 收信人","[purpose] 写信目的","[situation] 当前情况","[action] 具体建议","[benefit] 预期效果"]},
+proposal:{title:"提议信 / Proposal Letter 模板",note:"适用于 proposal letter、问题与措施、校园设施建议。先说明问题，再给两条可执行建议。",text:"Dear [Recipient],\n\nI am writing to propose some measures to improve [place / service / activity].\n\nAt present, there are two main problems. First, [problem 1]. Second, [problem 2].\n\nTo solve these problems, I suggest that [measure 1]. In addition, [measure 2]. These measures will help [expected benefit].\n\nThank you for considering my proposal.\n\nYours sincerely,\nLi Ming",replace:["[place/service] 对象","[problem] 两个问题","[measure] 两条措施","[benefit] 预期效果"]}
+};
+document.querySelectorAll(".switch-button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".switch-button").forEach(b=>b.classList.toggle("active",b===button));const d=templates[button.dataset.template];document.getElementById("template-title").textContent=d.title;document.getElementById("template-note").textContent=d.note;document.getElementById("template-text").textContent=d.text;document.getElementById("replace-list").innerHTML=d.replace.map(x=>`<span>${x}</span>`).join("");}));
+document.addEventListener("DOMContentLoaded",()=>{if(window.lucide)window.lucide.createIcons();});
+</script>
+</body>
+</html>
