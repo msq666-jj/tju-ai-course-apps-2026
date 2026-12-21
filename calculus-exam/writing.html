@@ -31,12 +31,19 @@ main{width:min(1180px,100%);margin:0 auto}.section{padding:34px clamp(18px,4vw,4
 footer{padding:22px clamp(18px,4vw,44px);color:#92a198;background:#111916;font-size:11px}
 @media(max-width:840px){.hero-stats{grid-template-columns:1fr 1fr}.format-grid,.topic-grid{grid-template-columns:1fr}}
 @media(max-width:680px){.topbar{flex-direction:column;align-items:stretch;gap:5px;padding:8px 12px}.brand strong{font-size:14px;white-space:nowrap}.top-nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.hero{padding:28px 18px 25px}.section{padding:27px 16px}.section-head{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.template-text{font-size:14px}.outline li{grid-template-columns:46px minmax(0,1fr)}}
+/* 2026-12-21: 黑白撞色 + 卡其色极简主题 */
+:root{--ink:#111111;--soft:#34312c;--paper:#f2efe7;--white:#fffdf8;--line:#d8d1c2;--orange:#9b8763;--green:#4a4740;--blue:#625b4f;--yellow:#b7a482;--muted:#746e62;--r:8px;--shadow:0 14px 34px rgba(17,17,17,.08)}
+body{background:linear-gradient(rgba(17,17,17,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,17,.026) 1px,transparent 1px),var(--paper);background-size:28px 28px}
+.topbar,footer{background:#111111;border-color:#2f2c27;color:#bdb7ac}.brand span,.top-nav a,.hero p,.hero-stat span{color:#bdb7ac}.top-nav a:hover{color:#fffdf8;background:#25231f}
+.hero{background:#111111;border-bottom-color:var(--orange)}.eyebrow{color:#d2c2a0}.primary-link{color:#111111;background:#b7a482;border-color:#b7a482}.primary-link:hover{background:#c5b391}.secondary-link{color:#fffdf8;border-color:#5d5548}
+.hero-stats{background:#4a4338;border-color:#4a4338}.hero-stat{background:#1b1a18}.warn{background:#f0eadf;border-left-color:var(--yellow)}.skeleton{background:#f4f0e7;border-color:var(--line)}.replace-list span{background:#e8e1d3}
+.switch-button.active{background:#111111}th{background:#111111}tbody tr:nth-child(even){background:#f4f0e7}.template-box,.format-card,.topic-card{box-shadow:none}
 </style>
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="./english.html"><strong>四级写作专题</strong><span>2026年12月 · 格式、模板与预测提纲</span></a>
-<nav class="top-nav"><a href="./english.html">四级主页</a><a href="./index.html">数学冲刺台</a><a href="#formats">四类格式</a><a href="#template">个人模板</a><a href="#topics">预测提纲</a><a href="#checklist">检查表</a></nav>
+<nav class="top-nav"><a href="./english.html">四级主页</a><a href="./index.html">数学冲刺台</a><a href="./final-formulas.html">期末公式库</a><a href="#formats">四类格式</a><a href="#template">个人模板</a><a href="#topics">预测提纲</a><a href="#checklist">检查表</a></nav>
 </header>
 <section class="hero">
 <div class="eyebrow">CET4 Writing / Format First</div>

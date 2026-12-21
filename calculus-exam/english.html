@@ -545,6 +545,52 @@
       .section { break-inside: avoid; background: #fff !important; }
       .word-item { break-inside: avoid; }
     }
+
+    /* 2026-12-21: 黑白撞色 + 卡其色极简主题 */
+    :root {
+      --ink: #111111;
+      --ink-soft: #34312c;
+      --paper: #f2efe7;
+      --white: #fffdf8;
+      --line: #d8d1c2;
+      --line-strong: #aa9f8a;
+      --orange: #9b8763;
+      --orange-soft: #e8e1d3;
+      --green: #4a4740;
+      --green-soft: #e8e4dc;
+      --blue: #625b4f;
+      --blue-soft: #ece7dd;
+      --yellow: #b7a482;
+      --yellow-soft: #f0eadf;
+      --red: #865b4a;
+      --muted: #746e62;
+      --shadow: 0 14px 34px rgba(17, 17, 17, 0.08);
+    }
+    body {
+      background:
+        linear-gradient(rgba(17, 17, 17, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.026) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+    }
+    .topbar, .footer { background: #111111; border-color: #2f2c27; }
+    .brand span, .top-nav a, .hero p, .stat span, .drill-answer, .footer { color: #bdb7ac; }
+    .top-nav a:hover { color: #fffdf8; background: #25231f; }
+    .hero { background: #111111; border-bottom-color: var(--orange); }
+    .eyebrow, .drill-label { color: #d2c2a0; }
+    .primary-button { color: #111111; background: #b7a482; border-color: #b7a482; }
+    .primary-button:hover { background: #c5b391; }
+    .secondary-button { color: #fffdf8; border-color: #5d5548; }
+    .secondary-button:hover { background: #25231f; }
+    .stats { background: #4a4338; border-color: #4a4338; }
+    .stat { background: #1b1a18; }
+    .word-progress .bar { background: var(--orange-soft); }
+    .word-progress .bar span { background: #111111; }
+    .word-item.mastered { background: #efebe1; border-color: #c8bea8; }
+    th { background: #111111; }
+    tbody tr:nth-child(even) { background: #f4f0e7; }
+    .drill { background: #111111; }
+  </style>
   </style>
 </head>
 <body>
@@ -554,6 +600,7 @@
     </a>
     <nav class="top-nav">
       <a href="./index.html">数学冲刺台</a>
+      <a href="./final-formulas.html">期末公式库</a>
       <a href="#flow">流程</a>
       <a href="#tasks">5天任务</a>
       <a href="#strategy">策略</a>

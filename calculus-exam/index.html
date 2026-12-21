@@ -967,6 +967,61 @@
       .flashcard { color: #111; background: #fff; border: 1px solid #111; }
       .flash-answer, .flash-answer .math-block { color: #111; }
     }
+
+    /* 2026-12-21: 黑白撞色 + 卡其色极简主题 */
+    :root {
+      --ink: #111111;
+      --ink-soft: #34312c;
+      --paper: #f2efe7;
+      --white: #fffdf8;
+      --line: #d8d1c2;
+      --line-strong: #aa9f8a;
+      --orange: #9b8763;
+      --orange-soft: #e8e1d3;
+      --green: #4a4740;
+      --green-soft: #e8e4dc;
+      --blue: #625b4f;
+      --blue-soft: #ece7dd;
+      --yellow: #b7a482;
+      --yellow-soft: #f0eadf;
+      --red: #865b4a;
+      --red-soft: #efe3dd;
+      --muted: #746e62;
+      --shadow: 0 14px 34px rgba(17, 17, 17, 0.08);
+    }
+    body {
+      background:
+        linear-gradient(rgba(17, 17, 17, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.026) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+    }
+    .sidebar, .footer, .mobile-nav { background: #111111; border-color: #2f2c27; }
+    .brand-kicker, .eyebrow, .flashcard-label { color: #d2c2a0; }
+    .brand span, .side-note, .side-progress-label, .hero-copy, .hero-stat span,
+    .nav-link, .mobile-nav a, .footer { color: #bdb7ac; }
+    .nav-link:hover, .nav-link.active { color: #fffdf8; background: #25231f; border-color: #443e34; }
+    .side-progress { background: #1b1a18; border-color: #36322c; }
+    .side-progress-bar { background: #3a352d; }
+    .side-progress-bar span { background: #b7a482; }
+    .hero { background: #111111; border-bottom-color: var(--orange); }
+    .hero::after { color: rgba(255, 253, 248, 0.05); }
+    .primary-button, .primary-link { color: #111111; background: #b7a482; border-color: #b7a482; }
+    .primary-button:hover, .primary-link:hover { background: #c5b391; }
+    .secondary-button { color: #fffdf8; border-color: #5d5548; }
+    .secondary-button:hover { background: #25231f; }
+    .hero-stats { background: #4a4338; border-color: #4a4338; }
+    .hero-stat { background: #1b1a18; }
+    .formula-toolbar { background: rgba(242, 239, 231, 0.96); border-color: var(--line); }
+    .mastery-strip .bar { background: var(--orange-soft); }
+    .mastery-strip .bar span { background: #111111; }
+    .formula-item.mastered { background: #efebe1; border-color: #c8bea8; }
+    .mark-button[aria-pressed="true"] { color: #fffdf8; background: #111111; border-color: #111111; }
+    .math-block { color: #111111; }
+    .flashcard { background: #111111; border-bottom-color: var(--orange); }
+    .flash-answer { border-top-color: #39352e; }
+    .flash-answer.hidden-answer { color: #989286; }
+    .review-steps span { background: var(--orange); }
   </style>
 </head>
 <body>
@@ -981,6 +1036,7 @@
         <a class="nav-link active" href="#overview"><i data-lucide="layout-dashboard"></i>总览</a>
         <a class="nav-link" href="#schedule"><i data-lucide="calendar-days"></i>七日计划</a>
         <a class="nav-link" href="#formulas"><i data-lucide="sigma"></i>公式速记</a>
+        <a class="nav-link" href="./final-formulas.html"><i data-lucide="notebook-tabs"></i>期末公式库</a>
         <a class="nav-link" href="./english.html"><i data-lucide="languages"></i>四级英语</a>
         <a class="nav-link" href="#flashcards"><i data-lucide="shuffle"></i>5 分钟抽背</a>
         <a class="nav-link" href="#papers"><i data-lucide="files"></i>真题与边界</a>
@@ -1000,6 +1056,7 @@
         <a href="#overview">总览</a>
         <a href="#schedule">计划</a>
         <a href="#formulas">公式</a>
+        <a href="./final-formulas.html">期末公式</a>
         <a href="./english.html">四级</a>
         <a href="#flashcards">抽背</a>
         <a href="#papers">真题</a>

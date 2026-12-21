@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>期末公式总览｜微积分 I × 无机化学</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: { typeset: true }
+    };
+  </script>
+  <script defer src="./assets/tex-svg.js"></script>
+  <script defer src="./assets/lucide.min.js"></script>
+  <style>
+    :root {
+      --ink: #111111;
+      --ink-soft: #34312c;
+      --paper: #f2efe7;
+      --white: #fffdf8;
+      --line: #d8d1c2;
+      --line-strong: #aa9f8a;
+      --khaki: #9b8763;
+      --khaki-light: #b7a482;
+      --khaki-soft: #e8e1d3;
+      --charcoal: #25231f;
+      --muted: #746e62;
+      --radius: 8px;
+      --shadow: 0 16px 38px rgba(17, 17, 17, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(17, 17, 17, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.026) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.58;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 24px 18px 18px;
+      color: #f7f4ec;
+      background: var(--ink);
+      border-right: 1px solid #2b2925;
+    }
+
+    .brand {
+      display: grid;
+      gap: 4px;
+      padding: 0 6px;
+    }
+
+    .brand-kicker {
+      color: #b7a482;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .brand strong {
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      color: #b9b4aa;
+      font-size: 12px;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 5px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 42px;
+      padding: 10px 12px;
+      color: #c9c5bc;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fffdf8;
+      background: #25231f;
+      border-color: #443e34;
+    }
+
+    .nav-link svg { width: 17px; height: 17px; }
+
+    .side-progress {
+      margin-top: auto;
+      padding: 14px;
+      background: #1b1a18;
+      border: 1px solid #36322c;
+      border-radius: var(--radius);
+    }
+
+    .side-progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: #d4d0c7;
+      font-size: 12px;
+    }
+
+    .side-progress-bar {
+      height: 6px;
+      margin-top: 10px;
+      overflow: hidden;
+      background: #3a352d;
+      border-radius: 999px;
+    }
+
+    .side-progress-bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--khaki-light);
+      transition: width 180ms ease;
+    }
+
+    .side-note {
+      margin-top: 10px;
+      color: #9f998e;
+      font-size: 11px;
+    }
+
+    .main { min-width: 0; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 430px;
+      padding: 40px clamp(24px, 5vw, 72px) 36px;
+      overflow: hidden;
+      color: #f8f5ee;
+      background: var(--ink);
+      border-bottom: 8px solid var(--khaki);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(255, 253, 248, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 253, 248, 0.09) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to right, #000 0%, transparent 86%);
+    }
+
+    .hero::after {
+      content: "Σ C";
+      position: absolute;
+      right: 2vw;
+      bottom: -32px;
+      z-index: -1;
+      color: rgba(255, 253, 248, 0.045);
+      font-family: Georgia, serif;
+      font-size: clamp(110px, 17vw, 240px);
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #d2c2a0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      background: var(--khaki-light);
+    }
+
+    .hero h1 {
+      max-width: 900px;
+      margin: 18px 0 12px;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(34px, 5vw, 66px);
+      line-height: 1.05;
+    }
+
+    .hero-copy {
+      max-width: 800px;
+      margin: 0;
+      color: #cbc7be;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .filter-button,
+    .mark-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      transition: 150ms ease;
+    }
+
+    .primary-button {
+      color: var(--ink);
+      background: var(--khaki-light);
+      border-color: var(--khaki-light);
+      font-weight: 800;
+    }
+
+    .primary-button:hover { background: #c5b391; }
+
+    .secondary-button {
+      color: #f8f5ee;
+      background: transparent;
+      border-color: #5d5548;
+    }
+
+    .secondary-button:hover { background: #25231f; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      max-width: 1020px;
+      margin-top: 32px;
+      overflow: hidden;
+      background: #4a4338;
+      border: 1px solid #4a4338;
+      border-radius: var(--radius);
+    }
+
+    .hero-stat {
+      min-height: 92px;
+      padding: 15px 16px;
+      background: #1b1a18;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: #fffdf8;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 25px;
+      line-height: 1.15;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 5px;
+      color: #aca69b;
+      font-size: 12px;
+    }
+
+    .mobile-nav { display: none; }
+
+    .page-section {
+      padding: 34px clamp(20px, 4vw, 58px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.58);
+    }
+
+    .content-width {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      max-width: 790px;
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .date-chip {
+      padding: 8px 11px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .formula-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin-bottom: 22px;
+      padding: 15px;
+      background: rgba(242, 239, 231, 0.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 13px;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    .search-row svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .search-row input {
+      width: 100%;
+      min-width: 0;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      outline: 0;
+    }
+
+    .filter-block {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      margin-top: 11px;
+    }
+
+    .filter-label {
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-button {
+      min-height: 34px;
+      padding: 6px 11px;
+      color: var(--ink-soft);
+      background: var(--white);
+      border-color: var(--line);
+      font-size: 12px;
+    }
+
+    .filter-button:hover { border-color: var(--khaki); }
+
+    .filter-button.active {
+      color: var(--white);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .filter-button[hidden] { display: none; }
+
+    .toolbar-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mastery-strip {
+      display: flex;
+      flex: 1 1 320px;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .mastery-strip .bar {
+      flex: 1;
+      height: 7px;
+      overflow: hidden;
+      background: var(--khaki-soft);
+      border-radius: 999px;
+    }
+
+    .mastery-strip .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--ink);
+      transition: width 180ms ease;
+    }
+
+    .visible-count {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .subject-overview {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .subject-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      border-radius: var(--radius);
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
+    }
+
+    .subject-card.chem { border-top-color: var(--khaki); }
+    .subject-card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .subject-card .subject-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 0.07em; }
+    .subject-card h3 { margin: 5px 0 4px; font-size: 20px; }
+    .subject-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .subject-card strong { font-family: "Arial Black", "Microsoft YaHei", sans-serif; font-size: 26px; white-space: nowrap; }
+
+    .subject-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin: 30px 0 18px;
+      padding: 20px 22px;
+      color: #fffdf8;
+      background: var(--ink);
+      border-left: 6px solid var(--khaki);
+      border-radius: var(--radius);
+    }
+
+    .subject-intro:first-of-type { margin-top: 4px; }
+    .subject-intro h3 {
+      margin: 3px 0 6px;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(23px, 3vw, 34px);
+    }
+    .subject-intro p { max-width: 760px; margin: 0; color: #c8c3b9; font-size: 13px; }
+    .subject-intro .intro-index { color: #d2c2a0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+    .subject-intro .intro-score { color: var(--khaki-light); font-family: "Arial Black", "Microsoft YaHei", sans-serif; font-size: 30px; white-space: nowrap; }
+
+    .formula-section { margin-bottom: 28px; }
+
+    .formula-section-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+
+    .formula-section-title span {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 28px;
+      color: #fffdf8;
+      background: var(--ink);
+      border-radius: 5px;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: 11px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .formula-item {
+      min-width: 0;
+      padding: 17px 18px 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--khaki);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.045);
+      transition: 160ms ease;
+    }
+
+    .formula-item[data-subject="math"] { border-left-color: var(--ink); }
+    .formula-item[data-group="integral"] { border-left-color: #8f7b59; }
+    .formula-item[data-group="improper"] { border-left-color: #6c6253; }
+    .formula-item[data-group="ode"] { border-left-color: #3a3732; }
+    .formula-item[data-group="chem-basic"] { border-left-color: #9b8763; }
+    .formula-item[data-group="chem-equilibrium"] { border-left-color: #7e6f57; }
+    .formula-item[data-group="acid-base"] { border-left-color: #5d574d; }
+    .formula-item[data-group="electrochem"] { border-left-color: #2f2d29; }
+    .formula-item[data-group="structure"] { border-left-color: #a38e6a; }
+    .formula-item[data-group="coordination"] { border-left-color: #151515; }
+    .formula-item.mastered { background: #efebe1; border-color: #c8bea8; box-shadow: none; }
+    .formula-item.hidden { display: none; }
+
+    .formula-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .formula-kicker {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--khaki);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .formula-head h4 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .formula-head h4 strong,
+    .scope-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 2px 6px;
+      color: #fffdf8;
+      background: var(--ink);
+      border-radius: 4px;
+      font-size: 9px;
+      line-height: 1.5;
+      vertical-align: middle;
+    }
+
+    .scope-tag.pending { background: var(--khaki); color: var(--ink); }
+    .scope-tag.focus { background: #7d694c; color: #fffdf8; }
+
+    .mark-button {
+      flex: 0 0 auto;
+      min-height: 32px;
+      padding: 5px 9px;
+      color: var(--muted);
+      background: transparent;
+      border-color: var(--line);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .mark-button svg { width: 14px; height: 14px; }
+    .mark-button[aria-pressed="true"] { color: #fffdf8; background: var(--ink); border-color: var(--ink); }
+
+    .math-block {
+      min-width: 0;
+      padding: 4px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .math-block mjx-container { margin: 0.35em 0 !important; }
+
+    .formula-hint {
+      margin: 10px 0 0;
+      padding-top: 9px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
+      font-size: 12px;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 7px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .fact-list li {
+      display: grid;
+      grid-template-columns: 7px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .fact-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      margin-top: 7px;
+      background: var(--khaki);
+      border-radius: 50%;
+    }
+
+    .mini-table {
+      width: 100%;
+      margin-top: 10px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .mini-table table {
+      width: 100%;
+      min-width: 430px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      padding: 8px 9px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-table th { color: #fffdf8; background: var(--ink); font-weight: 700; }
+    .mini-table tr:last-child td { border-bottom: 0; }
+    .mini-table tbody tr:nth-child(even) { background: #f4f0e7; }
+
+    .empty-state {
+      display: none;
+      margin: 28px 0 8px;
+      padding: 28px 20px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--white);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    .empty-state.visible { display: block; }
+
+    .flashcard-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .flashcard {
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+      padding: 26px;
+      color: #fffdf8;
+      background: var(--ink);
+      border: 1px solid #34302a;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .flashcard-label {
+      color: #cfbf9e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .flashcard h3 {
+      margin: 16px 0;
+      font-size: clamp(20px, 2.5vw, 29px);
+      line-height: 1.35;
+    }
+
+    .flash-answer {
+      min-height: 76px;
+      margin-top: auto;
+      padding: 14px;
+      overflow-x: auto;
+      color: #f4efe5;
+      background: #1d1c19;
+      border: 1px solid #39352e;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .flash-answer.hidden-answer { color: #989286; }
+    .flash-answer .known-note { color: #d2c2a0; }
+
+    .flash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .flash-side {
+      padding: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .flash-side h3 { margin: 0 0 8px; font-size: 18px; }
+    .flash-side p { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+
+    .review-steps {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .review-steps li {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 9px;
+    }
+
+    .review-steps li span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      color: #fffdf8;
+      background: var(--khaki);
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    .footer {
+      padding: 22px clamp(20px, 4vw, 58px);
+      color: #aaa49a;
+      background: var(--ink);
+      font-size: 11px;
+    }
+
+    .footer .content-width {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .app-shell { display: block; }
+      .sidebar { display: none; }
+      .mobile-nav {
+        position: sticky;
+        top: 0;
+        z-index: 35;
+        display: flex;
+        gap: 4px;
+        padding: 8px 12px;
+        overflow-x: auto;
+        color: #d6d1c8;
+        background: var(--ink);
+        border-bottom: 1px solid #36322b;
+        white-space: nowrap;
+      }
+      .mobile-nav a {
+        padding: 7px 10px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      .mobile-nav a:hover { color: #fff; background: #27241f; }
+      .hero { min-height: auto; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .formula-grid,
+      .flashcard-shell { grid-template-columns: 1fr; }
+      .formula-toolbar { top: 45px; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 28px 18px 24px; }
+      .hero h1 { font-size: 38px; }
+      .hero-copy { font-size: 14px; }
+      .hero-stat { min-height: 82px; padding: 13px; }
+      .hero-stat strong { font-size: 21px; }
+      .page-section { padding: 26px 16px; }
+      .section-head { grid-template-columns: 1fr; align-items: start; }
+      .date-chip { justify-self: start; }
+      .filter-block { grid-template-columns: 1fr; gap: 5px; }
+      .filter-label { padding-top: 0; }
+      .subject-overview { grid-template-columns: 1fr; }
+      .subject-intro { align-items: flex-start; padding: 18px; }
+      .formula-item { padding: 15px 14px; }
+      .formula-head { flex-direction: column; gap: 8px; }
+      .mark-button { align-self: flex-start; }
+      .flashcard { min-height: 330px; padding: 20px; }
+      .flash-actions .primary-button,
+      .flash-actions .secondary-button { flex: 1 1 130px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .sidebar, .mobile-nav, .hero-actions, .formula-toolbar, .subject-overview, .flash-actions, .mark-button, .footer {
+        display: none !important;
+      }
+      .app-shell { display: block; }
+      .hero { min-height: auto; color: #111; background: #fff; border-bottom: 3px solid #111; }
+      .hero-copy, .hero-stat span { color: #333; }
+      .hero-stat { color: #111; background: #fff; border: 1px solid #ddd; }
+      .hero-stat strong { color: #111; }
+      .page-section { padding: 18px 24px; background: #fff !important; break-inside: auto; }
+      .formula-grid { grid-template-columns: 1fr 1fr; }
+      .formula-item { break-inside: avoid; box-shadow: none; }
+      .flashcard { color: #111; background: #fff; border: 1px solid #111; }
+      .flash-answer { color: #111; background: #fff; border-color: #aaa; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">TJU / FINAL REVIEW</div>
+        <strong>期末公式库</strong>
+        <span>微积分 I × 无机化学</span>
+      </div>
+      <nav class="side-nav" aria-label="页面导航">
+        <a class="nav-link active" href="#top"><i data-lucide="layout-dashboard"></i>总览</a>
+        <a class="nav-link" href="#math-formulas"><i data-lucide="sigma"></i>微积分公式</a>
+        <a class="nav-link" href="#chem-formulas"><i data-lucide="flask-conical"></i>无机化学公式</a>
+        <a class="nav-link" href="#flashcards"><i data-lucide="shuffle"></i>随机抽背</a>
+        <a class="nav-link" href="./index.html"><i data-lucide="notebook-pen"></i>期中复习台</a>
+        <a class="nav-link" href="./english.html"><i data-lucide="languages"></i>四级英语</a>
+      </nav>
+      <div class="side-progress">
+        <div class="side-progress-label">
+          <span>全部公式掌握</span>
+          <strong id="side-progress-text">0%</strong>
+        </div>
+        <div class="side-progress-bar"><span id="side-progress-fill"></span></div>
+        <div class="side-note">勾选结果保存在当前浏览器，不会跨设备同步。</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <nav class="mobile-nav" aria-label="手机导航">
+        <a href="#top">总览</a>
+        <a href="#math-formulas">微积分</a>
+        <a href="#chem-formulas">无机化学</a>
+        <a href="#flashcards">抽背</a>
+        <a href="./index.html">期中复习台</a>
+        <a href="./english.html">四级英语</a>
+      </nav>
+
+      <header class="hero" id="top">
+        <div class="eyebrow">FINAL REVIEW / 2027.01</div>
+        <h1>把期末公式，收进一张清晰的复习地图</h1>
+        <p class="hero-copy">微积分：已学至 §6.5(1)，5.4 曲率与 5.5 定积分几何应用标为重点；老师尚未确认的后续小节单独标为“范围待确认”。无机化学：按课程平台全部 8 章整理。</p>
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-scroll="#math-formulas"><i data-lucide="sigma"></i>先看微积分</button>
+          <button class="secondary-button" type="button" data-scroll="#chem-formulas"><i data-lucide="flask-conical"></i>再看无机化学</button>
+          <button class="secondary-button" type="button" id="print-button"><i data-lucide="printer"></i>打印公式清单</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong id="formula-total">0 张</strong><span>期末公式卡片</span></div>
+          <div class="hero-stat"><strong id="hero-mastery">0 / 0</strong><span>已标记记住</span></div>
+          <div class="hero-stat"><strong>01.18</strong><span>微积分 I 期末</span></div>
+          <div class="hero-stat"><strong>01.20</strong><span>无机化学与化学分析 2A 期末</span></div>
+        </div>
+      </header>
+
+      <section class="page-section" id="formulas">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>期末公式总览</h2>
+              <p>搜索关键词，按科目和章节筛选。先读条件，再看公式，最后说清适用场景；标为重点或必背的卡片优先复习。</p>
+            </div>
+            <div class="date-chip">每天 5 分钟 + 睡前口述</div>
+          </div>
+
+          <div class="formula-toolbar">
+            <label class="search-row">
+              <i data-lucide="search"></i>
+              <input id="final-formula-search" type="search" placeholder="搜索：曲率、Gamma、Nernst、Ksp、杂化、稳定常数……">
+            </label>
+            <div class="filter-block">
+              <div class="filter-label">科目</div>
+              <div class="filter-row" id="subject-filters">
+                <button class="filter-button active" type="button" data-subject-filter="all">全部</button>
+                <button class="filter-button" type="button" data-subject-filter="math">微积分</button>
+                <button class="filter-button" type="button" data-subject-filter="chem">无机化学</button>
+              </div>
+            </div>
+            <div class="filter-block">
+              <div class="filter-label">章节</div>
+              <div class="filter-row" id="group-filters">
+                <button class="filter-button active" type="button" data-group-filter="all" data-subject="all">全部章节</button>
+                <button class="filter-button" type="button" data-group-filter="limits" data-subject="math">极限与导数</button>
+                <button class="filter-button" type="button" data-group-filter="integral" data-subject="math">积分与几何</button>
+                <button class="filter-button" type="button" data-group-filter="improper" data-subject="math">反常积分</button>
+                <button class="filter-button" type="button" data-group-filter="ode" data-subject="math">微分方程</button>
+                <button class="filter-button" type="button" data-group-filter="chem-basic" data-subject="chem">化学计量与热化学</button>
+                <button class="filter-button" type="button" data-group-filter="chem-equilibrium" data-subject="chem">方向速率与平衡</button>
+                <button class="filter-button" type="button" data-group-filter="acid-base" data-subject="chem">酸碱与沉淀</button>
+                <button class="filter-button" type="button" data-group-filter="electrochem" data-subject="chem">电化学</button>
+                <button class="filter-button" type="button" data-group-filter="structure" data-subject="chem">原子分子与固体</button>
+                <button class="filter-button" type="button" data-group-filter="coordination" data-subject="chem">配位化合物</button>
+              </div>
+            </div>
+            <div class="toolbar-bottom">
+              <div class="mastery-strip">
+                <span id="mastery-text">已记住 0 / 0</span>
+                <div class="bar"><span id="mastery-fill"></span></div>
+              </div>
+              <div class="visible-count" id="visible-count">当前显示 0 张</div>
+            </div>
+          </div>
+
+          <div class="subject-overview">
+            <a class="subject-card math" href="#math-formulas">
+              <div>
+                <span class="subject-label">MATHEMATICS</span>
+                <h3>微积分 I</h3>
+                <p>极限导数、积分几何、反常积分、微分方程</p>
+              </div>
+              <strong id="math-progress-count">0%</strong>
+            </a>
+            <a class="subject-card chem" href="#chem-formulas">
+              <div>
+                <span class="subject-label">INORGANIC CHEMISTRY</span>
+                <h3>无机化学 8 章</h3>
+                <p>热化学、平衡、酸碱沉淀、电化学、结构与配位</p>
+              </div>
+              <strong id="chem-progress-count">0%</strong>
+            </a>
+          </div>
+
+          <div class="subject-intro" id="math-formulas">
+            <div>
+              <div class="intro-index">SUBJECT 01 / 微积分 I</div>
+              <h3>微积分期末公式</h3>
+              <p>当前已学至《0605(1)常系数齐次微分方程.pdf》。5.4 弧长与曲率、5.5 定积分几何应用是当前薄弱点，优先口述公式并做变式题。</p>
+            </div>
+            <div class="intro-score" id="math-score">0 / 0</div>
+          </div>
+
+          <div class="formula-section" data-section="limits" data-subject="math">
+            <h3 class="formula-section-title"><span>01</span>极限、导数与中值工具</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fm-limit-equiv" data-subject="math" data-group="limits" data-search="等价无穷小 1 infinity 1的无穷次方 极限 sin tan arcsin arctan ln cos">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 必背</span><h4>等价无穷小与 \(1^\infty\) 型 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-limit-equiv" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \begin{aligned}
+                \sin x&\sim x,&\tan x&\sim x,\\
+                \arcsin x&\sim x,&\arctan x&\sim x,\\
+                1-\cos x&\sim\frac{x^2}{2},&e^x-1&\sim x,\\
+                \ln(1+x)&\sim x,&(1+x)^\alpha-1&\sim\alpha x.
+                \end{aligned}
+                \]\[
+                u\to1,\ v\to\infty\ \Rightarrow\ u^v\to
+                \exp\!\bigl[\lim v(u-1)\bigr].
+                \]</div>
+                <p class="formula-hint">等价替换优先用于乘除因子；加减出现抵消时改用泰勒展开。</p>
+              </article>
+
+              <article class="formula-item" id="fm-maclaurin" data-subject="math" data-group="limits" data-search="麦克劳林 泰勒展开 sin cos exp ln 1+x arctan tan">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 极限与泰勒</span><h4>常用麦克劳林展开</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-maclaurin" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \begin{aligned}
+                e^x&=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+o(x^3),\\
+                \sin x&=x-\frac{x^3}{3!}+o(x^3),\\
+                \cos x&=1-\frac{x^2}{2!}+\frac{x^4}{4!}+o(x^4),\\
+                \ln(1+x)&=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3),\\
+                (1+x)^\alpha&=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+o(x^2).
+                \end{aligned}
+                \]\[
+                \tan x=x+\frac{x^3}{3}+o(x^3),\qquad
+                \arctan x=x-\frac{x^3}{3}+o(x^3).
+                \]</div>
+                <p class="formula-hint">先判断要消到哪一阶，再决定展开几项；分母是 \(x^n\) 通常至少展开到 \(x^n\)。</p>
+              </article>
+
+              <article class="formula-item" id="fm-continuity" data-subject="math" data-group="limits" data-search="连续 可导 闭区间 有界 最值 介值 零点 一致连续 间断点">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 概念辨析</span><h4>连续、可导与闭区间性质</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-continuity" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{可导}\Rightarrow\text{连续},\qquad
+                \text{连续}\nRightarrow\text{可导}.
+                \]</div>
+                <ul class="fact-list">
+                  <li>有界性：闭区间连续函数必有界，并取得最大值、最小值。</li>
+                  <li>介值定理：\(f(a)\ne f(b)\)，则介于两者之间的每个值都能取到。</li>
+                  <li>零点定理：\(f(a)f(b)&lt;0\) 且连续，则至少存在一点 \(\xi\) 使 \(f(\xi)=0\)。</li>
+                  <li>闭区间连续 \(\Rightarrow\) 一致连续；开区间连续不一定一致连续。</li>
+                  <li>导数为正只能推出局部单调，不能仅凭 \(f'(x_0)&gt;0\) 断言整个邻域单调。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fm-derivative-rules" data-subject="math" data-group="limits" data-search="求导 乘积 商 复合 反函数 隐函数 参数方程 二阶导数">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 计算主干</span><h4>求导法则与参数方程</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-derivative-rules" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                (uv)'=u'v+uv',\qquad
+                \left(\frac uv\right)'=\frac{u'v-uv'}{v^2},
+                \]\[
+                \frac{dy}{dx}=\frac{dy/dt}{dx/dt},\qquad
+                \frac{d^2y}{dx^2}
+                =\frac{\dfrac{d}{dt}\!\left(\dfrac{dy}{dx}\right)}{dx/dt}.
+                \]\[
+                (f^{-1})'(y_0)=\frac{1}{f'(x_0)},\qquad
+                \frac{dy}{dx}=-\frac{F_x}{F_y}.
+                \]</div>
+                <p class="formula-hint">参数方程二阶导数是对一阶导数再对 \(t\) 求导，最后仍要除以 \(dx/dt\)。</p>
+              </article>
+
+              <article class="formula-item" id="fm-mean-value" data-subject="math" data-group="limits" data-search="费马 罗尔 拉格朗日 柯西 中值定理">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 必背定理</span><h4>四大中值工具 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-mean-value" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{费马：内点极值且可导}\Rightarrow f'(x_0)=0.
+                \]\[
+                \text{罗尔： }f(a)=f(b)\Rightarrow \exists\,\xi\in(a,b),\ f'(\xi)=0.
+                \]\[
+                \text{拉格朗日： }f(b)-f(a)=f'(\xi)(b-a).
+                \]\[
+                \text{柯西： }\frac{f(b)-f(a)}{g(b)-g(a)}
+                =\frac{f'(\xi)}{g'(\xi)}.
+                \]</div>
+                <p class="formula-hint">使用前逐条检查：闭区间连续、开区间可导，柯西还要求 \(g'(x)\ne0\)。</p>
+              </article>
+
+              <article class="formula-item" id="fm-lhopital-taylor" data-subject="math" data-group="limits" data-search="洛必达 泰勒公式 拉格朗日余项 皮亚诺余项">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 极限与证明</span><h4>洛必达与泰勒公式</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-lhopital-taylor" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \lim\frac{f(x)}{g(x)}
+                =\lim\frac{f'(x)}{g'(x)}
+                \quad\text{仅限 }\frac00,\ \frac{\infty}{\infty}.
+                \]\[
+                f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+                +R_n(x),
+                \]\[
+                R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}
+                \quad\text{或}\quad o\!\bigl((x-x_0)^n\bigr).
+                \]</div>
+                <p class="formula-hint">洛必达每次求导后都要重新检查极限类型，并化简到能直接求值。</p>
+              </article>
+
+              <article class="formula-item" id="fm-derivative-apps" data-subject="math" data-group="limits" data-search="单调 极值 凹凸 拐点 渐近线 驻点">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 导数应用</span><h4>单调、极值、凹凸与渐近线</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-derivative-apps" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>单调：在区间内 \(f'(x)&gt;0\) 则严格递增；\(f'(x)&lt;0\) 则严格递减。</li>
+                  <li>极值：候选点为驻点、不可导点；用左右导数变号或二阶导数判断。</li>
+                  <li>凹凸：\(f''(x)&gt;0\) 为凹（向上），\(f''(x)&lt;0\) 为凸（向下）。</li>
+                  <li>拐点：\(f''\) 在点两侧变号，且函数在该点连续；\(f''=0\) 本身不是充分条件。</li>
+                  <li>铅直渐近线：\(\lim_{x\to a^\pm}f(x)=\pm\infty\)。</li>
+                  <li>斜渐近线：\(k=\lim_{x\to\infty}\frac{f(x)}x\)，\(b=\lim_{x\to\infty}[f(x)-kx]\)，直线为 \(y=kx+b\)。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fm-proof" data-subject="math" data-group="limits" data-search="证明题 构造 零点 罗尔 拉格朗日 积分等式 不等式 数列">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 证明入口</span><h4>期末证明题的识别信号</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-proof" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>证明方程有根：构造连续函数，找两端异号，用零点定理。</li>
+                  <li>证明根唯一：存在性之外，再证严格单调。</li>
+                  <li>题中给出两个相等函数值或导函数零点：优先罗尔；多个零点考虑多次罗尔。</li>
+                  <li>出现 \(f(b)-f(a)\)：优先拉格朗日；两个函数差式用柯西。</li>
+                  <li>出现积分等式：令 \(F(x)=\int_a^x f(t)\,dt\)，再用零点、罗尔或单调性。</li>
+                  <li>数列递推证明：先猜界，再证单调有界；误差型考虑柯西准则。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="integral" data-subject="math">
+            <h3 class="formula-section-title"><span>02</span>积分计算、几何应用与反常积分</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fm-integral-basic" data-subject="math" data-group="integral" data-search="不定积分 基本积分表 积分公式">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 积分计算</span><h4>不定积分核心表 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-integral-basic" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \begin{aligned}
+                \int x^\alpha\,dx&=\frac{x^{\alpha+1}}{\alpha+1}+C\quad(\alpha\ne-1),\\
+                \int\frac{dx}{x}&=\ln|x|+C,\qquad
+                \int e^x\,dx=e^x+C,\\
+                \int a^x\,dx&=\frac{a^x}{\ln a}+C,\\
+                \int\sin x\,dx&=-\cos x+C,\qquad
+                \int\cos x\,dx=\sin x+C,\\
+                \int\sec^2x\,dx&=\tan x+C,\qquad
+                \int\frac{dx}{1+x^2}=\arctan x+C,\\
+                \int\frac{dx}{\sqrt{1-x^2}}&=\arcsin x+C.
+                \end{aligned}
+                \]</div>
+                <p class="formula-hint">不定积分必须写 \(+C\)；使用反三角或对数结果时注意定义域和绝对值。</p>
+              </article>
+
+              <article class="formula-item" id="fm-integral-methods" data-subject="math" data-group="integral" data-search="换元积分 分部积分 有理函数 三角有理式 万能代换">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 积分方法</span><h4>换元、分部与有理函数</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-integral-methods" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \int f(\varphi(x))\varphi'(x)\,dx
+                =\int f(u)\,du,\qquad u=\varphi(x).
+                \]\[
+                \int u\,dv=uv-\int v\,du.
+                \]\[
+                t=\tan\frac x2:\quad
+                \sin x=\frac{2t}{1+t^2},\quad
+                \cos x=\frac{1-t^2}{1+t^2},\quad
+                dx=\frac{2\,dt}{1+t^2}.
+                \]</div>
+                <ul class="fact-list">
+                  <li>分部积分优先顺序：反三角、对数、幂、指数、三角（“反对幂指三”）。</li>
+                  <li>有理函数先做多项式除法，再部分分式；根式先配方或三角代换。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fm-newton-leibniz" data-subject="math" data-group="integral" data-search="牛顿 莱布尼茨 变上限积分 积分上限函数 求导">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 定积分</span><h4>牛顿－莱布尼茨与变限求导 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-newton-leibniz" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \int_a^b f(x)\,dx=F(b)-F(a),\qquad F'=f.
+                \]\[
+                \frac{d}{dx}\int_{\alpha(x)}^{\beta(x)}f(t)\,dt
+                =f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x).
+                \]\[
+                \frac{d}{dx}\int_a^b f(x,t)\,dt
+                =\int_a^b\frac{\partial f}{\partial x}(x,t)\,dt
+                \quad(a,b\text{ 为常数}).
+                \]</div>
+                <p class="formula-hint">被积函数含 \(x\) 时不能直接套上限求导；先提出 \(x\) 或换元，使被积函数只含积分变量。</p>
+              </article>
+
+              <article class="formula-item" id="fm-definite-symmetry" data-subject="math" data-group="integral" data-search="定积分 奇偶 对称 周期 区间再现">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 定积分性质</span><h4>对称、周期与区间再现</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-definite-symmetry" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \int_{-a}^{a}f(x)\,dx=
+                \begin{cases}
+                0,&f\text{ 为奇函数},\\[2mm]
+                2\int_0^a f(x)\,dx,&f\text{ 为偶函数}.
+                \end{cases}
+                \]\[
+                \int_a^{a+T}f(x)\,dx
+                =\int_0^T f(x)\,dx\quad(f\text{ 以 }T\text{ 为周期}).
+                \]\[
+                \int_a^b f(x)\,dx
+                =\int_a^b f(a+b-x)\,dx.
+                \]</div>
+                <p class="formula-hint">区间再现后与原积分相加，常能把 \(x\) 或复杂三角式消掉。</p>
+              </article>
+
+              <article class="formula-item" id="fm-wallis-riemann" data-subject="math" data-group="integral" data-search="Wallis 黎曼和 积分中值定理 估值">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 定积分高频</span><h4>Wallis、黎曼和与积分中值</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-wallis-riemann" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \int_0^{\pi/2}\sin^n x\,dx
+                =\int_0^{\pi/2}\cos^n x\,dx
+                =
+                \begin{cases}
+                \dfrac{n-1}{n}\dfrac{n-3}{n-2}\cdots\dfrac12\dfrac{\pi}{2},&n\text{ 为偶数},\\[2mm]
+                \dfrac{n-1}{n}\dfrac{n-3}{n-2}\cdots\dfrac23,&n\text{ 为奇数}.
+                \end{cases}
+                \]\[
+                \lim_{n\to\infty}\frac1n\sum_{k=1}^{n}f\!\left(\frac kn\right)
+                =\int_0^1 f(x)\,dx.
+                \]\[
+                \int_a^b f(x)\,dx=f(\xi)(b-a),\qquad
+                f(\xi)=\frac1{b-a}\int_a^b f(x)\,dx.
+                \]</div>
+              </article>
+
+              <article class="formula-item" id="fm-arc-curvature" data-subject="math" data-group="integral" data-search="弧长 曲率 曲率半径 参数方程 极坐标 直角坐标">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 当前薄弱点</span><h4>弧长与曲率 <strong class="scope-tag focus">重点</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-arc-curvature" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{直角坐标： }s=\int_a^b\sqrt{1+[y'(x)]^2}\,dx.
+                \]\[
+                \text{参数方程： }s=\int_\alpha^\beta
+                \sqrt{[x'(t)]^2+[y'(t)]^2}\,dt.
+                \]\[
+                \text{极坐标： }s=\int_\alpha^\beta
+                \sqrt{r^2+[r'(\theta)]^2}\,d\theta.
+                \]\[
+                K=\frac{|y''|}{\bigl(1+y'^2\bigr)^{3/2}},\qquad
+                \rho=\frac1K.
+                \]\[
+                K=\frac{|x'y''-y'x''|}
+                {\bigl(x'^2+y'^2\bigr)^{3/2}}.
+                \]</div>
+                <p class="formula-hint">先辨认曲线形式和积分变量，再写弧微分 \(ds\)；曲率半径 \(\rho\) 是曲率的倒数。</p>
+              </article>
+
+              <article class="formula-item" id="fm-plane-area" data-subject="math" data-group="integral" data-search="面积 直角坐标 参数方程 极坐标 扇形">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 当前薄弱点</span><h4>平面图形面积 <strong class="scope-tag focus">重点</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-plane-area" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                A=\int_a^b\bigl[f(x)-g(x)\bigr]\,dx
+                \quad\text{（先确定上下曲线）}.
+                \]\[
+                A=\int_a^b |y(x)|\,dx
+                \quad\text{或}\quad
+                A=\int_c^d |x(y)|\,dy.
+                \]\[
+                \text{参数方程（区域在曲线与 }x\text{ 轴之间）：}\quad
+                A=\left|\int_\alpha^\beta y(t)x'(t)\,dt\right|.
+                \]\[
+                \text{极坐标： }A=\frac12\int_\alpha^\beta
+                \bigl[r(\theta)\bigr]^2\,d\theta.
+                \]</div>
+                <p class="formula-hint">积分前先画草图，求交点；上下曲线或左右边界改变时必须拆区间。参数式要求边界分段明确；简单闭合曲线还可用 \(A=\frac12\left|\oint(x\,dy-y\,dx)\right|\)。</p>
+              </article>
+
+              <article class="formula-item" id="fm-volume" data-subject="math" data-group="integral" data-search="旋转体 体积 圆盘法 垫片法 柱壳法 参数方程">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 当前薄弱点</span><h4>旋转体体积 <strong class="scope-tag focus">重点</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-volume" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                V_x=\pi\int_a^b [f(x)]^2\,dx
+                \quad\text{（绕 }x\text{ 轴）}.
+                \]\[
+                V_y=\pi\int_c^d [x(y)]^2\,dy
+                \quad\text{（绕 }y\text{ 轴）}.
+                \]\[
+                \text{垫片法： }V_x=\pi\int_a^b
+                \bigl[R(x)^2-r(x)^2\bigr]\,dx.
+                \]\[
+                \text{柱壳法： }V_y=2\pi\int_a^b x\,|f(x)|\,dx
+                \quad(0\le a&lt;b).
+                \]\[
+                \text{参数方程： }
+                V_x=\pi\int_\alpha^\beta y(t)^2|x'(t)|\,dt.
+                \]</div>
+                <p class="formula-hint">绕 \(x\) 轴看“半径”；绕 \(y\) 轴时，圆盘法对 \(y\) 积分，柱壳法对 \(x\) 积分。</p>
+              </article>
+
+              <article class="formula-item" id="fm-surface-average" data-subject="math" data-group="integral" data-search="旋转曲面 侧面积 函数平均值 积分平均">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 当前薄弱点</span><h4>旋转曲面侧面积与函数平均值 <strong class="scope-tag focus">重点</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-surface-average" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                S_x=2\pi\int_a^b |y(x)|
+                \sqrt{1+[y'(x)]^2}\,dx
+                \quad(y\ge0).
+                \]\[
+                \text{参数方程绕 }x\text{ 轴： }
+                S_x=2\pi\int_\alpha^\beta |y(t)|
+                \sqrt{x'(t)^2+y'(t)^2}\,dt.
+                \]\[
+                \bar f=\frac1{b-a}\int_a^b f(x)\,dx.
+                \]</div>
+                <p class="formula-hint">侧面积被积函数多出 \(|y|\) 或 \(|x|\)（到旋转轴的距离），不要和弧长公式混淆。</p>
+              </article>
+
+              <article class="formula-item" id="fm-improper-definition" data-subject="math" data-group="improper" data-search="反常积分 无穷区间 瑕积分 收敛 发散">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 反常积分</span><h4>无穷区间与瑕积分</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-improper-definition" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \int_a^{+\infty}f(x)\,dx
+                =\lim_{b\to+\infty}\int_a^b f(x)\,dx.
+                \]\[
+                \int_a^b f(x)\,dx
+                =\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^b f(x)\,dx
+                \quad(\text{瑕点在 }a).
+                \]\[
+                \int_{-\infty}^{+\infty}f(x)\,dx
+                =\int_{-\infty}^c f(x)\,dx+\int_c^{+\infty}f(x)\,dx.
+                \]</div>
+                <p class="formula-hint">双向无穷积分要求两边分别收敛；内部有瑕点或分段点时，必须拆开后分别判断。</p>
+              </article>
+
+              <article class="formula-item" id="fm-p-gamma" data-subject="math" data-group="improper" data-search="p积分 判别 Gamma 伽马函数 递推 根号pi">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微积分 · 必背结论</span><h4>\(p\)-判别与 Gamma 函数 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-p-gamma" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \int_1^{+\infty}\frac{dx}{x^p}
+                \begin{cases}
+                \text{收敛},&p&gt;1,\\
+                \text{发散},&p\le1,
+                \end{cases}
+                \qquad
+                \int_0^1\frac{dx}{x^p}
+                \begin{cases}
+                \text{收敛},&p&lt;1,\\
+                \text{发散},&p\ge1.
+                \end{cases}
+                \]\[
+                \Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,dx
+                \quad(s&gt;0).
+                \]\[
+                \Gamma(s+1)=s\Gamma(s),\quad
+                \Gamma(n+1)=n!,\quad
+                \Gamma\!\left(\frac12\right)=\sqrt{\pi}.
+                \]</div>
+                <p class="formula-hint">比较判别法只适合非负函数；遇到振荡或变号，先看绝对收敛或分段处理。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="ode" data-subject="math">
+            <h3 class="formula-section-title"><span>03</span>微分方程</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fm-ode-first" data-subject="math" data-group="ode" data-search="可分离变量 齐次方程 一阶线性 伯努利 公式">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 一阶方程</span><h4>可分离、齐次、一阶线性与伯努利</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-first" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{可分离： }\frac{dy}{dx}=f(x)g(y)
+                \Rightarrow \int\frac{dy}{g(y)}=\int f(x)\,dx.
+                \]\[
+                \text{齐次： }y'=\varphi\!\left(\frac yx\right),
+                \quad y=ux,\quad y'=u+xu'.
+                \]\[
+                y'+P(x)y=Q(x):
+                \]\[
+                y=e^{-\int P\,dx}
+                \left[\int Q\,e^{\int P\,dx}\,dx+C\right].
+                \]\[
+                y'+P(x)y=Q(x)y^n\ (n\ne0,1):
+                \quad z=y^{1-n},\quad
+                z'+(1-n)Pz=(1-n)Q.
+                \]</div>
+                <p class="formula-hint">换元或除法时，要单独检查是否漏掉 \(y=0\)、\(u=\) 常数等特解。</p>
+              </article>
+
+              <article class="formula-item" id="fm-ode-reducible" data-subject="math" data-group="ode" data-search="可降阶 高阶微分方程 缺y 缺x 不显含">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 可降阶</span><h4>可降阶高阶方程三类</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-reducible" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                y^{(n)}=f(x)
+                \Rightarrow y=\int\cdots\int f(x)\,dx^n
+                +C_1x^{n-1}+\cdots+C_n.
+                \]\[
+                F(x,y',y'')=0\ (\text{缺 }y):
+                \quad p=y',\quad y''=p'\frac{dp}{dx}.
+                \]\[
+                F(y,y',y'')=0\ (\text{缺 }x):
+                \quad p=y',\quad y''=p\frac{dp}{dy}.
+                \]</div>
+                <p class="formula-hint">先判断方程缺的是 \(y\) 还是 \(x\)，再决定把 \(p\) 看作 \(x\) 还是 \(y\) 的函数。</p>
+              </article>
+
+              <article class="formula-item" id="fm-ode-structure" data-subject="math" data-group="ode" data-search="线性微分方程 解的结构 齐次 非齐次 通解 特解">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 解的结构</span><h4>线性微分方程解的结构 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-structure" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>齐次方程：\(y_1,y_2\) 是解，则 \(C_1y_1+C_2y_2\) 也是解。</li>
+                  <li>\(n\) 阶齐次线性方程的通解由 \(n\) 个线性无关解组成：\(y_h=C_1y_1+\cdots+C_ny_n\)。</li>
+                  <li>非齐次方程：通解 \(y=y_h+y_p\)，其中 \(y_p\) 是任意一个特解。</li>
+                  <li>两个非齐次解之差是对应齐次方程的解。</li>
+                  <li>叠加原理：\(L[y_1]=f_1\)、\(L[y_2]=f_2\)，则 \(L[y_1+y_2]=f_1+f_2\)。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fm-ode-char" data-subject="math" data-group="ode" data-search="常系数 齐次 微分方程 特征方程 单实根 重根 共轭复根">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 当前已学</span><h4>常系数齐次方程：三类特征根 <strong>必背</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-char" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                y^{(n)}+p_1y^{(n-1)}+\cdots+p_ny=0
+                \ \Rightarrow\ 
+                r^n+p_1r^{n-1}+\cdots+p_n=0.
+                \]\[
+                \begin{array}{c|c}
+                \text{特征根}&\text{对应解}\\ \hline
+                \text{单实根 }r&e^{rx}\\
+                k\text{ 重实根 }r&x^je^{rx}\ (j=0,\ldots,k-1)\\
+                \alpha\pm\beta i&\text{实部解 }e^{\alpha x}\cos\beta x,\ e^{\alpha x}\sin\beta x
+                \end{array}
+                \]</div>
+                <p class="formula-hint">先写特征方程、求根并数清重数，再按根的类型拼通解。</p>
+              </article>
+
+              <article class="formula-item" id="fm-ode-constant-nonhom" data-subject="math" data-group="ode" data-search="常系数非齐次 待定系数法 共振 特征根">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 后续内容</span><h4>常系数非齐次：待定系数法 <span class="scope-tag pending">范围待确认</span></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-constant-nonhom" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                f(x)=P_m(x)e^{\lambda x}
+                \Rightarrow y_p^*=x^kQ_m(x)e^{\lambda x},
+                \]\[
+                f(x)=e^{\alpha x}\bigl[P_l(x)\cos\beta x+Q_n(x)\sin\beta x\bigr],
+                \]\[
+                y_p^*=x^ke^{\alpha x}
+                \bigl[R_s(x)\cos\beta x+S_s(x)\sin\beta x\bigr],
+                \quad s=\max(l,n).
+                \]</div>
+                <p class="formula-hint">\(k\) 是 \(\lambda\) 或 \(\alpha\pm\beta i\) 作为特征根的重数；代入原方程比较系数。</p>
+              </article>
+
+              <article class="formula-item" id="fm-ode-euler" data-subject="math" data-group="ode" data-search="欧拉方程 Euler 变量代换 特征方程">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 后续内容</span><h4>欧拉方程 <span class="scope-tag pending">范围待确认</span></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-euler" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                x^ny^{(n)}+a_1x^{n-1}y^{(n-1)}+\cdots+a_ny=f(x).
+                \]\[
+                x&gt;0:\quad x=e^t,\quad
+                xy'=D_t y,
+                \]\[
+                x^2y''=D_t(D_t-1)y,\quad
+                x^3y'''=D_t(D_t-1)(D_t-2)y.
+                \]</div>
+                <p class="formula-hint">先用 \(x=e^t\) 化为常系数方程，解出 \(y(t)\) 后再换回 \(t=\ln x\)。</p>
+              </article>
+
+              <article class="formula-item" id="fm-ode-difference" data-subject="math" data-group="ode" data-search="差分方程 一阶常系数 通解">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">微分方程 · 后续内容</span><h4>一阶常系数差分方程 <span class="scope-tag pending">范围待确认</span></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-ode-difference" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                y_{t+1}+ay_t=b.
+                \]\[
+                a\ne-1:\quad
+                y_t=C(-a)^t+\frac{b}{1+a}.
+                \]\[
+                a=-1:\quad
+                y_t=C+bt.
+                \]</div>
+                <p class="formula-hint">先找平衡点 \(y^*=b/(1+a)\)，再令 \(z_t=y_t-y^*\) 化为一阶齐次递推；非齐次右端更复杂时用待定系数法。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="subject-intro" id="chem-formulas">
+            <div>
+              <div class="intro-index">SUBJECT 02 / 无机化学与化学分析 2A</div>
+              <h3>无机化学 8 章公式</h3>
+              <p>范围按课程平台全部 8 章整理。当前学到第 8 章 8.1.1.1；化学公式重在写清适用条件和单位，尤其是浓度、温度与标准态。</p>
+            </div>
+            <div class="intro-score" id="chem-score">0 / 0</div>
+          </div>
+
+          <div class="formula-section" data-section="chem-basic" data-subject="chem">
+            <h3 class="formula-section-title"><span>01</span>化学反应中的质量关系和能量关系</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fc-mole-gases" data-subject="chem" data-group="chem-basic" data-search="物质的量 摩尔质量 气体 pV=nRT 分压 Dalton 浓度 摩尔分数">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 1 章 · 必背</span><h4>物质的量、气体状态方程与分压</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-mole-gases" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                n=\frac mM=\frac{N}{N_A}=\frac{V_{\text{gas}}}{V_m},
+                \qquad c_B=\frac{n_B}{V}.
+                \]\[
+                pV=nRT.
+                \]\[
+                p_i=x_ip_{\text{总}},\qquad
+                x_i=\frac{n_i}{n_{\text{总}}}.
+                \]</div>
+                <p class="formula-hint">\(T\) 用 K；\(R=8.314\ \mathrm{J\,mol^{-1}K^{-1}}\)。\(V_m=22.4\ \mathrm{L\,mol^{-1}}\) 只适用于标准状况下的理想气体近似。</p>
+              </article>
+
+              <article class="formula-item" id="fc-thermo-first" data-subject="chem" data-group="chem-basic" data-search="反应进度 热力学第一定律 焓 内能 Qp Qv ΔH ΔU">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 1 章 · 必背</span><h4>反应进度、热力学第一定律与焓</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-thermo-first" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \xi=\frac{\Delta n_B}{\nu_B}.
+                \]\[
+                \Delta U=Q+W,\qquad H=U+pV.
+                \]\[
+                Q_V=\Delta U,\qquad Q_p=\Delta H.
+                \]\[
+                \Delta H=\Delta U+\Delta n_{\text{gas}}RT.
+                \]</div>
+                <p class="formula-hint">反应进度中化学计量数带符号；恒容热量对应 \(\Delta U\)，恒压且有非体积功为零时热量对应 \(\Delta H\)。</p>
+              </article>
+
+              <article class="formula-item" id="fc-hess-formation" data-subject="chem" data-group="chem-basic" data-search="盖斯定律 生成焓 燃烧焓 标准摩尔反应焓变 键焓">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 1 章 · 必背</span><h4>盖斯定律与由生成焓求反应焓变</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-hess-formation" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \Delta_rH_m^\circ
+                =\sum_B\nu_B\Delta_fH_m^\circ(B)
+                =\sum_{\text{产物}}\nu\Delta_fH^\circ
+                -\sum_{\text{反应物}}\nu\Delta_fH^\circ.
+                \]\[
+                \Delta_rH^\circ
+                =-\sum_{\text{燃烧}}n\Delta_cH^\circ
+                \quad\text{（由燃烧焓计算）}.
+                \]</div>
+                <p class="formula-hint">盖斯定律：反应焓变只取决于始终态，与路径无关。稳定单质的标准摩尔生成焓规定为零。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="chem-equilibrium" data-subject="chem">
+            <h3 class="formula-section-title"><span>02</span>化学反应的方向、速率和限度</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fc-rate-arrhenius" data-subject="chem" data-group="chem-equilibrium" data-search="反应速率 质量作用定律 速率常数 活化能 Arrhenius 阿伦尼乌斯">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 2 章 · 必背</span><h4>反应速率、质量作用定律与阿伦尼乌斯方程</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-rate-arrhenius" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \bar v=-\frac1a\frac{\Delta c_A}{\Delta t}
+                =\frac1d\frac{\Delta c_D}{\Delta t}
+                \quad(aA+bB\to dD+eE).
+                \]\[
+                v=kc_A^{\alpha}c_B^{\beta},\qquad
+                k=Ae^{-E_a/(RT)}.
+                \]\[
+                \ln\frac{k_2}{k_1}
+                =-\frac{E_a}{R}
+                \left(\frac1{T_2}-\frac1{T_1}\right)
+                =\frac{E_a}{R}
+                \left(\frac{T_2-T_1}{T_1T_2}\right).
+                \]\[
+                \text{一级反应： }\ln c=\ln c_0-kt,\quad
+                t_{1/2}=\frac{\ln2}{k}.
+                \]</div>
+                <p class="formula-hint">反应级数由实验确定，不能直接照抄方程系数；\(E_a\) 的单位与 \(R\) 配套。</p>
+              </article>
+
+              <article class="formula-item" id="fc-gibbs" data-subject="chem" data-group="chem-equilibrium" data-search="吉布斯自由能 熵 焓 方向判据 ΔG=ΔH-TΔS">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 2 章 · 必背</span><h4>吉布斯自由能变与方向判据</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-gibbs" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \Delta G=\Delta H-T\Delta S.
+                \]\[
+                \Delta_rG_m^\circ
+                =\sum_B\nu_B\Delta_fG_m^\circ(B).
+                \]</div>
+                <ul class="fact-list">
+                  <li>恒温恒压、非体积功为零：\(\Delta G&lt;0\) 正向自发，\(\Delta G=0\) 平衡，\(\Delta G&gt;0\) 正向非自发。</li>
+                  <li>\(\Delta H&lt;0,\Delta S&gt;0\)：任意温度均有利。</li>
+                  <li>\(\Delta H&gt;0,\Delta S&lt;0\)：任意温度均不利。</li>
+                  <li>\(\Delta H,\Delta S\) 同号：由 \(T\) 与转变温度 \(T=\Delta H/\Delta S\) 决定方向。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fc-equilibrium-constant" data-subject="chem" data-group="chem-equilibrium" data-search="标准平衡常数 K Q 反应商 转化率 ΔG=-RTlnK">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 2 章 · 必背</span><h4>平衡常数、反应商与转化率</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-equilibrium-constant" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \Delta_rG_m^\circ=-RT\ln K^\circ,
+                \qquad
+                \Delta_rG_m
+                =\Delta_rG_m^\circ+RT\ln Q.
+                \]\[
+                Q&lt;K^\circ\Rightarrow\text{正向};\quad
+                Q=K^\circ\Rightarrow\text{平衡};\quad
+                Q&gt;K^\circ\Rightarrow\text{逆向}.
+                \]\[
+                K_p=K_c(RT)^{\Delta n_{\text{gas}}}
+                \quad\text{（数值形式时）}.
+                \]\[
+                \alpha=\frac{n_0-n_{\text{eq}}}{n_0}\times100\%.
+                \]</div>
+                <p class="formula-hint">标准平衡常数表达式中，纯固体、纯液体和稀溶液中的溶剂不写入；\(K^\circ\) 无量纲，数值代入要统一标准态。</p>
+              </article>
+
+              <article class="formula-item" id="fc-le-chatelier" data-subject="chem" data-group="chem-equilibrium" data-search="勒夏特列原理 平衡移动 浓度 压力 温度 催化剂">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 2 章 · 结论卡</span><h4>勒夏特列原理：平衡移动判断</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-le-chatelier" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>增大反应物浓度或减小产物浓度：平衡向正反应方向移动。</li>
+                  <li>增大总压（缩小体积）：平衡向气体分子数较少的一侧移动；\(\Delta n_{\text{gas}}=0\) 时平衡不移动。</li>
+                  <li>升高温度：平衡向吸热方向移动；降低温度向放热方向移动。</li>
+                  <li>加入催化剂：缩短达到平衡的时间，不改变平衡组成和平衡常数。</li>
+                  <li>恒容充入惰性气体：各反应气体分压不变，平衡通常不移动；恒压充入则需看体积变化。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="acid-base" data-subject="chem">
+            <h3 class="formula-section-title"><span>03</span>酸碱反应和沉淀反应</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fc-water-ph" data-subject="chem" data-group="acid-base" data-search="水的解离 Kw pH pOH pKa pKb">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 3 章 · 必背</span><h4>水的解离、pH 与共轭酸碱关系</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-water-ph" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                K_w=[H^+][OH^-],
+                \qquad 25^\circ\mathrm C:\ K_w=1.0\times10^{-14}.
+                \]\[
+                pH=-\lg[H^+],\qquad
+                pOH=-\lg[OH^-],\qquad
+                pH+pOH=14.00\ (25^\circ\mathrm C).
+                \]\[
+                K_aK_b=K_w,\qquad
+                pK_a+pK_b=pK_w=14.00.
+                \]</div>
+                <p class="formula-hint">酸碱性强弱必须带温度条件；\(pH=7\) 只在 25°C 附近表示中性。</p>
+              </article>
+
+              <article class="formula-item" id="fc-weak-acid" data-subject="chem" data-group="acid-base" data-search="弱电解质 解离度 稀释定律 同离子效应 Ka Kb">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 3 章 · 必背</span><h4>弱酸弱碱解离、稀释定律与同离子效应</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-weak-acid" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                K_a=\frac{[H^+][A^-]}{[HA]},
+                \qquad
+                \alpha=\frac{[H^+]}{c_0}.
+                \]\[
+                K_a=\frac{c_0\alpha^2}{1-\alpha}
+                \approx c_0\alpha^2
+                \quad(\alpha\ll1).
+                \]\[
+                \text{当 }c_0/K_a\ge500:\quad
+                [H^+]\approx\sqrt{K_ac_0},\qquad
+                \alpha\approx\sqrt{\frac{K_a}{c_0}}.
+                \]</div>
+                <p class="formula-hint">稀释时解离度增大但离子浓度通常减小；加入同离子会抑制解离，不能直接用纯弱酸近似式。</p>
+              </article>
+
+              <article class="formula-item" id="fc-buffer-hydrolysis" data-subject="chem" data-group="acid-base" data-search="缓冲溶液 Henderson Hasselbalch 盐类水解 水解常数">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 3 章 · 计算</span><h4>缓冲溶液与盐类水解</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-buffer-hydrolysis" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                pH=pK_a+\lg\frac{c_{\text{共轭碱}}}{c_{\text{弱酸}}}.
+                \]\[
+                pOH=pK_b+\lg\frac{c_{\text{共轭酸}}}{c_{\text{弱碱}}}.
+                \]\[
+                K_h=\frac{K_w}{K_a}\quad(\text{弱酸根水解}),
+                \qquad
+                K_h=\frac{K_w}{K_b}\quad(\text{弱碱阳离子水解}).
+                \]</div>
+                <p class="formula-hint">Henderson 式适用于缓冲体系且 \(c/K_a\) 较大、近似成立时；精确计算需考虑解离与水解的相互影响。</p>
+              </article>
+
+              <article class="formula-item" id="fc-ksp" data-subject="chem" data-group="acid-base" data-search="溶度积 Ksp 溶解度 溶度积规则 Q 同离子效应">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 3 章 · 必背</span><h4>溶度积、溶解度与溶度积规则</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-ksp" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                A_mB_n(s)\rightleftharpoons mA^{n+}+nB^{m+},
+                \quad
+                K_{sp}=[A^{n+}]^m[B^{m+}]^n.
+                \]\[
+                AB:\ s=\sqrt{K_{sp}},\qquad
+                AB_2:\ K_{sp}=s(2s)^2=4s^3.
+                \]\[
+                Q&lt;K_{sp}\ \text{不饱和};\quad
+                Q=K_{sp}\ \text{饱和};\quad
+                Q&gt;K_{sp}\ \text{沉淀}.
+                \]</div>
+                <p class="formula-hint">比较不同难溶电解质的溶解度前，必须先统一化学式类型；同离子存在时溶度积不变、溶解度降低。</p>
+              </article>
+
+              <article class="formula-item" id="fc-precipitation" data-subject="chem" data-group="acid-base" data-search="分步沉淀 沉淀转化 竞争沉淀">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 3 章 · 应用</span><h4>分步沉淀与沉淀转化</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-precipitation" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{开始沉淀所需 }[M^+]\ge\frac{K_{sp}(MA)}{[A^-]}.
+                \]\[
+                AB(s)+C^-(aq)\rightleftharpoons AC(s)+B^-(aq),
+                \]\[
+                K=\frac{[B^-]}{[C^-]}
+                =\frac{K_{sp}(AB)}{K_{sp}(AC)}
+                \quad(\text{同类型沉淀转化}).
+                \]</div>
+                <p class="formula-hint">分步沉淀看“谁先达到所需离子浓度”；沉淀转化是否容易，看转化平衡常数和实际离子浓度。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="electrochem" data-subject="chem">
+            <h3 class="formula-section-title"><span>04</span>氧化还原反应与应用电化学</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fc-nernst" data-subject="chem" data-group="electrochem" data-search="Nernst 能斯特方程 电极电势 电池电动势 E cell">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 4 章 · 必背</span><h4>能斯特方程、电极电势与电池电动势</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-nernst" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{半反应： }Ox+ne^-\rightleftharpoons Red.
+                \]\[
+                E=E^\circ-\frac{RT}{nF}
+                \ln\frac{a_{Red}}{a_{Ox}}
+                \approx
+                E^\circ-\frac{0.0592}{n}
+                \lg\frac{[Red]}{[Ox]}
+                \quad(298\ \mathrm K).
+                \]\[
+                E_{\text{cell}}=E_+-E_-.
+                \]</div>
+                <p class="formula-hint">反应式配平后写浓度幂；有 \(H^+\)、\(OH^-\) 参与时必须写入。固体、纯液体和溶剂不写入活度商。</p>
+              </article>
+
+              <article class="formula-item" id="fc-electro-thermo" data-subject="chem" data-group="electrochem" data-search="ΔG=-nFE 平衡常数 lgK nE/0.0592 电动势">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 4 章 · 必背</span><h4>电动势、自由能变与平衡常数</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-electro-thermo" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \Delta_rG_m=-nFE_{\text{cell}},\qquad
+                \Delta_rG_m^\circ=-nFE_{\text{cell}}^\circ.
+                \]\[
+                \Delta_rG_m^\circ=-RT\ln K^\circ.
+                \]\[
+                \lg K^\circ
+                =\frac{nE_{\text{cell}}^\circ}{0.0592}
+                \quad(298\ \mathrm K).
+                \]\[
+                E_{\text{cell}}&gt;0\iff\Delta_rG_m&lt;0
+                \quad(\text{正向自发}).
+                \]</div>
+                <p class="formula-hint">\(n\) 是配平反应中转移的电子总数；电极电势是强度性质，不能因方程式加倍而加倍。</p>
+              </article>
+
+              <article class="formula-item" id="fc-latimer" data-subject="chem" data-group="electrochem" data-search="元素电势图 Latimer 歧化 反歧化 平均电势">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 4 章 · 结论与计算</span><h4>元素电势图与歧化判断</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-latimer" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                A\xrightarrow{n_1,E_1^\circ}B
+                \xrightarrow{n_2,E_2^\circ}C:
+                \quad
+                E^\circ(A\to C)
+                =\frac{n_1E_1^\circ+n_2E_2^\circ}{n_1+n_2}.
+                \]</div>
+                <ul class="fact-list">
+                  <li>中间价态右侧电势大于左侧电势（\(E_{\text{右}}^\circ&gt;E_{\text{左}}^\circ\)）时，该物质可发生歧化。</li>
+                  <li>\(E_{\text{右}}^\circ&lt;E_{\text{左}}^\circ\) 时，歧化在标准态下不利，可能发生反歧化。</li>
+                  <li>比较时必须让相邻两步的电子数一致，电势不能直接按数值平均。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="structure" data-subject="chem">
+            <h3 class="formula-section-title"><span>05</span>原子、分子与固体的结构</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fc-quantum" data-subject="chem" data-group="structure" data-search="量子数 主量子数 角量子数 磁量子数 自旋 轨道数 电子数">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 5 章 · 必背</span><h4>四个量子数与轨道容量</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-quantum" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                n=1,2,3,\ldots;\quad
+                l=0,1,\ldots,n-1;
+                \]\[
+                m_l=-l,\ldots,0,\ldots,l;\quad
+                m_s=\pm\frac12.
+                \]\[
+                \text{第 }n\text{ 层轨道数}=n^2,\qquad
+                \text{最多电子数}=2n^2.
+                \]</div>
+                <p class="formula-hint">\(s,p,d,f\) 分别对应 \(l=0,1,2,3\)；每个空间轨道最多容纳两个自旋相反的电子。</p>
+              </article>
+
+              <article class="formula-item" id="fc-electron-config" data-subject="chem" data-group="structure" data-search="电子排布 泡利 能量最低 洪特 构造原理 Cr Cu 例外">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 5 章 · 必背</span><h4>核外电子排布三原则与常见例外</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-electron-config" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>能量最低原理：基态电子优先占据能量较低的轨道。</li>
+                  <li>泡利不相容原理：同一原子轨道最多两个电子，且自旋相反。</li>
+                  <li>洪特规则：等价轨道上先单独占据，且自旋平行。</li>
+                  <li>近似填充顺序：\(1s&lt;2s&lt;2p&lt;3s&lt;3p&lt;4s&lt;3d&lt;4p&lt;5s\cdots\)。</li>
+                  <li>半满、全满更稳定：\(\mathrm{Cr}:[Ar]3d^54s^1\)，\(\mathrm{Cu}:[Ar]3d^{10}4s^1\)。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fc-periodic-trends" data-subject="chem" data-group="structure" data-search="原子半径 电离能 电子亲合能 电负性 周期性 镧系收缩">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 5 章 · 结论卡</span><h4>元素周期性的主趋势与例外</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-periodic-trends" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>同周期从左到右：有效核电荷增大，原子半径总体减小，第一电离能和电负性总体增大。</li>
+                  <li>同主族从上到下：电子层数增多，原子半径增大，第一电离能和电负性总体减小。</li>
+                  <li>第一电离能出现反常：第 IIA 族高于相邻第 IIIA 族，第 VA 族高于相邻第 VIA 族。</li>
+                  <li>电负性最大的是 F；金属性最强方向为左下，非金属性最强方向为右上。</li>
+                  <li>过渡元素半径变化较缓，镧系出现镧系收缩。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fc-hybrid-geometry" data-subject="chem" data-group="structure" data-search="杂化轨道 sp sp2 sp3 sp3d sp3d2 分子构型 键角 VSEPR">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 6 章 · 必背表</span><h4>杂化类型、价层电子对数与构型</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-hybrid-geometry" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="mini-table">
+                  <table>
+                    <thead><tr><th>杂化 / 对数</th><th>电子对构型</th><th>孤对 0 / 1 / 2 时的分子构型</th><th>常见键角</th></tr></thead>
+                    <tbody>
+                      <tr><td>sp / 2</td><td>直线形</td><td>直线形</td><td>180°</td></tr>
+                      <tr><td>sp² / 3</td><td>平面三角形</td><td>平面三角形 / V 形</td><td>约 120°</td></tr>
+                      <tr><td>sp³ / 4</td><td>四面体</td><td>四面体 / 三角锥 / V 形</td><td>约 109.5°</td></tr>
+                      <tr><td>sp³d / 5</td><td>三角双锥</td><td>三角双锥 / 变形四面体 / T 形 / 直线</td><td>90°、120°</td></tr>
+                      <tr><td>sp³d² / 6</td><td>八面体</td><td>八面体 / 四方锥 / 平面正方形</td><td>90°</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="formula-hint">孤对电子排斥通常大于成键电子对，所以孤对存在时键角会偏离理想值。</p>
+              </article>
+
+              <article class="formula-item" id="fc-mo-bond-order" data-subject="chem" data-group="structure" data-search="分子轨道 键级 反键 磁性 未成对电子 O2 N2">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 6 章 · 必背</span><h4>分子轨道键级与磁性</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-mo-bond-order" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \text{键级}
+                =\frac{N_{\text{成键}}-N_{\text{反键}}}{2}.
+                \]</div>
+                <ul class="fact-list">
+                  <li>键级越大，通常键能越大、键长越短；键级为 0 时通常不能稳定存在。</li>
+                  <li>存在未成对电子时为顺磁性，全部成对时为抗磁性。</li>
+                  <li>\(\mathrm{O_2}\) 与 \(\mathrm{F_2}\) 的 \(\pi_{2p}^*\) 能级高于 \(\sigma_{2p}\)；\(\mathrm{B_2}\)、\(\mathrm{C_2}\)、\(\mathrm{N_2}\) 则为 \(\sigma_{2p}\) 更高。</li>
+                  <li>典型键级：\(\mathrm{O_2}=2\)、\(\mathrm{F_2}=1\)；\(\mathrm{O_2}^{2-}=1\)。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fc-imf-hbond" data-subject="chem" data-group="structure" data-search="分子间力 色散力 诱导力 取向力 氢键 沸点 溶解度">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 6 章 · 结论卡</span><h4>分子间力、氢键与性质</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-imf-hbond" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>色散力：所有分子都有，通常随相对分子质量增大、变形性增强而增大。</li>
+                  <li>诱导力：极性分子与非极性分子或极性分子之间；取向力只存在于极性分子之间。</li>
+                  <li>氢键形成条件：H 与电负性大、半径小的 F、O、N 相连，并与另一分子的 F、O、N 孤对作用。</li>
+                  <li>分子间力增强通常使沸点、熔点升高；氢键常显著提高沸点并影响溶解度。</li>
+                  <li>相似相溶：极性溶质易溶于极性溶剂，非极性溶质易溶于非极性溶剂。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fc-crystals" data-subject="chem" data-group="structure" data-search="晶体 离子晶体 原子晶体 分子晶体 金属晶体 混合型 晶格能">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 7 章 · 必背表</span><h4>晶体类型与性质比较</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-crystals" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="mini-table">
+                  <table>
+                    <thead><tr><th>类型</th><th>构成微粒 / 作用力</th><th>典型性质</th><th>例子</th></tr></thead>
+                    <tbody>
+                      <tr><td>离子晶体</td><td>阴、阳离子 / 离子键</td><td>熔点较高、硬而脆，熔融或溶于水导电</td><td>NaCl、MgO</td></tr>
+                      <tr><td>原子晶体</td><td>原子 / 共价键</td><td>熔点极高、硬度大，通常不导电</td><td>金刚石、SiO₂</td></tr>
+                      <tr><td>分子晶体</td><td>分子 / 分子间力、氢键</td><td>熔点较低，固态和熔融态通常不导电</td><td>冰、干冰、I₂</td></tr>
+                      <tr><td>金属晶体</td><td>金属阳离子与自由电子 / 金属键</td><td>延展性好，良导电、导热</td><td>Cu、Fe</td></tr>
+                      <tr><td>混合型晶体</td><td>层内共价、层间较弱作用</td><td>性质具有方向性，如石墨导电、润滑</td><td>石墨</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="formula-item" id="fc-polarization" data-subject="chem" data-group="structure" data-search="离子极化 极化力 变形性 晶格能 离子电荷 离子半径">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 7 章 · 结论卡</span><h4>晶格能、离子极化力与变形性</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-polarization" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                U\ \text{（晶格能）总体}\propto
+                \frac{|z_+z_-|}{r_++r_-}
+                \quad\text{（同结构类型比较）}.
+                \]</div>
+                <ul class="fact-list">
+                  <li>离子电荷越高、半径越小，晶格能通常越大，离子晶体熔点通常越高。</li>
+                  <li>极化力强：阳离子电荷高、半径小、外层电子构型使有效核电荷较大。</li>
+                  <li>变形性大：阴离子半径大、电荷高，或电子云越容易变形。</li>
+                  <li>强烈极化使离子键向共价键过渡，常表现为熔点降低、溶解度下降、颜色加深。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="coordination" data-subject="chem">
+            <h3 class="formula-section-title"><span>08</span>配位化合物</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fc-complex-charge" data-subject="chem" data-group="coordination" data-search="配合物 组成 中心原子 配体 配位原子 配位数 内外界 电荷">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 8 章 · 必背</span><h4>配合物组成与电荷关系</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-complex-charge" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                q_{\text{配离子}}
+                =q_{\text{中心离子}}
+                +\sum_i n_iq_{\text{配体},i}.
+                \]</div>
+                <ul class="fact-list">
+                  <li>配位数等于中心离子与配位原子形成的配位键数，不一定等于配体个数。</li>
+                  <li>内界：中心离子与配体组成的配离子；外界：维持电中性的离子。</li>
+                  <li>例：\([\mathrm{Cu(NH_3)_4}]^{2+}\) 配位数为 4；\([\mathrm{Fe(CN)_6}]^{3-}\) 配位数为 6。</li>
+                  <li>配位原子通常是电负性较大的 N、O、S、C 或卤素等，但具体看孤对电子和反馈 \(\pi\) 键。</li>
+                </ul>
+              </article>
+
+              <article class="formula-item" id="fc-complex-stability" data-subject="chem" data-group="coordination" data-search="配位平衡 稳定常数 Kf Kd 逐级稳定常数 β">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 8 章 · 必背</span><h4>配位平衡、稳定常数与逐级稳定常数</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-complex-stability" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                M+nL\rightleftharpoons ML_n:
+                \quad
+                \beta_n=\frac{[ML_n]}{[M][L]^n}.
+                \]\[
+                \beta_n=K_1K_2\cdots K_n,\qquad
+                K_{\text{不稳}}=\frac1{\beta_n}.
+                \]</div>
+                <p class="formula-hint">配体浓度、酸效应、沉淀剂或氧化剂都可能改变配位平衡；比较多步反应时用总稳定常数 \(\beta_n\)。</p>
+              </article>
+
+              <article class="formula-item" id="fc-complex-vb" data-subject="chem" data-group="coordination" data-search="配合物价键理论 内轨 外轨 杂化 构型 磁矩 μ">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 8 章 · 必背</span><h4>价键理论、杂化构型与磁矩</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-complex-vb" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \mu=\sqrt{n(n+2)}\ \mu_B
+                \quad(n=\text{未成对电子数}).
+                \]</div>
+                <div class="mini-table">
+                  <table>
+                    <thead><tr><th>配位数</th><th>常见杂化</th><th>空间构型</th><th>类型</th></tr></thead>
+                    <tbody>
+                      <tr><td>2</td><td>sp</td><td>直线形</td><td>常见外轨型</td></tr>
+                      <tr><td>4</td><td>sp³</td><td>四面体</td><td>常见外轨型</td></tr>
+                      <tr><td>4</td><td>dsp²</td><td>平面正方形</td><td>内轨型</td></tr>
+                      <tr><td>6</td><td>sp³d²</td><td>八面体</td><td>外轨型</td></tr>
+                      <tr><td>6</td><td>d²sp³</td><td>八面体</td><td>内轨型</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="formula-hint">内轨型通常使用内层 \(d\) 轨道，常伴随电子重排；但不能只凭“内轨型”三个字判断所有性质，应结合中心离子电子构型、配体场强和实验磁性。</p>
+              </article>
+
+              <article class="formula-item" id="fc-complex-types" data-subject="chem" data-group="coordination" data-search="螯合物 羰基配合物 反馈π键 18电子规则 EDTA">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">化学第 8 章 · 结论卡</span><h4>螯合物、羰基配合物与 18 电子规则</h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fc-complex-types" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <ul class="fact-list">
+                  <li>螯合物：同一多齿配体与中心离子形成两个或多个配位键，常形成环状结构，稳定性较高。</li>
+                  <li>螯合效应通常来自熵增和环状结构稳定性；EDTA 是常见六齿配体。</li>
+                  <li>羰基配合物：CO 以 C 端配位，除 \(\sigma\) 配位外，金属 \(d\) 电子向 CO 空 \(\pi^*\) 轨道反馈，形成反馈 \(\pi\) 键，使 M—C 键增强。</li>
+                  <li>18 电子规则：中心金属价电子数 + 各配体提供电子数 + 配合物所带电荷调整后，常达到 18 个价电子。</li>
+                  <li>18 电子规则有例外，尤其较早过渡金属、强给电子或空间位阻配体体系。</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="empty-state" id="formula-empty">没有匹配的公式，换个关键词，或把科目和章节都切回“全部”。</div>
+        </div>
+      </section>
+
+      <section class="page-section" id="flashcards">
+        <div class="content-width">
+          <div class="section-head">
+            <div>
+              <h2>睡前 5 分钟随机抽背</h2>
+              <p>系统优先抽取还没标记“已记住”的卡片。先口述公式、适用条件和最容易错的地方，再显示答案。</p>
+            </div>
+            <div class="date-chip">不动笔 / 每天 3 至 5 张</div>
+          </div>
+          <div class="flashcard-shell">
+            <div class="flashcard">
+              <div class="flashcard-label" id="flash-card-category">正在准备抽背</div>
+              <h3 id="flash-question">点击“抽一张”开始。</h3>
+              <div class="flash-answer hidden-answer" id="flash-answer">答案先遮住，口述完再看。</div>
+              <div class="flash-actions">
+                <button class="primary-button" type="button" id="flash-draw"><i data-lucide="shuffle"></i>抽一张</button>
+                <button class="secondary-button" type="button" id="flash-reveal"><i data-lucide="eye"></i>显示答案</button>
+                <button class="secondary-button" type="button" id="flash-known"><i data-lucide="badge-check"></i>这张记住了</button>
+              </div>
+            </div>
+            <aside class="flash-side">
+              <h3>怎样算真正记住</h3>
+              <p>只背式子不够，期末题经常改变积分形式、平衡条件或配体环境。</p>
+              <ol class="review-steps">
+                <li><span>1</span><div>先说出公式属于哪一章、解决什么问题。</div></li>
+                <li><span>2</span><div>再完整口述公式，包括系数、上下限、正负号和单位。</div></li>
+                <li><span>3</span><div>补一句适用条件或常见陷阱，例如“先检查是否缺项”。</div></li>
+                <li><span>4</span><div>卡住就继续留作未掌握，第二天白天回到对应卡片重看。</div></li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="content-width">
+          <span>期末公式总览 / 微积分 I × 无机化学与化学分析 2A</span>
+          <span>公式勾选只保存在当前浏览器；“范围待确认”以老师最新通知为准</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tju-final-formulas-mastery-v1';
+
+    function safeParse(value, fallback) {
+      try { return value ? JSON.parse(value) : fallback; }
+      catch (error) { return fallback; }
+    }
+
+    const items = [...document.querySelectorAll('.formula-item')];
+    let masteryState = safeParse(localStorage.getItem(STORAGE_KEY), {});
+
+    function saveMastery() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryState));
+    }
+
+    function isMastered(id) {
+      return Boolean(masteryState[id]);
+    }
+
+    function getItemId(item) {
+      return item.querySelector('.mark-button[data-formula-id]')?.dataset.formulaId;
+    }
+
+    function updateProgress() {
+      const total = items.length;
+      const mastered = items.filter(item => isMastered(getItemId(item))).length;
+      const mathItems = items.filter(item => item.dataset.subject === 'math');
+      const chemItems = items.filter(item => item.dataset.subject === 'chem');
+      const mathDone = mathItems.filter(item => isMastered(getItemId(item))).length;
+      const chemDone = chemItems.filter(item => isMastered(getItemId(item))).length;
+      const pct = total ? Math.round(mastered / total * 100) : 0;
+      const mathPct = mathItems.length ? Math.round(mathDone / mathItems.length * 100) : 0;
+      const chemPct = chemItems.length ? Math.round(chemDone / chemItems.length * 100) : 0;
+
+      document.getElementById('formula-total').textContent = `${total} 张`;
+      document.getElementById('hero-mastery').textContent = `${mastered} / ${total}`;
+      document.getElementById('mastery-text').textContent = `已记住 ${mastered} / ${total}`;
+      document.getElementById('mastery-fill').style.width = `${pct}%`;
+      document.getElementById('side-progress-fill').style.width = `${pct}%`;
+      document.getElementById('side-progress-text').textContent = `${pct}%`;
+      document.getElementById('math-progress-count').textContent = `${mathPct}%`;
+      document.getElementById('chem-progress-count').textContent = `${chemPct}%`;
+      document.getElementById('math-score').textContent = `${mathDone} / ${mathItems.length}`;
+      document.getElementById('chem-score').textContent = `${chemDone} / ${chemItems.length}`;
+    }
+
+    function setMastered(id, value) {
+      if (value) masteryState[id] = true;
+      else delete masteryState[id];
+      saveMastery();
+      document.querySelectorAll(`.mark-button[data-formula-id="${id}"]`).forEach(button => {
+        button.setAttribute('aria-pressed', String(Boolean(value)));
+        button.closest('.formula-item')?.classList.toggle('mastered', Boolean(value));
+      });
+      updateProgress();
+    }
+
+    function setupMastery() {
+      items.forEach(item => {
+        const button = item.querySelector('.mark-button[data-formula-id]');
+        if (!button) return;
+        const id = button.dataset.formulaId;
+        const sync = () => {
+          button.setAttribute('aria-pressed', String(isMastered(id)));
+          item.classList.toggle('mastered', isMastered(id));
+        };
+        sync();
+        button.addEventListener('click', () => setMastered(id, !isMastered(id)));
+      });
+      updateProgress();
+    }
+
+    let applyFormulaFilters = () => {};
+
+    function setupFilters() {
+      const input = document.getElementById('final-formula-search');
+      const subjectButtons = [...document.querySelectorAll('#subject-filters .filter-button')];
+      const groupButtons = [...document.querySelectorAll('#group-filters .filter-button')];
+      const sections = [...document.querySelectorAll('.formula-section')];
+      const empty = document.getElementById('formula-empty');
+      const visibleCount = document.getElementById('visible-count');
+      let activeSubject = 'all';
+      let activeGroup = 'all';
+
+      applyFormulaFilters = function apply() {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        items.forEach(item => {
+          const subjectMatch = activeSubject === 'all' || item.dataset.subject === activeSubject;
+          const groupMatch = activeGroup === 'all' || item.dataset.group === activeGroup;
+          const haystack = `${item.dataset.search || ''} ${item.textContent}`.toLowerCase();
+          const textMatch = !query || haystack.includes(query);
+          const show = subjectMatch && groupMatch && textMatch;
+          item.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        sections.forEach(section => {
+          const hasVisible = [...section.querySelectorAll('.formula-item')].some(item => !item.classList.contains('hidden'));
+          section.style.display = hasVisible ? '' : 'none';
+        });
+        empty.classList.toggle('visible', visible === 0);
+        visibleCount.textContent = `当前显示 ${visible} 张`;
+      };
+
+      function syncGroupButtons() {
+        groupButtons.forEach(button => {
+          const subject = button.dataset.subject;
+          button.hidden = subject !== 'all' && activeSubject !== 'all' && subject !== activeSubject;
+          button.classList.toggle('active', button.dataset.groupFilter === activeGroup);
+        });
+      }
+
+      input.addEventListener('input', applyFormulaFilters);
+
+      subjectButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          activeSubject = button.dataset.subjectFilter;
+          subjectButtons.forEach(b => b.classList.toggle('active', b === button));
+          const activeButton = groupButtons.find(b => b.dataset.groupFilter === activeGroup);
+          if (activeButton && activeButton.hidden) {
+            activeGroup = 'all';
+          }
+          syncGroupButtons();
+          applyFormulaFilters();
+        });
+      });
+
+      groupButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          activeGroup = button.dataset.groupFilter;
+          groupButtons.forEach(b => b.classList.toggle('active', b === button));
+          applyFormulaFilters();
+        });
+      });
+
+      syncGroupButtons();
+      applyFormulaFilters();
+    }
+
+    const finalFlashcards = [
+      {
+        cardId: 'fm-arc-curvature',
+        subject: 'math',
+        category: '弧长与曲率',
+        q: String.raw`写出直角坐标、参数方程、极坐标下的弧长公式，以及直角坐标曲率公式。`,
+        a: String.raw`\[
+          s=\int_a^b\sqrt{1+y'^2}\,dx,\quad
+          s=\int_\alpha^\beta\sqrt{x'^2+y'^2}\,dt,
+        \]\[
+          s=\int_\alpha^\beta\sqrt{r^2+r'^2}\,d\theta,\quad
+          K=\frac{|y''|}{(1+y'^2)^{3/2}}.
+        \]`
+      },
+      {
+        cardId: 'fm-volume',
+        subject: 'math',
+        category: '旋转体体积',
+        q: String.raw`曲线 \(y=f(x)\) 与 \(x=a,x=b,y=0\) 围成图形绕 \(x\) 轴、\(y\) 轴旋转，体积公式分别是什么？`,
+        a: String.raw`\[
+          V_x=\pi\int_a^b f(x)^2\,dx,\qquad
+          V_y=2\pi\int_a^b x\,|f(x)|\,dx.
+        \]`
+      },
+      {
+        cardId: 'fm-plane-area',
+        subject: 'math',
+        category: '平面面积',
+        q: String.raw`极坐标曲线 \(r=r(\theta)\) 在 \(\alpha\le\theta\le\beta\) 内与两条射线围成的面积公式是什么？`,
+        a: String.raw`\[
+          A=\frac12\int_\alpha^\beta r(\theta)^2\,d\theta.
+        \]`
+      },
+      {
+        cardId: 'fm-p-gamma',
+        subject: 'math',
+        category: '反常积分与 Gamma',
+        q: String.raw`写出 \(p\)-积分在 \([1,+\infty)\) 与 \((0,1]\) 上的收敛条件，以及 \(\Gamma(1/2)\)。`,
+        a: String.raw`\[
+          \int_1^\infty\frac{dx}{x^p}\text{ 收敛}\iff p>1,\qquad
+          \int_0^1\frac{dx}{x^p}\text{ 收敛}\iff p<1,
+        \]\[
+          \Gamma\!\left(\frac12\right)=\sqrt{\pi}.
+        \]`
+      },
+      {
+        cardId: 'fm-newton-leibniz',
+        subject: 'math',
+        category: '变限积分',
+        q: String.raw`写出 \(\frac{d}{dx}\int_{\alpha(x)}^{\beta(x)}f(t)\,dt\)。`,
+        a: String.raw`\[
+          f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x).
+        \]`
+      },
+      {
+        cardId: 'fm-ode-first',
+        subject: 'math',
+        category: '一阶微分方程',
+        q: String.raw`一阶线性方程 \(y'+P(x)y=Q(x)\) 的通解公式是什么？`,
+        a: String.raw`\[
+          y=e^{-\int P\,dx}
+          \left[\int Q\,e^{\int P\,dx}\,dx+C\right].
+        \]`
+      },
+      {
+        cardId: 'fm-ode-char',
+        subject: 'math',
+        category: '常系数齐次方程',
+        q: String.raw`特征根分别为单实根 \(r\)、二重实根 \(r\)、共轭复根 \(\alpha\pm\beta i\) 时，通解分别包含什么？`,
+        a: String.raw`\[
+          e^{rx};\qquad (C_1+C_2x)e^{rx};\qquad
+          e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x).
+        \]`
+      },
+      {
+        cardId: 'fm-ode-reducible',
+        subject: 'math',
+        category: '可降阶方程',
+        q: String.raw`缺 \(y\) 与缺 \(x\) 的二阶可降阶方程，各应怎样令 \(p=y'\)？`,
+        a: String.raw`\[
+          \text{缺 }y:\ y''=p'\frac{dp}{dx};\qquad
+          \text{缺 }x:\ y''=p\frac{dp}{dy}.
+        \]`
+      },
+      {
+        cardId: 'fm-integral-methods',
+        subject: 'math',
+        category: '积分方法',
+        q: String.raw`写出分部积分公式和三角有理式积分中的万能代换。`,
+        a: String.raw`\[
+          \int u\,dv=uv-\int v\,du,\qquad t=\tan\frac x2.
+        \]\[
+          \sin x=\frac{2t}{1+t^2},\quad
+          \cos x=\frac{1-t^2}{1+t^2},\quad
+          dx=\frac{2\,dt}{1+t^2}.
+        \]`
+      },
+      {
+        cardId: 'fm-wallis-riemann',
+        subject: 'math',
+        category: '定积分高频',
+        q: String.raw`把 \(\lim_{n\to\infty}\frac1n\sum_{k=1}^n f(k/n)\) 写成定积分，并写出积分中值定理。`,
+        a: String.raw`\[
+          \lim=\int_0^1 f(x)\,dx,\qquad
+          \int_a^b f(x)\,dx=f(\xi)(b-a).
+        \]`
+      },
+      {
+        cardId: 'fc-mole-gases',
+        subject: 'chem',
+        category: '气体计量',
+        q: String.raw`写出理想气体状态方程与道尔顿分压定律。`,
+        a: String.raw`\[
+          pV=nRT,\qquad p_i=x_ip_{\text{总}},\quad x_i=\frac{n_i}{n_{\text{总}}}.
+        \]`
+      },
+      {
+        cardId: 'fc-hess-formation',
+        subject: 'chem',
+        category: '热化学',
+        q: String.raw`怎样由标准摩尔生成焓计算标准摩尔反应焓变？`,
+        a: String.raw`\[
+          \Delta_rH_m^\circ
+          =\sum_{\text{产物}}\nu\Delta_fH^\circ
+          -\sum_{\text{反应物}}\nu\Delta_fH^\circ.
+        \]`
+      },
+      {
+        cardId: 'fc-rate-arrhenius',
+        subject: 'chem',
+        category: '反应速率',
+        q: String.raw`写出阿伦尼乌斯方程的两温度形式。`,
+        a: String.raw`\[
+          \ln\frac{k_2}{k_1}
+          =\frac{E_a}{R}\left(\frac{T_2-T_1}{T_1T_2}\right).
+        \]`
+      },
+      {
+        cardId: 'fc-gibbs',
+        subject: 'chem',
+        category: '反应方向',
+        q: String.raw`恒温恒压且非体积功为零时，怎样用吉布斯自由能变判断方向？`,
+        a: String.raw`\[
+          \Delta G<0\text{ 正向自发};\quad
+          \Delta G=0\text{ 平衡};\quad
+          \Delta G>0\text{ 正向非自发}.
+        \]`
+      },
+      {
+        cardId: 'fc-equilibrium-constant',
+        subject: 'chem',
+        category: '化学平衡',
+        q: String.raw`写出 \(\Delta G^\circ\)、\(\Delta G\) 与 \(K^\circ,Q\) 的关系。`,
+        a: String.raw`\[
+          \Delta_rG_m^\circ=-RT\ln K^\circ,\qquad
+          \Delta_rG_m=\Delta_rG_m^\circ+RT\ln Q.
+        \]`
+      },
+      {
+        cardId: 'fc-water-ph',
+        subject: 'chem',
+        category: '酸碱平衡',
+        q: String.raw`25°C 时，写出 \(K_w\)、pH 与共轭酸碱的 \(K_a,K_b\) 关系。`,
+        a: String.raw`\[
+          K_w=1.0\times10^{-14},\quad pH+pOH=14.00,
+        \]\[
+          K_aK_b=K_w,\quad pK_a+pK_b=14.00.
+        \]`
+      },
+      {
+        cardId: 'fc-ksp',
+        subject: 'chem',
+        category: '沉淀平衡',
+        q: String.raw`写出 \(\mathrm{AB_2}\) 型难溶物溶解度 \(s\) 与 \(K_{sp}\) 的关系，以及溶度积规则。`,
+        a: String.raw`\[
+          K_{sp}=s(2s)^2=4s^3,
+        \]\[
+          Q<K_{sp}\text{ 不饱和},\quad
+          Q=K_{sp}\text{ 饱和},\quad
+          Q>K_{sp}\text{ 沉淀}.
+        \]`
+      },
+      {
+        cardId: 'fc-nernst',
+        subject: 'chem',
+        category: '电化学',
+        q: String.raw`298 K 时，半反应 \(Ox+ne^-\rightleftharpoons Red\) 的能斯特方程近似式是什么？`,
+        a: String.raw`\[
+          E=E^\circ-\frac{0.0592}{n}
+          \lg\frac{[Red]}{[Ox]}.
+        \]`
+      },
+      {
+        cardId: 'fc-electro-thermo',
+        subject: 'chem',
+        category: '电动势与平衡',
+        q: String.raw`写出 \(\Delta G^\circ\)、\(E^\circ\) 与 \(\lg K^\circ\) 在 298 K 时的关系。`,
+        a: String.raw`\[
+          \Delta G^\circ=-nFE^\circ,\qquad
+          \lg K^\circ=\frac{nE^\circ}{0.0592}.
+        \]`
+      },
+      {
+        cardId: 'fc-quantum',
+        subject: 'chem',
+        category: '原子结构',
+        q: String.raw`写出四个量子数的取值范围，以及第 \(n\) 层的轨道数和最多电子数。`,
+        a: String.raw`\[
+          l=0,\ldots,n-1;\quad m_l=-l,\ldots,l;\quad m_s=\pm\frac12,
+        \]\[
+          \text{轨道数}=n^2,\qquad\text{最多电子数}=2n^2.
+        \]`
+      },
+      {
+        cardId: 'fc-mo-bond-order',
+        subject: 'chem',
+        category: '分子轨道',
+        q: String.raw`分子轨道键级公式是什么？键级与磁性怎样判断？`,
+        a: String.raw`\[
+          \text{键级}=\frac{N_{\text{成键}}-N_{\text{反键}}}{2}.
+        \]\[
+          \text{有未成对电子为顺磁性；全部成对为抗磁性。}
+        \]`
+      },
+      {
+        cardId: 'fc-complex-stability',
+        subject: 'chem',
+        category: '配位平衡',
+        q: String.raw`写出 \(M+nL\rightleftharpoons ML_n\) 的总稳定常数 \(\beta_n\)，以及逐级稳定常数关系。`,
+        a: String.raw`\[
+          \beta_n=\frac{[ML_n]}{[M][L]^n}
+          =K_1K_2\cdots K_n,\qquad
+          K_{\text{不稳}}=\frac1{\beta_n}.
+        \]`
+      },
+      {
+        cardId: 'fc-complex-vb',
+        subject: 'chem',
+        category: '配合物磁性',
+        q: String.raw`含 \(n\) 个未成对电子的配合物，磁矩近似式是什么？`,
+        a: String.raw`\[
+          \mu=\sqrt{n(n+2)}\ \mu_B.
+        \]`
+      }
+    ];
+
+    function setupFlashcards() {
+      let current = null;
+      const categoryEl = document.getElementById('flash-card-category');
+      const questionEl = document.getElementById('flash-question');
+      const answerEl = document.getElementById('flash-answer');
+
+      async function typeset(element) {
+        if (!window.MathJax) return;
+        if (!window.MathJax.typesetPromise && window.MathJax.startup?.promise) {
+          await window.MathJax.startup.promise;
+        }
+        if (window.MathJax.typesetPromise) await window.MathJax.typesetPromise([element]);
+      }
+
+      async function draw() {
+        const unmastered = finalFlashcards.filter(card => !isMastered(card.cardId));
+        const pool = unmastered.length ? unmastered : finalFlashcards;
+        let next = current;
+        if (pool.length > 1) {
+          while (next === current) next = pool[Math.floor(Math.random() * pool.length)];
+        } else {
+          next = pool[0];
+        }
+        current = next;
+        const subjectLabel = current.subject === 'math' ? '微积分' : '无机化学';
+        categoryEl.textContent = `${subjectLabel} / ${current.category}`;
+        questionEl.innerHTML = current.q;
+        answerEl.classList.add('hidden-answer');
+        answerEl.innerHTML = '答案先遮住，口述完再看。';
+        await typeset(questionEl);
+      }
+
+      async function reveal() {
+        if (!current) draw();
+        answerEl.classList.remove('hidden-answer');
+        answerEl.innerHTML = current.a;
+        await typeset(answerEl);
+      }
+
+      document.getElementById('flash-draw').addEventListener('click', draw);
+      document.getElementById('flash-reveal').addEventListener('click', reveal);
+      document.getElementById('flash-known').addEventListener('click', () => {
+        if (!current) draw();
+        setMastered(current.cardId, true);
+        answerEl.classList.remove('hidden-answer');
+        answerEl.innerHTML = '<div class="known-note">已把对应公式标记为“已记住”。继续抽下一张，隔一天再复测。</div>';
+      });
+      draw();
+    }
+
+    function setupNavigation() {
+      const navLinks = [...document.querySelectorAll('.side-nav .nav-link[href^="#"]')];
+      const targets = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      if ('IntersectionObserver' in window && targets.length) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+            });
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        targets.forEach(target => observer.observe(target));
+      }
+      document.querySelectorAll('[data-scroll]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelector(button.dataset.scroll)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      setupMastery();
+      setupFilters();
+      setupFlashcards();
+      setupNavigation();
+
+      document.getElementById('print-button').addEventListener('click', () => window.print());
+      window.addEventListener('beforeprint', () => {
+        items.forEach(item => item.classList.remove('hidden'));
+        document.querySelectorAll('.formula-section').forEach(section => { section.style.display = ''; });
+        document.getElementById('formula-empty').classList.remove('visible');
+      });
+      window.addEventListener('afterprint', () => applyFormulaFilters());
+      window.addEventListener('load', () => {
+        if (window.lucide) lucide.createIcons();
+      });
+    });
+  </script>
+</body>
+</html>
