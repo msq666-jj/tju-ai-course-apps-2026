@@ -366,6 +366,43 @@
       backdrop-filter: blur(12px);
     }
 
+    .toolbar-head {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .toolbar-head .search-row {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .toolbar-toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 0 13px;
+      color: #fffdf8;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: 150ms ease;
+    }
+
+    .toolbar-toggle:hover { background: #2a2722; }
+    .toolbar-toggle svg { width: 16px; height: 16px; }
+    .toolbar-toggle .icon-collapse { display: none; }
+    .formula-toolbar:not(.collapsed) .toolbar-toggle .icon-expand { display: none; }
+    .formula-toolbar:not(.collapsed) .toolbar-toggle .icon-collapse { display: inline-block; }
+    .formula-toolbar.collapsed .toolbar-more { display: none; }
+    .toolbar-more { min-width: 0; }
+
     .search-row {
       display: flex;
       align-items: center;
@@ -850,7 +887,7 @@
       .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .formula-grid,
       .flashcard-shell { grid-template-columns: 1fr; }
-      .formula-toolbar { top: 45px; }
+      .formula-toolbar { position: relative; top: auto; }
     }
 
     @media (max-width: 680px) {
@@ -862,6 +899,9 @@
       .page-section { padding: 26px 16px; }
       .section-head { grid-template-columns: 1fr; align-items: start; }
       .date-chip { justify-self: start; }
+      .formula-toolbar { margin-bottom: 18px; padding: 10px; box-shadow: 0 6px 20px rgba(17, 17, 17, 0.07); }
+      .formula-toolbar.collapsed { padding: 10px; }
+      .toolbar-toggle { padding: 0 10px; }
       .filter-block { grid-template-columns: 1fr; gap: 5px; }
       .filter-label { padding-top: 0; }
       .subject-overview { grid-template-columns: 1fr; }
@@ -955,41 +995,50 @@
             <div class="date-chip">每天 5 分钟 + 睡前口述</div>
           </div>
 
-          <div class="formula-toolbar">
-            <label class="search-row">
-              <i data-lucide="search"></i>
-              <input id="final-formula-search" type="search" placeholder="搜索：曲率、Gamma、Nernst、Ksp、杂化、稳定常数……">
-            </label>
-            <div class="filter-block">
-              <div class="filter-label">科目</div>
-              <div class="filter-row" id="subject-filters">
-                <button class="filter-button active" type="button" data-subject-filter="all">全部</button>
-                <button class="filter-button" type="button" data-subject-filter="math">微积分</button>
-                <button class="filter-button" type="button" data-subject-filter="chem">无机化学</button>
-              </div>
+          <div class="formula-toolbar" id="formula-toolbar">
+            <div class="toolbar-head">
+              <label class="search-row">
+                <i data-lucide="search"></i>
+                <input id="final-formula-search" type="search" placeholder="搜索：曲率、Gamma、Nernst、Ksp、杂化、稳定常数……">
+              </label>
+              <button class="toolbar-toggle" id="toolbar-toggle" type="button" aria-expanded="true" aria-controls="formula-toolbar-more">
+                <i data-lucide="chevron-down" class="icon-expand"></i>
+                <i data-lucide="chevron-up" class="icon-collapse"></i>
+                <span id="toolbar-toggle-label">收起筛选</span>
+              </button>
             </div>
-            <div class="filter-block">
-              <div class="filter-label">章节</div>
-              <div class="filter-row" id="group-filters">
-                <button class="filter-button active" type="button" data-group-filter="all" data-subject="all">全部章节</button>
-                <button class="filter-button" type="button" data-group-filter="limits" data-subject="math">极限与导数</button>
-                <button class="filter-button" type="button" data-group-filter="integral" data-subject="math">积分与几何</button>
-                <button class="filter-button" type="button" data-group-filter="improper" data-subject="math">反常积分</button>
-                <button class="filter-button" type="button" data-group-filter="ode" data-subject="math">微分方程</button>
-                <button class="filter-button" type="button" data-group-filter="chem-basic" data-subject="chem">化学计量与热化学</button>
-                <button class="filter-button" type="button" data-group-filter="chem-equilibrium" data-subject="chem">方向速率与平衡</button>
-                <button class="filter-button" type="button" data-group-filter="acid-base" data-subject="chem">酸碱与沉淀</button>
-                <button class="filter-button" type="button" data-group-filter="electrochem" data-subject="chem">电化学</button>
-                <button class="filter-button" type="button" data-group-filter="structure" data-subject="chem">原子分子与固体</button>
-                <button class="filter-button" type="button" data-group-filter="coordination" data-subject="chem">配位化合物</button>
+            <div class="toolbar-more" id="formula-toolbar-more">
+              <div class="filter-block">
+                <div class="filter-label">科目</div>
+                <div class="filter-row" id="subject-filters">
+                  <button class="filter-button active" type="button" data-subject-filter="all">全部</button>
+                  <button class="filter-button" type="button" data-subject-filter="math">微积分</button>
+                  <button class="filter-button" type="button" data-subject-filter="chem">无机化学</button>
+                </div>
               </div>
-            </div>
-            <div class="toolbar-bottom">
-              <div class="mastery-strip">
-                <span id="mastery-text">已记住 0 / 0</span>
-                <div class="bar"><span id="mastery-fill"></span></div>
+              <div class="filter-block">
+                <div class="filter-label">章节</div>
+                <div class="filter-row" id="group-filters">
+                  <button class="filter-button active" type="button" data-group-filter="all" data-subject="all">全部章节</button>
+                  <button class="filter-button" type="button" data-group-filter="limits" data-subject="math">极限与导数</button>
+                  <button class="filter-button" type="button" data-group-filter="integral" data-subject="math">积分与几何</button>
+                  <button class="filter-button" type="button" data-group-filter="improper" data-subject="math">反常积分</button>
+                  <button class="filter-button" type="button" data-group-filter="ode" data-subject="math">微分方程</button>
+                  <button class="filter-button" type="button" data-group-filter="chem-basic" data-subject="chem">化学计量与热化学</button>
+                  <button class="filter-button" type="button" data-group-filter="chem-equilibrium" data-subject="chem">方向速率与平衡</button>
+                  <button class="filter-button" type="button" data-group-filter="acid-base" data-subject="chem">酸碱与沉淀</button>
+                  <button class="filter-button" type="button" data-group-filter="electrochem" data-subject="chem">电化学</button>
+                  <button class="filter-button" type="button" data-group-filter="structure" data-subject="chem">原子分子与固体</button>
+                  <button class="filter-button" type="button" data-group-filter="coordination" data-subject="chem">配位化合物</button>
+                </div>
               </div>
-              <div class="visible-count" id="visible-count">当前显示 0 张</div>
+              <div class="toolbar-bottom">
+                <div class="mastery-strip">
+                  <span id="mastery-text">已记住 0 / 0</span>
+                  <div class="bar"><span id="mastery-fill"></span></div>
+                </div>
+                <div class="visible-count" id="visible-count">当前显示 0 张</div>
+              </div>
             </div>
           </div>
 
@@ -2582,7 +2631,27 @@
       });
     }
 
+    function setupToolbarToggle() {
+      const toolbar = document.getElementById('formula-toolbar');
+      const button = document.getElementById('toolbar-toggle');
+      const label = document.getElementById('toolbar-toggle-label');
+      if (!toolbar || !button || !label) return;
+
+      function setExpanded(expanded) {
+        toolbar.classList.toggle('collapsed', !expanded);
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('aria-label', expanded ? '收起搜索和筛选' : '展开搜索和筛选');
+        label.textContent = expanded ? '收起筛选' : '展开筛选';
+      }
+
+      setExpanded(!window.matchMedia('(max-width: 680px)').matches);
+      button.addEventListener('click', () => {
+        setExpanded(button.getAttribute('aria-expanded') !== 'true');
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      setupToolbarToggle();
       if (window.lucide) lucide.createIcons();
       setupMastery();
       setupFilters();
