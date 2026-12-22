@@ -700,16 +700,19 @@
     }
 
     .fact-list li {
-      display: grid;
-      grid-template-columns: 7px minmax(0, 1fr);
-      gap: 8px;
+      position: relative;
+      display: block;
+      min-width: 0;
+      padding-left: 15px;
     }
 
     .fact-list li::before {
       content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
       width: 5px;
       height: 5px;
-      margin-top: 7px;
       background: var(--khaki);
       border-radius: 50%;
     }
@@ -1197,7 +1200,7 @@
                   <li>凹凸：\(f''(x)&gt;0\) 为凹（向上），\(f''(x)&lt;0\) 为凸（向下）。</li>
                   <li>拐点：\(f''\) 在点两侧变号，且函数在该点连续；\(f''=0\) 本身不是充分条件。</li>
                   <li>铅直渐近线：\(\lim_{x\to a^\pm}f(x)=\pm\infty\)。</li>
-                  <li>斜渐近线：\(k=\lim_{x\to\infty}\frac{f(x)}x\)，\(b=\lim_{x\to\infty}[f(x)-kx]\)，直线为 \(y=kx+b\)。</li>
+                  <li>斜渐近线：先求 \(k=\lim_{x\to\infty}\frac{f(x)}x\) 与 \(b=\lim_{x\to\infty}[f(x)-kx]\)，所得直线为 \(y=kx+b\)。</li>
                 </ul>
               </article>
 
