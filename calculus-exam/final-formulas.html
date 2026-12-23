@@ -757,6 +757,88 @@
 
     .empty-state.visible { display: block; }
 
+    .paper-patterns {
+      margin: 4px 0 30px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.05);
+    }
+
+    .paper-patterns summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .paper-patterns summary::-webkit-details-marker { display: none; }
+    .paper-patterns summary strong { display: block; margin-bottom: 3px; font-size: 18px; }
+    .paper-patterns summary span { color: var(--muted); font-size: 12px; }
+    .paper-patterns summary em {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      color: #fffdf8;
+      background: var(--ink);
+      border-radius: 5px;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 800;
+    }
+    .paper-patterns[open] summary { border-bottom: 1px solid var(--line); }
+    .paper-patterns.hidden { display: none; }
+    .paper-patterns-body { padding: 18px 20px 20px; }
+    .paper-warning {
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      color: var(--ink-soft);
+      background: #f0eadf;
+      border-left: 4px solid var(--khaki);
+      font-size: 12px;
+    }
+    .paper-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .paper-type {
+      min-width: 0;
+      padding: 13px 14px;
+      background: #fbf8f1;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--khaki);
+      border-radius: 6px;
+    }
+    .paper-type h4 { margin: 0 0 6px; font-size: 15px; }
+    .paper-type p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .paper-highfreq {
+      display: grid;
+      gap: 7px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+    .paper-highfreq li {
+      position: relative;
+      padding-left: 15px;
+    }
+    .paper-highfreq li::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      background: var(--khaki);
+      border-radius: 50%;
+    }
+
     .flashcard-shell {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
@@ -909,6 +991,9 @@
       .filter-label { padding-top: 0; }
       .subject-overview { grid-template-columns: 1fr; }
       .subject-intro { align-items: flex-start; padding: 18px; }
+      .paper-patterns summary { align-items: flex-start; padding: 16px; }
+      .paper-patterns-body { padding: 16px; }
+      .paper-type-grid { grid-template-columns: 1fr; }
       .formula-item { padding: 15px 14px; }
       .formula-head { flex-direction: column; gap: 8px; }
       .mark-button { align-self: flex-start; }
@@ -974,7 +1059,7 @@
       <header class="hero" id="top">
         <div class="eyebrow">FINAL REVIEW / 2027.01</div>
         <h1>把期末公式，收进一张清晰的复习地图</h1>
-        <p class="hero-copy">微积分：已学至 §6.5(1)，5.4 曲率与 5.5 定积分几何应用标为重点；老师尚未确认的后续小节单独标为“范围待确认”。无机化学：按课程平台全部 8 章整理。</p>
+        <p class="hero-copy">微积分：已学至 §6.5(3) 欧拉方程，常系数非齐次与欧拉方程已升级为当前重点；差分方程仍标“范围待确认”。无机化学：按课程平台全部 8 章整理，并加入《试卷1.pdf》《试卷3.pdf》《试卷5.pdf》的题型规律。</p>
         <div class="hero-actions">
           <button class="primary-button" type="button" data-scroll="#math-formulas"><i data-lucide="sigma"></i>先看微积分</button>
           <button class="secondary-button" type="button" data-scroll="#chem-formulas"><i data-lucide="flask-conical"></i>再看无机化学</button>
@@ -1068,7 +1153,7 @@
             <div>
               <div class="intro-index">SUBJECT 01 / 微积分 I</div>
               <h3>微积分期末公式</h3>
-              <p>当前已学至《0605(1)常系数齐次微分方程.pdf》。5.4 弧长与曲率、5.5 定积分几何应用是当前薄弱点，优先口述公式并做变式题。</p>
+              <p>最新已学《0605(2)二阶常系数线性非齐次微分方程.pdf》和《0605(3)欧拉方程.pdf》。5.4 弧长与曲率、5.5 定积分几何应用仍需持续补弱。</p>
             </div>
             <div class="intro-score" id="math-score">0 / 0</div>
           </div>
@@ -1545,39 +1630,48 @@
                 <p class="formula-hint">先写特征方程、求根并数清重数，再按根的类型拼通解。</p>
               </article>
 
-              <article class="formula-item" id="fm-ode-constant-nonhom" data-subject="math" data-group="ode" data-search="常系数非齐次 待定系数法 共振 特征根">
+              <article class="formula-item" id="fm-ode-constant-nonhom" data-subject="math" data-group="ode" data-search="常系数非齐次 待定系数法 共振 特征根 单根 重根 0605(2)">
                 <div class="formula-head">
-                  <div><span class="formula-kicker">微分方程 · 后续内容</span><h4>常系数非齐次：待定系数法 <span class="scope-tag pending">范围待确认</span></h4></div>
+                  <div><span class="formula-kicker">微分方程 · 最新课堂</span><h4>常系数非齐次：待定系数法 <strong>重点</strong></h4></div>
                   <button class="mark-button" type="button" data-formula-id="fm-ode-constant-nonhom" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
                 </div>
                 <div class="math-block">\[
+                y''+py'+qy=f(x),
+                \qquad y=Y+y^*.
+                \]\[
                 f(x)=P_m(x)e^{\lambda x}
-                \Rightarrow y_p^*=x^kQ_m(x)e^{\lambda x},
+                \Rightarrow y^*=x^kQ_m(x)e^{\lambda x}.
                 \]\[
-                f(x)=e^{\alpha x}\bigl[P_l(x)\cos\beta x+Q_n(x)\sin\beta x\bigr],
+                f(x)=e^{\lambda x}
+                \bigl[P_l(x)\cos\omega x+P_n(x)\sin\omega x\bigr],
                 \]\[
-                y_p^*=x^ke^{\alpha x}
-                \bigl[R_s(x)\cos\beta x+S_s(x)\sin\beta x\bigr],
-                \quad s=\max(l,n).
+                y^*=x^ke^{\lambda x}
+                \bigl[R_m^{(1)}(x)\cos\omega x
+                +R_m^{(2)}(x)\sin\omega x\bigr],
+                \quad m=\max(l,n).
                 \]</div>
-                <p class="formula-hint">\(k\) 是 \(\lambda\) 或 \(\alpha\pm\beta i\) 作为特征根的重数；代入原方程比较系数。</p>
+                <p class="formula-hint">第一型中 \(k\) 是 \(\lambda\) 作为特征根的重数（0、1、2）；第二型中 \(k\) 是 \(\lambda\pm i\omega\) 作为特征根的重数（0、1）。先求齐次通解 \(Y\)，再代入求特解 \(y^*\)，最后写 \(Y+y^*\)。课堂例题：\(y''-2y'-3y=3x+1\)、\(y''-5y'+6y=xe^{2x}\)。</p>
               </article>
 
-              <article class="formula-item" id="fm-ode-euler" data-subject="math" data-group="ode" data-search="欧拉方程 Euler 变量代换 特征方程">
+              <article class="formula-item" id="fm-ode-euler" data-subject="math" data-group="ode" data-search="欧拉方程 Euler 变量代换 特征方程 0605(3) D算子">
                 <div class="formula-head">
-                  <div><span class="formula-kicker">微分方程 · 后续内容</span><h4>欧拉方程 <span class="scope-tag pending">范围待确认</span></h4></div>
+                  <div><span class="formula-kicker">微分方程 · 最新课堂</span><h4>欧拉方程 <strong>重点</strong></h4></div>
                   <button class="mark-button" type="button" data-formula-id="fm-ode-euler" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
                 </div>
                 <div class="math-block">\[
-                x^ny^{(n)}+a_1x^{n-1}y^{(n-1)}+\cdots+a_ny=f(x).
+                x^ny^{(n)}+p_1x^{n-1}y^{(n-1)}
+                +\cdots+p_{n-1}xy'+p_ny=f(x).
                 \]\[
-                x&gt;0:\quad x=e^t,\quad
-                xy'=D_t y,
+                x&gt;0:\quad x=e^t\ \text{或}\ t=\ln x,\quad
+                D=\frac{d}{dt}.
                 \]\[
-                x^2y''=D_t(D_t-1)y,\quad
-                x^3y'''=D_t(D_t-1)(D_t-2)y.
+                xy'=Dy,\quad
+                x^2y''=D(D-1)y,
+                \]\[
+                x^3y'''=D(D-1)(D-2)y,\quad
+                x^ky^{(k)}=D(D-1)\cdots(D-k+1)y.
                 \]</div>
-                <p class="formula-hint">先用 \(x=e^t\) 化为常系数方程，解出 \(y(t)\) 后再换回 \(t=\ln x\)。</p>
+                <p class="formula-hint">先用 \(x=e^t\) 把变系数欧拉方程化为以 \(t\) 为自变量的常系数线性方程，解出 \(y(t)\) 后再换回 \(t=\ln x\)。课堂例题：\(x^3y'''+x^2y''-4xy'=3x^2\) 与 \(x^2y''-2xy'+2y=\ln^2x-2\ln x\)。</p>
               </article>
 
               <article class="formula-item" id="fm-ode-difference" data-subject="math" data-group="ode" data-search="差分方程 一阶常系数 通解">
@@ -1607,6 +1701,52 @@
             </div>
             <div class="intro-score" id="chem-score">0 / 0</div>
           </div>
+
+          <details class="paper-patterns chem-only-overview" data-subject="chem" id="chem-papers">
+            <summary>
+              <div>
+                <strong>三套化学试卷：题型与高频考点</strong>
+                <span>已整理《试卷1.pdf》《试卷3.pdf》《试卷5.pdf》的题型结构、页码与训练顺序</span>
+              </div>
+              <em>点击展开</em>
+            </summary>
+            <div class="paper-patterns-body">
+              <p class="paper-warning">三份文件标题均为《无机化学（上）》参考试卷，且未包含答案；它们用于检验题型和知识迁移，不等同于本学期官方范围。试卷5涉及晶体场等更细内容，若老师课堂未讲，先跳过未学部分。</p>
+              <div class="paper-type-grid">
+                <article class="paper-type">
+                  <h4>填表题：把零散结论放进表格</h4>
+                  <p>《试卷1.pdf》PDF 第1页第一大题第1-5小题；《试卷3.pdf》PDF 第1页第一大题第1-3小题；《试卷5.pdf》PDF 第3-4页第四大题第1-4小题。高频：价层电子构型—区—周期—族、杂化与构型、晶体类型与作用力、平衡移动、弱电解质稀释。</p>
+                </article>
+                <article class="paper-type">
+                  <h4>填空题：公式、符号与趋势混考</h4>
+                  <p>《试卷1.pdf》PDF 第1-2页第二大题第1-15小题；《试卷3.pdf》PDF 第1-2页第二大题第1-9小题；《试卷5.pdf》PDF 第3-4页第三大题第1-5小题。高频：平衡移动、分子轨道、电极电势、溶度积、配合物命名、pH 与水解、电解质溶液排序。</p>
+                </article>
+                <article class="paper-type">
+                  <h4>是非题：专查适用条件和反例</h4>
+                  <p>《试卷1.pdf》PDF 第2-3页第三大题；《试卷3.pdf》PDF 第2页第三大题第1-10小题；《试卷5.pdf》PDF 第1页第一大题第1-10小题。易错：电势差大不等于反应快、催化剂不改变平衡、溶度积小不保证先沉淀、共价化合物不全是分子晶体。</p>
+                </article>
+                <article class="paper-type">
+                  <h4>选择题：跨章节快速判断</h4>
+                  <p>《试卷1.pdf》PDF 第3-5页第四大题第1-20小题；《试卷3.pdf》PDF 第2-4页第四大题第1-20小题；《试卷5.pdf》PDF 第1-3页第二大题第1-30小题。覆盖热力学、平衡、酸碱沉淀、电化学、量子数、分子结构、晶体与配位。</p>
+                </article>
+                <article class="paper-type">
+                  <h4>配平题：两种方法必须都会</h4>
+                  <p>《试卷1.pdf》PDF 第5页第五大题第1-2小题；《试卷3.pdf》PDF 第4页第五大题第1-2小题；《试卷5.pdf》PDF 第4页第五大题第1-2小题。氧化数法用于整体升降价；离子-电子法先拆半反应，再按酸性或碱性介质补齐 H₂O、H⁺ 或 OH⁻。</p>
+                </article>
+                <article class="paper-type">
+                  <h4>计算题：集中在四类模型</h4>
+                  <p>《试卷1.pdf》PDF 第5页、《试卷3.pdf》PDF 第4页、《试卷5.pdf》PDF 第4页的第六大题第1-3小题。高频：沉淀分离 pH、Ksp 与电动势联立、平衡常数与转化率、配离子稳定常数、热分解温度、Nernst 方程和 ΔG。</p>
+                </article>
+              </div>
+              <ul class="paper-highfreq">
+                <li><strong>第1-2章：</strong>状态函数、ΔH/ΔS/ΔG、盖斯定律、Kp/Kc、平衡移动、速率方程与活化能。</li>
+                <li><strong>第3-4章：</strong>弱酸解离与稀释、缓冲与水解、Ksp/分步沉淀、Nernst 方程、电动势—自由能—平衡常数、元素电势图。</li>
+                <li><strong>第5-6章：</strong>四个量子数、电子排布、周期趋势、杂化与构型、分子轨道键级与磁性、偶极矩、离子极化、氢键与沸点。</li>
+                <li><strong>第7-8章：</strong>晶体类型比较、晶格能、极化力与变形性、配合物命名、杂化、内轨/外轨、磁矩、Kf 与配位平衡。</li>
+                <li><strong>训练顺序：</strong>先做是非题找概念漏洞，再做选择题限时；填表/填空用来练准确表达；配平单独练过程；计算题按章节拆开做，不把三整套一次刷完。</li>
+              </ul>
+            </div>
+          </details>
 
           <div class="formula-section" data-section="chem-basic" data-subject="chem">
             <h3 class="formula-section-title"><span>01</span>化学反应中的质量关系和能量关系</h3>
@@ -1690,7 +1830,7 @@
                 \text{一级反应： }\ln c=\ln c_0-kt,\quad
                 t_{1/2}=\frac{\ln2}{k}.
                 \]</div>
-                <p class="formula-hint">反应级数由实验确定，不能直接照抄方程系数；\(E_a\) 的单位与 \(R\) 配套。</p>
+                <p class="formula-hint">反应级数由实验确定，不能直接照抄方程系数；质量作用定律只直接适用于基元反应；\(E_a\) 的单位与 \(R\) 配套。</p>
               </article>
 
               <article class="formula-item" id="fc-gibbs" data-subject="chem" data-group="chem-equilibrium" data-search="吉布斯自由能 熵 焓 方向判据 ΔG=ΔH-TΔS">
@@ -1828,7 +1968,7 @@
                 Q=K_{sp}\ \text{饱和};\quad
                 Q&gt;K_{sp}\ \text{沉淀}.
                 \]</div>
-                <p class="formula-hint">比较不同难溶电解质的溶解度前，必须先统一化学式类型；同离子存在时溶度积不变、溶解度降低。</p>
+                <p class="formula-hint">比较不同难溶电解质的溶解度前，必须先统一化学式类型；\(K_{sp}\) 小不代表一定先沉淀，发生分步沉淀要看“当前离子浓度下谁先达到沉淀条件”。同离子存在时溶度积不变、溶解度降低。</p>
               </article>
 
               <article class="formula-item" id="fc-precipitation" data-subject="chem" data-group="acid-base" data-search="分步沉淀 沉淀转化 竞争沉淀">
@@ -1891,7 +2031,7 @@
                 E_{\text{cell}}&gt;0\iff\Delta_rG_m&lt;0
                 \quad(\text{正向自发}).
                 \]</div>
-                <p class="formula-hint">\(n\) 是配平反应中转移的电子总数；电极电势是强度性质，不能因方程式加倍而加倍。</p>
+                <p class="formula-hint">\(n\) 是配平反应中转移的电子总数；电极电势是强度性质，不能因方程式加倍而加倍。两个电对电势差大只说明热力学趋势大，不表示反应一定更快。</p>
               </article>
 
               <article class="formula-item" id="fc-latimer" data-subject="chem" data-group="electrochem" data-search="元素电势图 Latimer 歧化 反歧化 平均电势">
@@ -1981,7 +2121,7 @@
                     </tbody>
                   </table>
                 </div>
-                <p class="formula-hint">孤对电子排斥通常大于成键电子对，所以孤对存在时键角会偏离理想值。</p>
+                <p class="formula-hint">孤对电子排斥通常大于成键电子对，所以孤对存在时键角会偏离理想值。分子构型看“电子对构型去掉孤对电子后的原子位置”。</p>
               </article>
 
               <article class="formula-item" id="fc-mo-bond-order" data-subject="chem" data-group="structure" data-search="分子轨道 键级 反键 磁性 未成对电子 O2 N2">
@@ -2032,6 +2172,7 @@
                     </tbody>
                   </table>
                 </div>
+                <p class="formula-hint">共价化合物固态不全是分子晶体（如 SiO₂、SiC 为原子晶体）；稀有气体固体按单原子分子晶体理解，不是原子晶体。</p>
               </article>
 
               <article class="formula-item" id="fc-polarization" data-subject="chem" data-group="structure" data-search="离子极化 极化力 变形性 晶格能 离子电荷 离子半径">
@@ -2257,6 +2398,7 @@
       const subjectButtons = [...document.querySelectorAll('#subject-filters .filter-button')];
       const groupButtons = [...document.querySelectorAll('#group-filters .filter-button')];
       const sections = [...document.querySelectorAll('.formula-section')];
+      const chemOverview = document.querySelector('.chem-only-overview');
       const empty = document.getElementById('formula-empty');
       const visibleCount = document.getElementById('visible-count');
       let activeSubject = 'all';
@@ -2278,6 +2420,11 @@
           const hasVisible = [...section.querySelectorAll('.formula-item')].some(item => !item.classList.contains('hidden'));
           section.style.display = hasVisible ? '' : 'none';
         });
+        if (chemOverview) {
+          const showOverview = (activeSubject === 'all' || activeSubject === 'chem')
+            && (activeGroup === 'all' || activeGroup.startsWith('chem-'));
+          chemOverview.classList.toggle('hidden', !showOverview);
+        }
         empty.classList.toggle('visible', visible === 0);
         visibleCount.textContent = `当前显示 ${visible} 张`;
       };
@@ -2389,6 +2536,32 @@
         a: String.raw`\[
           e^{rx};\qquad (C_1+C_2x)e^{rx};\qquad
           e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x).
+        \]`
+      },
+      {
+        cardId: 'fm-ode-constant-nonhom',
+        subject: 'math',
+        category: '常系数非齐次方程',
+        q: String.raw`写出 \(y''+py'+qy=e^{\lambda x}P_m(x)\) 与 \(y''+py'+qy=e^{\lambda x}[P_l(x)\cos\omega x+P_n(x)\sin\omega x]\) 的特解设项。`,
+        a: String.raw`\[
+          y^*=x^kQ_m(x)e^{\lambda x};
+        \]\[
+          y^*=x^ke^{\lambda x}\bigl[R_m^{(1)}(x)\cos\omega x+R_m^{(2)}(x)\sin\omega x\bigr],
+          \quad m=\max(l,n).
+        \]\[
+          k\text{ 分别等于 }\lambda\text{ 或 }\lambda\pm i\omega\text{ 作为特征根的重数。}
+        \]`
+      },
+      {
+        cardId: 'fm-ode-euler',
+        subject: 'math',
+        category: '欧拉方程',
+        q: String.raw`欧拉方程 \(x^ny^{(n)}+p_1x^{n-1}y^{(n-1)}+\cdots+p_ny=f(x)\) 应怎样换元？`,
+        a: String.raw`\[
+          x=e^t,\quad t=\ln x,\quad D=\frac{d}{dt};
+        \]\[
+          xy'=Dy,\quad x^2y''=D(D-1)y,\quad
+          x^ky^{(k)}=D(D-1)\cdots(D-k+1)y.
         \]`
       },
       {
