@@ -839,6 +839,20 @@
       border-radius: 50%;
     }
 
+    .practice-guidance {
+      margin: 0 0 22px;
+      padding: 16px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--khaki);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.045);
+    }
+    .practice-guidance.hidden { display: none; }
+    .practice-guidance strong { display: block; margin-bottom: 7px; font-size: 15px; }
+    .practice-guidance p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .practice-guidance b { color: var(--ink); }
+
     .flashcard-shell {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
@@ -1059,7 +1073,7 @@
       <header class="hero" id="top">
         <div class="eyebrow">FINAL REVIEW / 2027.01</div>
         <h1>把期末公式，收进一张清晰的复习地图</h1>
-        <p class="hero-copy">微积分：已学至 §6.5(3) 欧拉方程，常系数非齐次与欧拉方程已升级为当前重点；差分方程仍标“范围待确认”。无机化学：按课程平台全部 8 章整理，并加入《试卷1.pdf》《试卷3.pdf》《试卷5.pdf》的题型规律。</p>
+        <p class="hero-copy">微积分：期末预计截至 §6.5(3) 欧拉方程；课堂已开始高数下 §7.3（《7-3.pdf》），暂不纳入本次期末主线。后续练习采用“基础例题保准确 + 期末真题练迁移”。无机化学：8 章公式与三套参考试卷题型已整理。</p>
         <div class="hero-actions">
           <button class="primary-button" type="button" data-scroll="#math-formulas"><i data-lucide="sigma"></i>先看微积分</button>
           <button class="secondary-button" type="button" data-scroll="#chem-formulas"><i data-lucide="flask-conical"></i>再看无机化学</button>
@@ -1156,6 +1170,13 @@
               <p>最新已学《0605(2)二阶常系数线性非齐次微分方程.pdf》和《0605(3)欧拉方程.pdf》。5.4 弧长与曲率、5.5 定积分几何应用仍需持续补弱。</p>
             </div>
             <div class="intro-score" id="math-score">0 / 0</div>
+          </div>
+
+          <div class="practice-guidance math-only-overview" id="math-practice-guidance">
+            <strong>复习配比与课堂边界</strong>
+            <p><b>新学内容：</b>先用 2 道 PPT/教材例题把公式和步骤写顺，再做 1 道对应期末真题；<b>已复习且公式能闭卷写出：</b>只留 1 道热身题，把主要时间换成 2 至 3 道期末真题或综合变式。</p>
+            <p><b>停笔规则：</b>一道题 90 秒没有入口就标记“卡点”并切换方法；简单题只用来确认计算和符号没有失手，不反复抄写已经会的步骤。</p>
+            <p><b>《7-3.pdf》边界：</b>PDF 第 1-26 页为高数下 §7.3 向量数量积、向量积和混合积。老师目前预计期末只考到欧拉方程，因此本页不把它加入期末公式卡；若老师之后更正范围，再单独补章节。</p>
           </div>
 
           <div class="formula-section" data-section="limits" data-subject="math">
@@ -2399,6 +2420,7 @@
       const groupButtons = [...document.querySelectorAll('#group-filters .filter-button')];
       const sections = [...document.querySelectorAll('.formula-section')];
       const chemOverview = document.querySelector('.chem-only-overview');
+      const mathGuidance = document.querySelector('.math-only-overview');
       const empty = document.getElementById('formula-empty');
       const visibleCount = document.getElementById('visible-count');
       let activeSubject = 'all';
@@ -2424,6 +2446,11 @@
           const showOverview = (activeSubject === 'all' || activeSubject === 'chem')
             && (activeGroup === 'all' || activeGroup.startsWith('chem-'));
           chemOverview.classList.toggle('hidden', !showOverview);
+        }
+        if (mathGuidance) {
+          const showGuidance = (activeSubject === 'all' || activeSubject === 'math')
+            && (activeGroup === 'all' || !activeGroup.startsWith('chem-'));
+          mathGuidance.classList.toggle('hidden', !showGuidance);
         }
         empty.classList.toggle('visible', visible === 0);
         visibleCount.textContent = `当前显示 ${visible} 张`;
