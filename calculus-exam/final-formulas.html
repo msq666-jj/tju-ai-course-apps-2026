@@ -1073,7 +1073,7 @@
       <header class="hero" id="top">
         <div class="eyebrow">FINAL REVIEW / 2027.01</div>
         <h1>把期末公式，收进一张清晰的复习地图</h1>
-        <p class="hero-copy">微积分：期末预计截至 §6.5(3) 欧拉方程；课堂已开始高数下 §7.3（《7-3.pdf》），暂不纳入本次期末主线。后续练习采用“基础例题保准确 + 期末真题练迁移”。无机化学：8 章公式与三套参考试卷题型已整理。</p>
+        <p class="hero-copy">微积分：期末范围已确认延伸到《高等数学（下）》§7.3-§7.5。2024-2025 期末 B 卷已经出现平面与空间直线题，因此向量、平面和空间直线都纳入必考主线。无机化学：8 章公式与三套参考试卷题型已整理。</p>
         <div class="hero-actions">
           <button class="primary-button" type="button" data-scroll="#math-formulas"><i data-lucide="sigma"></i>先看微积分</button>
           <button class="secondary-button" type="button" data-scroll="#chem-formulas"><i data-lucide="flask-conical"></i>再看无机化学</button>
@@ -1126,6 +1126,7 @@
                   <button class="filter-button" type="button" data-group-filter="integral" data-subject="math">积分与几何</button>
                   <button class="filter-button" type="button" data-group-filter="improper" data-subject="math">反常积分</button>
                   <button class="filter-button" type="button" data-group-filter="ode" data-subject="math">微分方程</button>
+                <button class="filter-button" type="button" data-group-filter="space" data-subject="math">空间解析几何</button>
                   <button class="filter-button" type="button" data-group-filter="chem-basic" data-subject="chem">化学计量与热化学</button>
                   <button class="filter-button" type="button" data-group-filter="chem-equilibrium" data-subject="chem">方向速率与平衡</button>
                   <button class="filter-button" type="button" data-group-filter="acid-base" data-subject="chem">酸碱与沉淀</button>
@@ -1149,7 +1150,7 @@
               <div>
                 <span class="subject-label">MATHEMATICS</span>
                 <h3>微积分 I</h3>
-                <p>极限导数、积分几何、反常积分、微分方程</p>
+                <p>极限导数、积分几何、反常积分、微分方程、空间解析几何</p>
               </div>
               <strong id="math-progress-count">0%</strong>
             </a>
@@ -1167,16 +1168,16 @@
             <div>
               <div class="intro-index">SUBJECT 01 / 微积分 I</div>
               <h3>微积分期末公式</h3>
-              <p>最新已学《0605(2)二阶常系数线性非齐次微分方程.pdf》和《0605(3)欧拉方程.pdf》。5.4 弧长与曲率、5.5 定积分几何应用仍需持续补弱。</p>
+              <p>已学《0605(2)》《0605(3)》并进入高数下：《7-3.pdf》§7.3 向量、《7-4.pdf》§7.4 平面、《7-5.pdf》§7.5 空间直线均纳入期末。5.4 弧长与曲率、5.5 定积分几何应用仍需补弱。</p>
             </div>
             <div class="intro-score" id="math-score">0 / 0</div>
           </div>
 
           <div class="practice-guidance math-only-overview" id="math-practice-guidance">
-            <strong>复习配比与课堂边界</strong>
+            <strong>复习配比与新增范围</strong>
             <p><b>新学内容：</b>先用 2 道 PPT/教材例题把公式和步骤写顺，再做 1 道对应期末真题；<b>已复习且公式能闭卷写出：</b>只留 1 道热身题，把主要时间换成 2 至 3 道期末真题或综合变式。</p>
             <p><b>停笔规则：</b>一道题 90 秒没有入口就标记“卡点”并切换方法；简单题只用来确认计算和符号没有失手，不反复抄写已经会的步骤。</p>
-            <p><b>《7-3.pdf》边界：</b>PDF 第 1-26 页为高数下 §7.3 向量数量积、向量积和混合积。老师目前预计期末只考到欧拉方程，因此本页不把它加入期末公式卡；若老师之后更正范围，再单独补章节。</p>
+            <p><b>新增范围实证：</b>2024-2025 期末 B 卷 PDF 第 309 页第二大题第 1 小题（原卷第 6 题）直接考平面方程，PDF 第 310 页第三大题第 5 小题（原卷第 15 题）考点到空间直线的投影和距离，两道题合计 10 分。因此《7-3.pdf》向量、《7-4.pdf》平面、《7-5.pdf》空间直线立即纳入主线，不能只当课堂了解。</p>
           </div>
 
           <div class="formula-section" data-section="limits" data-subject="math">
@@ -1710,6 +1711,127 @@
                 y_t=C+bt.
                 \]</div>
                 <p class="formula-hint">先找平衡点 \(y^*=b/(1+a)\)，再令 \(z_t=y_t-y^*\) 化为一阶齐次递推；非齐次右端更复杂时用待定系数法。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="formula-section" data-section="space" data-subject="math">
+            <h3 class="formula-section-title"><span>04</span>空间解析几何（新增必考）</h3>
+            <div class="formula-grid">
+              <article class="formula-item" id="fm-space-vectors" data-subject="math" data-group="space" data-search="向量的数量积 向量积 混合积 点积 叉积 投影 夹角 平行 垂直 共面 平行四边形面积 平行六面体体积 7-3">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">高数下 §7.3 · 新增必考</span><h4>数量积、向量积与混合积 <strong>必考</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-space-vectors" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                \mathbf a\cdot\mathbf b
+                =|\mathbf a||\mathbf b|\cos\theta
+                =a_xb_x+a_yb_y+a_zb_z.
+                \]\[
+                \cos\theta=
+                \frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|},
+                \qquad
+                \mathrm{Prj}_{\mathbf b}\mathbf a
+                =\frac{\mathbf a\cdot\mathbf b}{|\mathbf b|}.
+                \]\[
+                \mathbf a\times\mathbf b=
+                \begin{vmatrix}
+                \mathbf i&\mathbf j&\mathbf k\\
+                a_x&a_y&a_z\\
+                b_x&b_y&b_z
+                \end{vmatrix},
+                \quad
+                |\mathbf a\times\mathbf b|
+                =|\mathbf a||\mathbf b|\sin\theta.
+                \]\[
+                S_{\parallel}=|\mathbf a\times\mathbf b|,\qquad
+                S_{\triangle}=\frac12|\mathbf a\times\mathbf b|.
+                \]\[
+                [\mathbf a\mathbf b\mathbf c]
+                =(\mathbf a\times\mathbf b)\cdot\mathbf c
+                =
+                \begin{vmatrix}
+                a_x&a_y&a_z\\
+                b_x&b_y&b_z\\
+                c_x&c_y&c_z
+                \end{vmatrix},
+                \]\[
+                V_{\text{平行六面体}}
+                =\left|[\mathbf a\mathbf b\mathbf c]\right|.
+                \]</div>
+                <p class="formula-hint">\(\mathbf a\perp\mathbf b\iff\mathbf a\cdot\mathbf b=0\)；\(\mathbf a\parallel\mathbf b\iff\mathbf a\times\mathbf b=\mathbf0\)；三向量共面 \(\iff[\mathbf a\mathbf b\mathbf c]=0\)。2024-2025 期末 B 卷第 6 题求平面需要两法向量的向量积。</p>
+              </article>
+
+              <article class="formula-item" id="fm-space-plane" data-subject="math" data-group="space" data-search="平面方程 点法式 一般式 截距式 法向量 两平面夹角 点到平面距离 平行 垂直 7-4">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">高数下 §7.4 · 新增必考</span><h4>平面方程、夹角与距离 <strong>必考</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-space-plane" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                A(x-x_0)+B(y-y_0)+C(z-z_0)=0.
+                \]\[
+                Ax+By+Cz+D=0,\qquad
+                \mathbf n=(A,B,C).
+                \]\[
+                \frac xa+\frac yb+\frac zc=1.
+                \]\[
+                \cos\theta=
+                \frac{|\mathbf n_1\cdot\mathbf n_2|}
+                {|\mathbf n_1||\mathbf n_2|}.
+                \]\[
+                \Pi_1\perp\Pi_2
+                \iff \mathbf n_1\cdot\mathbf n_2=0,
+                \]\[
+                \Pi_1\parallel\Pi_2
+                \iff \mathbf n_1\times\mathbf n_2=\mathbf0
+                \quad(\text{再判断是否重合}).
+                \]\[
+                d=
+                \frac{|Ax_0+By_0+Cz_0+D|}
+                {\sqrt{A^2+B^2+C^2}}.
+                \]</div>
+                <p class="formula-hint">过三点求平面：先由两点差得到平面内两个向量，再用向量积求法向量。两平面夹角的余弦要加绝对值，取锐角。</p>
+              </article>
+
+              <article class="formula-item" id="fm-space-line" data-subject="math" data-group="space" data-search="空间直线 一般方程 点向式 对称式 参数方程 方向向量 直线夹角 线面夹角 平面束 投影 距离 7-5">
+                <div class="formula-head">
+                  <div><span class="formula-kicker">高数下 §7.5 · 新增必考</span><h4>空间直线、线面夹角与平面束 <strong>必考</strong></h4></div>
+                  <button class="mark-button" type="button" data-formula-id="fm-space-line" aria-pressed="false"><i data-lucide="circle-check"></i><span>已记住</span></button>
+                </div>
+                <div class="math-block">\[
+                L:\ 
+                \begin{cases}
+                A_1x+B_1y+C_1z+D_1=0,\\
+                A_2x+B_2y+C_2z+D_2=0,
+                \end{cases}
+                \qquad
+                \mathbf s=\mathbf n_1\times\mathbf n_2.
+                \]\[
+                \frac{x-x_0}{m}
+                =\frac{y-y_0}{n}
+                =\frac{z-z_0}{p},
+                \]\[
+                x=x_0+mt,\quad
+                y=y_0+nt,\quad
+                z=z_0+pt.
+                \]\[
+                \cos\theta=
+                \frac{|\mathbf s_1\cdot\mathbf s_2|}
+                {|\mathbf s_1||\mathbf s_2|}.
+                \]\[
+                \sin\varphi=
+                \frac{|\mathbf s\cdot\mathbf n|}
+                {|\mathbf s||\mathbf n|}.
+                \]\[
+                L\parallel\Pi\iff\mathbf s\cdot\mathbf n=0,
+                \qquad
+                L\perp\Pi\iff\mathbf s\times\mathbf n=\mathbf0.
+                \]\[
+                \text{平面束：}\quad
+                A_1x+B_1y+C_1z+D_1
+                +\lambda(A_2x+B_2y+C_2z+D_2)=0.
+                \]</div>
+                <p class="formula-hint">先求垂足：设直线上投影点 \(Q=M_0+t\mathbf s\)，用 \((P-Q)\cdot\mathbf s=0\) 解出 \(t\)，再算 \(Q\) 与 \(|\overrightarrow{PQ}|\)。2024-2025 期末 B 卷第 15 题就是这一类。</p>
               </article>
             </div>
           </div>
@@ -2589,6 +2711,49 @@
         \]\[
           xy'=Dy,\quad x^2y''=D(D-1)y,\quad
           x^ky^{(k)}=D(D-1)\cdots(D-k+1)y.
+        \]`
+      },
+      {
+        cardId: 'fm-space-vectors',
+        subject: 'math',
+        category: '空间解析几何：向量',
+        q: String.raw`写出数量积、向量积和混合积最能解决几何问题的三个结论。`,
+        a: String.raw`\[
+          \mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta,\quad
+          \mathbf a\perp\mathbf b\iff\mathbf a\cdot\mathbf b=0;
+        \]\[
+          |\mathbf a\times\mathbf b|=|\mathbf a||\mathbf b|\sin\theta,\quad
+          S_{\triangle}=\frac12|\mathbf a\times\mathbf b|;
+        \]\[
+          [\mathbf a\mathbf b\mathbf c]=(\mathbf a\times\mathbf b)\cdot\mathbf c,\quad
+          \text{三向量共面}\iff[\mathbf a\mathbf b\mathbf c]=0.
+        \]`
+      },
+      {
+        cardId: 'fm-space-plane',
+        subject: 'math',
+        category: '空间解析几何：平面',
+        q: String.raw`写出平面的点法式、两平面夹角公式和点到平面距离公式。`,
+        a: String.raw`\[
+          A(x-x_0)+B(y-y_0)+C(z-z_0)=0;
+        \]\[
+          \cos\theta=\frac{|\mathbf n_1\cdot\mathbf n_2|}{|\mathbf n_1||\mathbf n_2|};
+        \]\[
+          d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}.
+        \]`
+      },
+      {
+        cardId: 'fm-space-line',
+        subject: 'math',
+        category: '空间解析几何：直线',
+        q: String.raw`直线由两平面交线给出时，方向向量怎样求？直线与平面的夹角公式是什么？`,
+        a: String.raw`\[
+          \mathbf s=\mathbf n_1\times\mathbf n_2;
+        \]\[
+          \sin\varphi=\frac{|\mathbf s\cdot\mathbf n|}{|\mathbf s||\mathbf n|}.
+        \]\[
+          L\parallel\Pi\iff\mathbf s\cdot\mathbf n=0,\qquad
+          L\perp\Pi\iff\mathbf s\times\mathbf n=\mathbf0.
         \]`
       },
       {
