@@ -124,7 +124,7 @@
     .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .legend span { padding: 5px 9px; color: var(--ink-soft); background: var(--white); border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
     .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    .chapter-card { min-width: 0; padding: 17px; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--khaki); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(17,17,17,.045); }
+    .chapter-card { min-width: 0; padding: 17px; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--khaki); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(17,17,17,.045); scroll-margin-top: 86px; }
     .chapter-card.steady { background: #efebe1; border-color: #c8bea8; }
     .chapter-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .chapter-head small { display: block; color: var(--khaki); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
@@ -247,56 +247,56 @@
       </div>
       <div class="legend"><span>未开始：需要从头学</span><span>会但慢：方法懂但提取/计算卡</span><span>已稳：能闭卷写并限时做对</span></div>
       <div class="chapter-grid">
-        <article class="chapter-card" data-chapter="ch1">
+        <article class="chapter-card" id="chem-ch1" data-chapter="ch1">
           <div class="chapter-head"><div><small>CHAPTER 01</small><h3>化学反应中的质量关系和能量关系</h3></div><button class="status-button" type="button" data-chem-status="ch1">未开始</button></div>
           <p><strong>重点：</strong>\(pV=nRT\)、分压、反应进度、热力学第一定律、焓变、盖斯定律、生成焓。</p>
           <div class="task-line"><b>课本核心题</b><span>课本第21页第6、7、8、9、10、12题；第22页第13、14、15、16、17、18题。先做第8、10、13、15、16题。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第2小题、计算第3小题；《试卷5.pdf》是非第3/7题、计算第2小题。重点看条件、符号、单位。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch2">
+        <article class="chapter-card" id="chem-ch2" data-chapter="ch2">
           <div class="chapter-head"><div><small>CHAPTER 02</small><h3>化学反应的方向、速率和限度</h3></div><button class="status-button" type="button" data-chem-status="ch2">未开始</button></div>
           <p><strong>重点：</strong>\(\Delta G=\Delta H-T\Delta S\)、\(\Delta G^\circ=-RT\ln K^\circ\)、反应商、平衡移动、速率方程与活化能。</p>
           <div class="task-line"><b>课本核心题</b><span>第2章习题第1至4题（上传照片3）；课本第53页第8、10、11、13题。第13题是典型“平衡常数+压强/体积变化+分解率”综合。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第2小题、选择第9/15题；《试卷3.pdf》填空第1题、选择第11题；《试卷5.pdf》选择第12/15/18/21题。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch3">
+        <article class="chapter-card" id="chem-ch3" data-chapter="ch3">
           <div class="chapter-head"><div><small>CHAPTER 03</small><h3>酸碱反应和沉淀反应</h3></div><button class="status-button" type="button" data-chem-status="ch3">未开始</button></div>
           <p><strong>重点：</strong>pH与解离度、稀释定律、同离子效应、缓冲溶液、盐类水解、Ksp、分步沉淀与转化。</p>
           <div class="task-line"><b>课本核心题</b><span>第3章习题第1、2、12、14、15题（上传照片5至7）；课本第81页第17、18、19、20题，优先做第17至20题的沉淀计算。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》计算第1小题；《试卷3.pdf》计算第1/3小题；《试卷5.pdf》填空第5题、选择第23/24题。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch4">
+        <article class="chapter-card" id="chem-ch4" data-chapter="ch4">
           <div class="chapter-head"><div><small>CHAPTER 04</small><h3>氧化还原反应与应用电化学</h3></div><button class="status-button" type="button" data-chem-status="ch4">未开始</button></div>
           <p><strong>重点：</strong>氧化数、离子-电子法、原电池、Nernst方程、\(E^\circ\)与\(\Delta G^\circ/K^\circ\)、元素电势图与歧化。</p>
           <div class="task-line"><b>课本核心题</b><span>第4章习题第1题（上传照片8）；课本第113页第2、3、4、8、9、10题，尤其第8题原电池与第10题电极电势。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》第五大题第1/2小题、计算第2小题；《试卷3.pdf》第五大题第1/2小题；《试卷5.pdf》第五大题及计算第1/3小题。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch5">
+        <article class="chapter-card" id="chem-ch5" data-chapter="ch5">
           <div class="chapter-head"><div><small>CHAPTER 05</small><h3>原子结构与元素周期性</h3></div><button class="status-button" type="button" data-chem-status="ch5">未开始</button></div>
           <p><strong>重点：</strong>四个量子数、电子排布三原则、周期表位置、原子半径、电离能、电负性与异常。</p>
           <div class="task-line"><b>课本核心题</b><span>课本第138页第1至6题；第139页第7至12题。优先做第1、2、4、5、6、7、8、11题。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第1小题、选择第10/18/19题；《试卷3.pdf》填表第1小题、选择第9/19题；《试卷5.pdf》选择第1/16/22题。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch6">
+        <article class="chapter-card" id="chem-ch6" data-chapter="ch6">
           <div class="chapter-head"><div><small>CHAPTER 06</small><h3>分子的结构与性质</h3></div><button class="status-button" type="button" data-chem-status="ch6">未开始</button></div>
           <p><strong>重点：</strong>键参数、杂化与构型、分子轨道、键级与磁性、偶极矩、分子间力与氢键。</p>
           <div class="task-line"><b>课本核心题</b><span>第6章习题第3、5、7、8、9、11题（上传照片12）；课本第178页第10、11、12、14、15题。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第3小题、填空第4/5题、选择第7/17题；《试卷3.pdf》是非第1/3/8题、选择第13/16/17/18题；《试卷5.pdf》选择第11/27/29/30题。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch7">
+        <article class="chapter-card" id="chem-ch7" data-chapter="ch7">
           <div class="chapter-head"><div><small>CHAPTER 07</small><h3>固体的结构与性质</h3></div><button class="status-button" type="button" data-chem-status="ch7">未开始</button></div>
           <p><strong>重点：</strong>晶体类型、晶格能、离子极化力与变形性、溶解度与熔点比较。</p>
           <div class="task-line"><b>课本核心题</b><span>第7章习题第1至5题（上传照片14）；课本第204页第6至11题，优先做第6、7、9、10、11题。</span></div>
           <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第4小题、填空第2题；《试卷3.pdf》填表第3小题、是非第9题、选择第1/2题；《试卷5.pdf》是非第2题、选择第27题。</span></div>
         </article>
 
-        <article class="chapter-card" data-chapter="ch8">
+        <article class="chapter-card" id="chem-ch8" data-chapter="ch8">
           <div class="chapter-head"><div><small>CHAPTER 08</small><h3>配位化合物</h3></div><button class="status-button" type="button" data-chem-status="ch8">未开始</button></div>
           <p><strong>重点：</strong>中心离子与配体、配位数、命名、杂化与构型、磁矩、Kf/Kd、配位平衡、螯合物。</p>
           <div class="task-line"><b>课本核心题</b><span>第8章习题第1题（上传照片16）；课本第231页第2至6题；后续第10、13、14、15题（照片18）；第233页第18题。</span></div>

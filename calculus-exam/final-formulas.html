@@ -581,6 +581,7 @@
     .formula-section-title {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 11px;
       margin: 0 0 12px;
       font-size: 19px;
@@ -597,6 +598,20 @@
       font-family: "Arial Black", "Microsoft YaHei", sans-serif;
       font-size: 11px;
     }
+    .formula-section-title .section-route-link {
+      margin-left: 0;
+      padding: 5px 8px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .formula-section-title .section-route-link:first-of-type { margin-left: auto; }
+    .formula-section-title .section-route-link:hover { border-color: var(--khaki); }
 
     .formula-grid {
       display: grid;
@@ -1184,6 +1199,7 @@
               <div class="intro-index">SUBJECT 01 / 微积分 I</div>
               <h3>微积分期末公式</h3>
               <p>已学《0605(2)》《0605(3)》并进入高数下：《7-3.pdf》§7.3 向量、《7-4.pdf》§7.4 平面、《7-5.pdf》§7.5 空间直线均纳入期末，后续新课也按考试内容处理。5.4 弧长与曲率、5.5 定积分几何应用仍需补弱。</p>
+              <a class="route-link" href="https://tianjin-weekly-plan.pages.dev/"><i data-lucide="list-checks"></i>打开一周执行台做对应题</a>
             </div>
             <div class="intro-score" id="math-score">0 / 0</div>
           </div>
@@ -1196,7 +1212,7 @@
           </div>
 
           <div class="formula-section" data-section="limits" data-subject="math">
-            <h3 class="formula-section-title"><span>01</span>极限、导数与中值工具</h3>
+            <h3 class="formula-section-title"><span>01</span>极限、导数与中值工具<a class="section-route-link" href="https://tianjin-weekly-plan.pages.dev/">去做真题</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fm-limit-equiv" data-subject="math" data-group="limits" data-search="等价无穷小 1 infinity 1的无穷次方 极限 sin tan arcsin arctan ln cos">
                 <div class="formula-head">
@@ -1344,7 +1360,7 @@
           </div>
 
           <div class="formula-section" data-section="integral" data-subject="math">
-            <h3 class="formula-section-title"><span>02</span>积分计算、几何应用与反常积分</h3>
+            <h3 class="formula-section-title"><span>02</span>积分计算、几何应用与反常积分<a class="section-route-link" href="https://tianjin-weekly-plan.pages.dev/">去做真题</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fm-integral-basic" data-subject="math" data-group="integral" data-search="不定积分 基本积分表 积分公式">
                 <div class="formula-head">
@@ -1588,7 +1604,7 @@
           </div>
 
           <div class="formula-section" data-section="ode" data-subject="math">
-            <h3 class="formula-section-title"><span>03</span>微分方程</h3>
+            <h3 class="formula-section-title"><span>03</span>微分方程<a class="section-route-link" href="https://tianjin-weekly-plan.pages.dev/">去做真题</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fm-ode-first" data-subject="math" data-group="ode" data-search="可分离变量 齐次方程 一阶线性 伯努利 公式">
                 <div class="formula-head">
@@ -1731,7 +1747,7 @@
           </div>
 
           <div class="formula-section" data-section="space" data-subject="math">
-            <h3 class="formula-section-title"><span>04</span>空间解析几何（新增必考）</h3>
+            <h3 class="formula-section-title"><span>04</span>空间解析几何（新增必考）<a class="section-route-link" href="https://tianjin-weekly-plan.pages.dev/">去做真题</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fm-space-vectors" data-subject="math" data-group="space" data-search="向量的数量积 向量积 混合积 点积 叉积 投影 夹角 平行 垂直 共面 平行四边形面积 平行六面体体积 7-3">
                 <div class="formula-head">
@@ -1908,7 +1924,7 @@
           </details>
 
           <div class="formula-section" data-section="chem-basic" data-subject="chem">
-            <h3 class="formula-section-title"><span>01</span>化学反应中的质量关系和能量关系</h3>
+            <h3 class="formula-section-title"><span>01</span>化学反应中的质量关系和能量关系<a class="section-route-link" href="./chem-review.html#chem-ch1">对应题单</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fc-mole-gases" data-subject="chem" data-group="chem-basic" data-search="物质的量 摩尔质量 气体 pV=nRT 分压 Dalton 浓度 摩尔分数">
                 <div class="formula-head">
@@ -1965,7 +1981,7 @@
           </div>
 
           <div class="formula-section" data-section="chem-equilibrium" data-subject="chem">
-            <h3 class="formula-section-title"><span>02</span>化学反应的方向、速率和限度</h3>
+            <h3 class="formula-section-title"><span>02</span>化学反应的方向、速率和限度<a class="section-route-link" href="./chem-review.html#chem-ch2">对应题单</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fc-rate-arrhenius" data-subject="chem" data-group="chem-equilibrium" data-search="反应速率 质量作用定律 速率常数 活化能 Arrhenius 阿伦尼乌斯">
                 <div class="formula-head">
@@ -2051,7 +2067,7 @@
           </div>
 
           <div class="formula-section" data-section="acid-base" data-subject="chem">
-            <h3 class="formula-section-title"><span>03</span>酸碱反应和沉淀反应</h3>
+            <h3 class="formula-section-title"><span>03</span>酸碱反应和沉淀反应<a class="section-route-link" href="./chem-review.html#chem-ch3">对应题单</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fc-water-ph" data-subject="chem" data-group="acid-base" data-search="水的解离 Kw pH pOH pKa pKb">
                 <div class="formula-head">
@@ -2150,7 +2166,7 @@
           </div>
 
           <div class="formula-section" data-section="electrochem" data-subject="chem">
-            <h3 class="formula-section-title"><span>04</span>氧化还原反应与应用电化学</h3>
+            <h3 class="formula-section-title"><span>04</span>氧化还原反应与应用电化学<a class="section-route-link" href="./chem-review.html#chem-ch4">对应题单</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fc-nernst" data-subject="chem" data-group="electrochem" data-search="Nernst 能斯特方程 电极电势 电池电动势 E cell">
                 <div class="formula-head">
@@ -2215,7 +2231,7 @@
           </div>
 
           <div class="formula-section" data-section="structure" data-subject="chem">
-            <h3 class="formula-section-title"><span>05</span>原子、分子与固体的结构</h3>
+            <h3 class="formula-section-title"><span>05</span>原子、分子与固体的结构<a class="section-route-link" href="./chem-review.html#chem-ch5">第5章</a><a class="section-route-link" href="./chem-review.html#chem-ch6">第6章</a><a class="section-route-link" href="./chem-review.html#chem-ch7">第7章</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fc-quantum" data-subject="chem" data-group="structure" data-search="量子数 主量子数 角量子数 磁量子数 自旋 轨道数 电子数">
                 <div class="formula-head">
@@ -2355,7 +2371,7 @@
           </div>
 
           <div class="formula-section" data-section="coordination" data-subject="chem">
-            <h3 class="formula-section-title"><span>08</span>配位化合物</h3>
+            <h3 class="formula-section-title"><span>08</span>配位化合物<a class="section-route-link" href="./chem-review.html#chem-ch8">对应题单</a></h3>
             <div class="formula-grid">
               <article class="formula-item" id="fc-complex-charge" data-subject="chem" data-group="coordination" data-search="配合物 组成 中心原子 配体 配位原子 配位数 内外界 电荷">
                 <div class="formula-head">
