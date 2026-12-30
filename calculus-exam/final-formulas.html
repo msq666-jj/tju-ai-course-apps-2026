@@ -562,6 +562,19 @@
     .subject-intro p { max-width: 760px; margin: 0; color: #c8c3b9; font-size: 13px; }
     .subject-intro .intro-index { color: #d2c2a0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
     .subject-intro .intro-score { color: var(--khaki-light); font-family: "Arial Black", "Microsoft YaHei", sans-serif; font-size: 30px; white-space: nowrap; }
+    .subject-intro .route-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 10px;
+      color: var(--ink);
+      background: var(--khaki-light);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
 
     .formula-section { margin-bottom: 28px; }
 
@@ -1046,6 +1059,7 @@
         <a class="nav-link active" href="#top"><i data-lucide="layout-dashboard"></i>总览</a>
         <a class="nav-link" href="#math-formulas"><i data-lucide="sigma"></i>微积分公式</a>
         <a class="nav-link" href="#chem-formulas"><i data-lucide="flask-conical"></i>无机化学公式</a>
+        <a class="nav-link" href="./chem-review.html"><i data-lucide="list-checks"></i>化学系统复习</a>
         <a class="nav-link" href="#flashcards"><i data-lucide="shuffle"></i>随机抽背</a>
         <a class="nav-link" href="./index.html"><i data-lucide="notebook-pen"></i>期中复习台</a>
         <a class="nav-link" href="./english.html"><i data-lucide="languages"></i>四级英语</a>
@@ -1065,6 +1079,7 @@
         <a href="#top">总览</a>
         <a href="#math-formulas">微积分</a>
         <a href="#chem-formulas">无机化学</a>
+        <a href="./chem-review.html">化学路线</a>
         <a href="#flashcards">抽背</a>
         <a href="./index.html">期中复习台</a>
         <a href="./english.html">四级英语</a>
@@ -1831,7 +1846,7 @@
                 A_1x+B_1y+C_1z+D_1
                 +\lambda(A_2x+B_2y+C_2z+D_2)=0.
                 \]</div>
-                <p class="formula-hint">先求垂足：设直线上投影点 \(Q=M_0+t\mathbf s\)，用 \((P-Q)\cdot\mathbf s=0\) 解出 \(t\)，再算 \(Q\) 与 \(|\overrightarrow{PQ}|\)。2024-2025 期末 B 卷第 15 题就是这一类。</p>
+                <p class="formula-hint">看到“投影点 \(Q\in L\) 且 \(PQ\perp L\)”或“求点到直线距离”，固定三步：①设 \(Q=M_0+t\mathbf s\)；②用 \((P-Q)\cdot\mathbf s=0\) 解出 \(t\)；③回代求 \(Q\) 和 \(|\overrightarrow{PQ}|\)。2024-2025 期末 B 卷第 15 题就是这一类。</p>
               </article>
             </div>
           </div>
@@ -1841,6 +1856,7 @@
               <div class="intro-index">SUBJECT 02 / 无机化学与化学分析 2A</div>
               <h3>无机化学 8 章公式</h3>
               <p>范围按课程平台全部 8 章整理。当前学到第 8 章 8.1.1.1；化学公式重在写清适用条件和单位，尤其是浓度、温度与标准态。</p>
+              <a class="route-link" href="./chem-review.html"><i data-lucide="list-checks"></i>打开化学系统复习路线</a>
             </div>
             <div class="intro-score" id="chem-score">0 / 0</div>
           </div>
@@ -2754,6 +2770,19 @@
         \]\[
           L\parallel\Pi\iff\mathbf s\cdot\mathbf n=0,\qquad
           L\perp\Pi\iff\mathbf s\times\mathbf n=\mathbf0.
+        \]`
+      },
+      {
+        cardId: 'fm-space-line',
+        subject: 'math',
+        category: '空间解析几何：方法触发',
+        q: String.raw`看到“求点 \(P\) 在空间直线 \(L\) 上的投影点 \(Q\)，且 \(PQ\perp L\)”时，第一反应是什么？`,
+        a: String.raw`\[
+          \text{设 }Q=M_0+t\mathbf s
+          \quad\Longrightarrow\quad
+          (P-Q)\cdot\mathbf s=0
+        \]\[
+          \text{解出 }t\ \Rightarrow\ Q\ \Rightarrow\ |\overrightarrow{PQ}|.
         \]`
       },
       {

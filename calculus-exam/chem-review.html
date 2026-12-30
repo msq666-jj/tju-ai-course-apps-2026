@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>化学系统复习路线｜无机化学与化学分析 2A</title>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+      svg: { fontCache: 'global' },
+      startup: { typeset: true }
+    };
+  </script>
+  <script defer src="./assets/tex-svg.js"></script>
+  <script defer src="./assets/lucide.min.js"></script>
+  <style>
+    :root {
+      --ink: #111111;
+      --ink-soft: #34312c;
+      --paper: #f2efe7;
+      --white: #fffdf8;
+      --line: #d8d1c2;
+      --line-strong: #aa9f8a;
+      --khaki: #9b8763;
+      --khaki-light: #b7a482;
+      --khaki-soft: #e8e1d3;
+      --muted: #746e62;
+      --radius: 8px;
+      --shadow: 0 14px 34px rgba(17, 17, 17, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(17,17,17,.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,17,17,.026) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.58;
+    }
+    button { font: inherit; cursor: pointer; }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      min-height: 64px; padding: 9px clamp(16px, 4vw, 52px);
+      color: #fffdf8; background: var(--ink); border-bottom: 1px solid #302d28;
+    }
+    .brand { text-decoration: none; }
+    .brand strong { display: block; font-family: "Arial Black", "Microsoft YaHei", sans-serif; font-size: 16px; }
+    .brand span { display: block; color: #b9b3a8; font-size: 11px; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .top-nav a {
+      padding: 7px 10px; color: #c9c4bb; border-radius: var(--radius);
+      text-decoration: none; font-size: 12px;
+    }
+    .top-nav a:hover { color: #fffdf8; background: #25231f; }
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 40px clamp(20px, 5vw, 72px) 36px;
+      color: #fffdf8; background: var(--ink); border-bottom: 8px solid var(--khaki);
+    }
+    .hero::after {
+      content: "8 CH"; position: absolute; right: 2vw; bottom: -30px;
+      color: rgba(255,253,248,.045); font-family: Georgia, serif;
+      font-size: clamp(100px, 16vw, 220px); z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .eyebrow { color: #d2c2a0; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .hero h1 {
+      max-width: 900px; margin: 10px 0 12px;
+      font-family: "Arial Black", "Microsoft YaHei", sans-serif;
+      font-size: clamp(34px, 5vw, 64px); line-height: 1.05;
+    }
+    .hero p { max-width: 820px; margin: 0; color: #c8c3b9; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .primary-link, .secondary-link {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
+      padding: 9px 13px; border: 1px solid transparent; border-radius: var(--radius);
+      text-decoration: none; font-size: 13px; font-weight: 800;
+    }
+    .primary-link { color: var(--ink); background: var(--khaki-light); }
+    .secondary-link { color: #fffdf8; border-color: #5d5548; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+      max-width: 980px; margin-top: 28px; overflow: hidden;
+      background: #4a4338; border: 1px solid #4a4338; border-radius: var(--radius);
+    }
+    .hero-stat { min-height: 84px; padding: 13px 14px; background: #1b1a18; }
+    .hero-stat strong { display: block; font-family: "Arial Black", "Microsoft YaHei", sans-serif; font-size: 22px; }
+    .hero-stat span { color: #aca69b; font-size: 11px; }
+    main { width: min(1180px, 100%); margin: 0 auto; }
+    .section { padding: 32px clamp(18px, 4vw, 44px); border-bottom: 1px solid var(--line); }
+    .section:nth-of-type(even) { background: rgba(255,253,248,.55); }
+    .section-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 20px; }
+    .section-head h2 { margin: 0; font-family: "Arial Black", "Microsoft YaHei", sans-serif; font-size: clamp(25px, 3vw, 38px); line-height: 1.15; }
+    .section-head p { max-width: 800px; margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .chip { padding: 7px 10px; color: var(--ink-soft); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); font-size: 11px; white-space: nowrap; }
+    .warn {
+      margin-bottom: 14px; padding: 13px 15px; color: var(--ink-soft);
+      background: #f0eadf; border-left: 4px solid var(--khaki); font-size: 12px;
+    }
+    .flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+    .flow-card { min-width: 0; padding: 16px; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: var(--radius); }
+    .flow-card span { color: var(--khaki); font-family: "Arial Black", sans-serif; font-size: 12px; }
+    .flow-card h3 { margin: 6px 0; font-size: 17px; }
+    .flow-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .type-card { min-width: 0; padding: 15px; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--khaki); border-radius: var(--radius); }
+    .type-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .type-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .routine {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+      overflow: hidden; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .routine-step { padding: 15px; background: var(--white); }
+    .routine-step strong { display: block; font-size: 14px; }
+    .routine-step span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .legend span { padding: 5px 9px; color: var(--ink-soft); background: var(--white); border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .chapter-card { min-width: 0; padding: 17px; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--khaki); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(17,17,17,.045); }
+    .chapter-card.steady { background: #efebe1; border-color: #c8bea8; }
+    .chapter-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .chapter-head small { display: block; color: var(--khaki); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+    .chapter-head h3 { margin: 3px 0 0; font-size: 17px; line-height: 1.35; }
+    .status-button { flex: 0 0 auto; min-height: 32px; padding: 5px 9px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .status-button.slow { color: var(--ink); background: #eee7da; border-color: #c8bea8; }
+    .status-button.steady { color: #fffdf8; background: var(--ink); border-color: var(--ink); }
+    .chapter-card p { margin: 10px 0 0; color: var(--ink-soft); font-size: 12px; }
+    .task-line { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+    .task-line b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 11px; }
+    .task-line span { color: var(--muted); font-size: 12px; }
+    .footer { padding: 22px clamp(18px, 4vw, 44px); color: #aaa49a; background: var(--ink); font-size: 11px; }
+    .footer div { width: min(1180px, 100%); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (max-width: 900px) {
+      .flow-grid, .routine { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .topbar { flex-direction: column; align-items: stretch; gap: 5px; padding: 8px 12px; }
+      .top-nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+      .top-nav a { padding: 5px 7px; }
+      .hero { padding: 28px 18px 25px; }
+      .hero h1 { font-size: 38px; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .section { padding: 27px 16px; }
+      .section-head { grid-template-columns: 1fr; }
+      .flow-grid, .type-grid, .chapter-grid { grid-template-columns: 1fr; }
+      .routine { grid-template-columns: 1fr 1fr; }
+      .chapter-head { flex-direction: column; }
+      .status-button { align-self: flex-start; }
+    }
+    @media print {
+      .topbar, .hero-actions, .status-button, .footer { display: none !important; }
+      body { background: #fff; }
+      .hero { color: #111; background: #fff; border-bottom: 3px solid #111; }
+      .hero p, .hero-stat span { color: #333; }
+      .hero-stat { background: #fff; border: 1px solid #ddd; }
+      .section { background: #fff !important; }
+      .chapter-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./chem-review.html"><strong>化学系统复习路线</strong><span>无机化学与化学分析 2A · 8章闭环</span></a>
+    <nav class="top-nav">
+      <a href="#loop">四层闭环</a>
+      <a href="#types">题型地图</a>
+      <a href="#chapters">逐章题单</a>
+      <a href="./final-formulas.html#chem-formulas">化学公式</a>
+      <a href="./final-formulas.html#chem-papers">参考试卷</a>
+      <a href="https://tianjin-weekly-plan.pages.dev/">一周执行台</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">CHEMISTRY / SYSTEM NOT RANDOM</div>
+    <h1>每章都按“公式 → 课本题 → 参考试卷题 → 错因”走</h1>
+    <p>你缺的不是更多零散课件，而是一张能反复执行的题单。先用公式站把条件写清，再用课本题确认基本步骤，随后用三套《无机化学（上）》参考试卷观察真实问法，最后只回炉红题。</p>
+    <div class="hero-actions">
+      <a class="primary-link" href="#chapters"><i data-lucide="list-checks"></i>打开逐章题单</a>
+      <a class="secondary-link" href="./final-formulas.html#chem-formulas"><i data-lucide="sigma"></i>回公式页</a>
+      <a class="secondary-link" href="#routine"><i data-lucide="timer"></i>看50分钟流程</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>8 章</strong><span>全部课程范围</span></div>
+      <div class="hero-stat"><strong>6 类</strong><span>参考试卷题型</span></div>
+      <div class="hero-stat"><strong>4 层</strong><span>学习闭环</span></div>
+      <div class="hero-stat"><strong id="chem-progress">0 / 8</strong><span>已稳章节</span></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="loop">
+      <div class="section-head">
+        <div><h2>化学复习四层闭环</h2><p>每次只推进一个章节，不再随机翻课件；做完题再决定要不要看第二遍视频。</p></div>
+        <div class="chip">每章 2 至 3 次即可闭环</div>
+      </div>
+      <div class="warn"><strong>资料边界：</strong>《试卷1.pdf》《试卷3.pdf》《试卷5.pdf》是《无机化学（上）》参考卷且无答案，用于观察题型，不等同于老师本学期官方原卷。课本页码与题号依据你上传的第1至第8章习题照片整理。</div>
+      <div class="flow-grid">
+        <article class="flow-card"><span>01 / FORMULA</span><h3>闭卷写公式</h3><p>先不翻书，写出本章公式、单位和适用条件；写不出的项标成红卡。</p></article>
+        <article class="flow-card"><span>02 / TEXTBOOK</span><h3>课本代表题</h3><p>只做列出的代表题，先写“已知—公式—代入—单位”，再核答案。</p></article>
+        <article class="flow-card"><span>03 / EXAM STYLE</span><h3>参考试卷迁移</h3><p>选对应题号观察问法：填表、判断、选择还是计算；不会的回到课件例题。</p></article>
+        <article class="flow-card"><span>04 / ERROR</span><h3>红题回炉</h3><p>只记录三项：错因、正确入口、下次识别信号。隔24小时重做一次。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="types">
+      <div class="section-head">
+        <div><h2>三套参考试卷透露的题型地图</h2><p>化学不是只背结论：填表和是非题查概念，计算题查模型与单位，配平题查过程。</p></div>
+        <div class="chip">先看问法，再决定练法</div>
+      </div>
+      <div class="type-grid">
+        <article class="type-card"><h3>填表题</h3><p>电子构型与周期表位置、杂化与分子构型、晶体类型、平衡移动、弱酸稀释、配位结构。练“关键词—规范表达”。</p></article>
+        <article class="type-card"><h3>填空题</h3><p>分子轨道、电极电势、溶度积、配合物命名、pH与水解、物质排序。练“条件、符号、单位是否完整”。</p></article>
+        <article class="type-card"><h3>是非题</h3><p>专查适用条件与反例：催化剂不改平衡、电势差不等于速率、Ksp小不一定先沉淀、共价晶体不只一种。</p></article>
+        <article class="type-card"><h3>选择题</h3><p>跨章节快速判断。每道错题只回查对应课件页，不整章重看；优先整理易混概念对。</p></article>
+        <article class="type-card"><h3>配平题</h3><p>氧化数法看总升降价；离子-电子法先拆半反应，再按酸性或碱性介质补水、H⁺或OH⁻。</p></article>
+        <article class="type-card"><h3>计算题</h3><p>高频模型：分步沉淀pH、Ksp与电动势联立、平衡常数与转化率、配离子稳定常数、热分解温度、Nernst与ΔG。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="routine">
+      <div class="section-head">
+        <div><h2>一次 50 分钟怎么用</h2><p>不再听完视频才开始做题；每次都有可检查的产出。</p></div>
+        <div class="chip">沿用工作台时间块</div>
+      </div>
+      <div class="routine">
+        <div class="routine-step"><strong>10 分钟｜闭卷回忆</strong><span>写本章公式、条件、单位；红卡留下。</span></div>
+        <div class="routine-step"><strong>20 分钟｜课本代表题</strong><span>做 2 至 4 题，写完整步骤，不边看答案边写。</span></div>
+        <div class="routine-step"><strong>15 分钟｜参考试卷对应题</strong><span>做 1 道计算或 5 道客观题，训练真题问法。</span></div>
+        <div class="routine-step"><strong>5 分钟｜红题本</strong><span>写错因、正确入口、24小时后重做题号。</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="chapters">
+      <div class="section-head">
+        <div><h2>逐章题单与本轮状态</h2><p>点击每章右侧状态按钮，在“未开始 → 会但慢 → 已稳”间切换；状态只保存在当前浏览器。</p></div>
+        <div class="chip">先做标出的代表题</div>
+      </div>
+      <div class="legend"><span>未开始：需要从头学</span><span>会但慢：方法懂但提取/计算卡</span><span>已稳：能闭卷写并限时做对</span></div>
+      <div class="chapter-grid">
+        <article class="chapter-card" data-chapter="ch1">
+          <div class="chapter-head"><div><small>CHAPTER 01</small><h3>化学反应中的质量关系和能量关系</h3></div><button class="status-button" type="button" data-chem-status="ch1">未开始</button></div>
+          <p><strong>重点：</strong>\(pV=nRT\)、分压、反应进度、热力学第一定律、焓变、盖斯定律、生成焓。</p>
+          <div class="task-line"><b>课本核心题</b><span>课本第21页第6、7、8、9、10、12题；第22页第13、14、15、16、17、18题。先做第8、10、13、15、16题。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第2小题、计算第3小题；《试卷5.pdf》是非第3/7题、计算第2小题。重点看条件、符号、单位。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch2">
+          <div class="chapter-head"><div><small>CHAPTER 02</small><h3>化学反应的方向、速率和限度</h3></div><button class="status-button" type="button" data-chem-status="ch2">未开始</button></div>
+          <p><strong>重点：</strong>\(\Delta G=\Delta H-T\Delta S\)、\(\Delta G^\circ=-RT\ln K^\circ\)、反应商、平衡移动、速率方程与活化能。</p>
+          <div class="task-line"><b>课本核心题</b><span>第2章习题第1至4题（上传照片3）；课本第53页第8、10、11、13题。第13题是典型“平衡常数+压强/体积变化+分解率”综合。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第2小题、选择第9/15题；《试卷3.pdf》填空第1题、选择第11题；《试卷5.pdf》选择第12/15/18/21题。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch3">
+          <div class="chapter-head"><div><small>CHAPTER 03</small><h3>酸碱反应和沉淀反应</h3></div><button class="status-button" type="button" data-chem-status="ch3">未开始</button></div>
+          <p><strong>重点：</strong>pH与解离度、稀释定律、同离子效应、缓冲溶液、盐类水解、Ksp、分步沉淀与转化。</p>
+          <div class="task-line"><b>课本核心题</b><span>第3章习题第1、2、12、14、15题（上传照片5至7）；课本第81页第17、18、19、20题，优先做第17至20题的沉淀计算。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》计算第1小题；《试卷3.pdf》计算第1/3小题；《试卷5.pdf》填空第5题、选择第23/24题。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch4">
+          <div class="chapter-head"><div><small>CHAPTER 04</small><h3>氧化还原反应与应用电化学</h3></div><button class="status-button" type="button" data-chem-status="ch4">未开始</button></div>
+          <p><strong>重点：</strong>氧化数、离子-电子法、原电池、Nernst方程、\(E^\circ\)与\(\Delta G^\circ/K^\circ\)、元素电势图与歧化。</p>
+          <div class="task-line"><b>课本核心题</b><span>第4章习题第1题（上传照片8）；课本第113页第2、3、4、8、9、10题，尤其第8题原电池与第10题电极电势。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》第五大题第1/2小题、计算第2小题；《试卷3.pdf》第五大题第1/2小题；《试卷5.pdf》第五大题及计算第1/3小题。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch5">
+          <div class="chapter-head"><div><small>CHAPTER 05</small><h3>原子结构与元素周期性</h3></div><button class="status-button" type="button" data-chem-status="ch5">未开始</button></div>
+          <p><strong>重点：</strong>四个量子数、电子排布三原则、周期表位置、原子半径、电离能、电负性与异常。</p>
+          <div class="task-line"><b>课本核心题</b><span>课本第138页第1至6题；第139页第7至12题。优先做第1、2、4、5、6、7、8、11题。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第1小题、选择第10/18/19题；《试卷3.pdf》填表第1小题、选择第9/19题；《试卷5.pdf》选择第1/16/22题。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch6">
+          <div class="chapter-head"><div><small>CHAPTER 06</small><h3>分子的结构与性质</h3></div><button class="status-button" type="button" data-chem-status="ch6">未开始</button></div>
+          <p><strong>重点：</strong>键参数、杂化与构型、分子轨道、键级与磁性、偶极矩、分子间力与氢键。</p>
+          <div class="task-line"><b>课本核心题</b><span>第6章习题第3、5、7、8、9、11题（上传照片12）；课本第178页第10、11、12、14、15题。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第3小题、填空第4/5题、选择第7/17题；《试卷3.pdf》是非第1/3/8题、选择第13/16/17/18题；《试卷5.pdf》选择第11/27/29/30题。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch7">
+          <div class="chapter-head"><div><small>CHAPTER 07</small><h3>固体的结构与性质</h3></div><button class="status-button" type="button" data-chem-status="ch7">未开始</button></div>
+          <p><strong>重点：</strong>晶体类型、晶格能、离子极化力与变形性、溶解度与熔点比较。</p>
+          <div class="task-line"><b>课本核心题</b><span>第7章习题第1至5题（上传照片14）；课本第204页第6至11题，优先做第6、7、9、10、11题。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷1.pdf》填表第4小题、填空第2题；《试卷3.pdf》填表第3小题、是非第9题、选择第1/2题；《试卷5.pdf》是非第2题、选择第27题。</span></div>
+        </article>
+
+        <article class="chapter-card" data-chapter="ch8">
+          <div class="chapter-head"><div><small>CHAPTER 08</small><h3>配位化合物</h3></div><button class="status-button" type="button" data-chem-status="ch8">未开始</button></div>
+          <p><strong>重点：</strong>中心离子与配体、配位数、命名、杂化与构型、磁矩、Kf/Kd、配位平衡、螯合物。</p>
+          <div class="task-line"><b>课本核心题</b><span>第8章习题第1题（上传照片16）；课本第231页第2至6题；后续第10、13、14、15题（照片18）；第233页第18题。</span></div>
+          <div class="task-line"><b>参考试卷迁移</b><span>《试卷3.pdf》计算第1小题；《试卷5.pdf》计算第3小题；另看《试卷5.pdf》配合物组成、命名和磁矩相关题，按“结构→稳定性→电化学”连起来。</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div><span>化学系统复习路线 / 8章闭环</span><span>章节状态只保存在当前浏览器 · 参考试卷不等同于官方范围</span></div></footer>
+
+  <script>
+    const STORAGE_KEY = 'tju-chem-review-status-v1';
+    const STATUS = {
+      todo: { label: '未开始', next: 'slow', className: '' },
+      slow: { label: '会但慢', next: 'steady', className: 'slow' },
+      steady: { label: '已稳', next: 'todo', className: 'steady' }
+    };
+    let state = { ch8: 'slow' };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state = { ...state, ...(saved && typeof saved === 'object' ? saved : {}) };
+    } catch (error) {
+      state = { ch8: 'slow' };
+    }
+
+    function updateStatusButtons() {
+      let steady = 0;
+      document.querySelectorAll('[data-chem-status]').forEach(button => {
+        const id = button.dataset.chemStatus;
+        const status = STATUS[state[id] || 'todo'];
+        button.textContent = status.label;
+        button.className = `status-button ${status.className}`.trim();
+        button.closest('.chapter-card').classList.toggle('steady', state[id] === 'steady');
+        if (state[id] === 'steady') steady += 1;
+      });
+      document.getElementById('chem-progress').textContent = `${steady} / 8`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      updateStatusButtons();
+      document.querySelectorAll('[data-chem-status]').forEach(button => {
+        button.addEventListener('click', () => {
+          const id = button.dataset.chemStatus;
+          const current = state[id] || 'todo';
+          state[id] = STATUS[current].next;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateStatusButtons();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
